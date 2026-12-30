@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>$1 Million vs $1 Billion, Stacked in $100 Bills</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { clamp, lerp, smoothstep, createRng, noise2D, TAU } from "/core/runtime/motion.js";
+
+// A $100 bill is 0.0043 in (0.10922 mm) thick. 10,000 of them = $1M = 1.0922 m.
+// Heights are true scale, in metres. Only the width of the larger stacks is enlarged.
+const M = 1.0922;
+const lines = await (await fetch("./lines.json")).json();
+const cues = await (await fetch("./cues.json")).json();
+const DUR = 30.5;
+const st = new ExplainerStage({
+  id: "million-vs-billion", title: document.title, duration: DUR, fps: 30, bg: "#2f74c0",
+  events: [
+    { t: 0.05, sfx: "stamp", gain: .7 }, { t: 4.4, sfx: "riser", gain: .55 },
+    { t: 6.6, sfx: "whoosh", gain: .7 }, { t: 8.1, sfx: "stamp", gain: .7 },
+    { t: 10.0, sfx: "whoosh", gain: .7 }, { t: 11.7, sfx: "stamp", gain: .75 },
+    { t: 14.2, sfx: "riser", gain: .7 }, { t: 17.7, sfx: "sub_drop", gain: .85 },
+    { t: 22.6, sfx: "whoosh", gain: .9 }, { t: 24.5, sfx: "pop", gain: .7 },
+    { t: 27.0, sfx: "whoosh", gain: .8 }, { t: 28.6, sfx: "sub_drop", gain: .85 }
+  ]
+});
+st.meta.bgm = "docu_drone";
+st.meta.narration = lines;
+st.minimalHud = true;
+const ctx = st.ctx;
+const V = THREE.Vector3;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setClearColor(0, 0);
+const scene = new THREE.Scene();
+const HAZE = "#d9e7f2";
+scene.fog = new THREE.Fog(HAZE, 1200, 13000);
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 70000);
+const sun = new THREE.DirectionalLight(0xfff0d4, 3.3);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+scene.add(sun, sun.target, new THREE.HemisphereLight(0xcfe4ff, 0x8f8a78, 1.5));
+
+const box = new THREE.BoxGeometry();
+const std = (color, roughness = .8, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
+function add(geo, mat, x, y, z, sx = 1, sy = 1, sz = 1, parent = scene) {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(x, y, z); m.scale.set(sx, sy, sz);
+  m.castShadow = m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+function canvas(w, h) { const c = document.createElement("canvas"); c.width = w; c.height = h; return c.getContext("2d"); }
+function tex(g, rx = 1, ry = 1) {
+  const t = new THREE.CanvasTexture(g.canvas);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
+  return t;
+}
+const rng = createRng(77);
+
+// ---------- cash ----------
+// Each block shows ten strapped bundles: paper edges with a mustard band round the middle.
+function edgeTexture(w, bandW) {
+  const g = canvas(w, 640);
+  for (let y = 0; y < 640; y++) {
+    const v = 150 + rng() * 62;
+    g.fillStyle = `rgb(${v * .86},${v * .98},${v * .8})`;
+    g.fillRect(0, y, w, 1);
+  }
+  for (let i = 0; i < 10; i++) {
+    g.fillStyle = "#c9932c"; g.fillRect((w - bandW) / 2, i * 64 + 3, bandW, 58);
+    g.fillStyle = "#f2c766"; g.fillRect((w - bandW) / 2, i * 64 + 7, bandW, 8);
+    g.fillStyle = "#33432f"; g.fillRect(0, i * 64 - 2, w, 5);
+  }
+  g.fillStyle = "#1f2c1e"; g.fillRect(0, 0, w, 7); g.fillRect(0, 633, w, 7);
+  return tex(g);
+}
+function topTexture() {
+  const g = canvas(512, 216);
+  g.fillStyle = "#b9cbb0"; g.fillRect(0, 0, 512, 216);
+  g.strokeStyle = "#4f6f52"; g.lineWidth = 8; g.strokeRect(14, 14, 484, 188);
+  g.fillStyle = "#8fab8c"; g.beginPath(); g.ellipse(256, 108, 58, 74, 0, 0, TAU); g.fill();
+  g.fillStyle = "#3e5c41"; g.font = "900 60px Inter"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText("100", 100, 110); g.fillText("100", 412, 110);
+  g.fillStyle = "#c9932c"; g.fillRect(226, 0, 60, 216);
+  return tex(g);
+}
+const front = new THREE.MeshStandardMaterial({ map: edgeTexture(512, 74), roughness: .85 });
+const side = new THREE.MeshStandardMaterial({ map: edgeTexture(216, 0), roughness: .85 });
+const top = new THREE.MeshStandardMaterial({ map: topTexture(), roughness: .8 });
+const cashMats = [side, side, top, top, front, front];
+const stacks = [0, 1, 2, 3].map(k => {
+  const H = M * 10 ** k, b = H / 10;
+  const x = k ? .16 * H : .32;
+  const blocks = [];
+  for (let j = 0; j < 10; j++) {
+    const m = add(box, cashMats, x + (rng() - .5) * b * .035, (j + .5) * b, -.3 * b + (rng() - .5) * b * .03, b * 1.43, b * .995, b * .62);
+    m.rotation.y = (rng() - .5) * .03; m.userData.dx = (rng() - .5) * b * .035;
+    blocks.push(m);
+  }
+  return { H, b, x, blocks };
+});
+
+// ---------- ground, park, city ----------
+const g1 = canvas(512, 512);
+g1.fillStyle = "#b9b4a8"; g1.fillRect(0, 0, 512, 512);
+for (let i = 0; i < 9000; i++) { g1.fillStyle = rng() < .5 ? "#ffffff14" : "#00000012"; g1.fillRect(rng() * 512, rng() * 512, 3, 3); }
+g1.strokeStyle = "#8d887c"; g1.lineWidth = 5; g1.strokeRect(0, 0, 512, 512);
+const plane = (w, d, mat, x, y, z) => { const p = add(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2), mat, x, y, z); p.castShadow = false; return p; };
+plane(34, 26, new THREE.MeshStandardMaterial({ map: tex(g1, 28, 21), roughness: .95 }), -2, .02, 3);
+
+const g2 = canvas(512, 512);
+g2.fillStyle = "#86a05e"; g2.fillRect(0, 0, 512, 512);
+for (let y = 0; y < 512; y += 4) for (let x = 0; x < 512; x += 4) {
+  const n = noise2D(x / 40, y / 40, 5) * .5 + (rng() - .5) * .5;
+  g2.fillStyle = n > 0 ? `rgba(190,205,120,${n * .28})` : `rgba(40,70,35,${-n * .3})`; g2.fillRect(x, y, 4, 4);
+}
+plane(620, 1000, new THREE.MeshStandardMaterial({ map: tex(g2, 12, 20), roughness: 1 }), -20, -.02, 250);
+
+const g3 = canvas(256, 256);
+g3.fillStyle = "#6d7176"; g3.fillRect(0, 0, 256, 256);
+g3.fillStyle = "#a9a698"; g3.fillRect(22, 22, 212, 212);
+const city = plane(120000, 120000, new THREE.MeshStandardMaterial({ map: tex(g3, 1000, 1000), roughness: 1 }), 0, -.3, 0);
+city.receiveShadow = true;
+
+const gw = canvas(64, 128);
+gw.fillStyle = "#ece8df"; gw.fillRect(0, 0, 64, 128);
+for (let y = 0; y < 16; y++) for (let x = 0; x < 6; x++) { gw.fillStyle = rng() < .3 ? "#8fa8bd" : "#5d7890"; gw.fillRect(x * 10.6 + 2, y * 8 + 2, 7, 5); }
+const parts = [];
+for (let i = -34; i <= 34; i++) for (let j = -46; j <= 26; j++) {
+  const X = i * 120, Z = j * 120;
+  if (X > -340 && X < 300 && Z > -260 && Z < 780) continue;
+  if (Math.hypot(X + 330, Z) < 170 || Math.hypot(X - 160, Z) < 170) continue;
+  for (const [dx, dz] of [[-25, -25], [25, -25], [-25, 25], [25, 25]]) {
+    if (rng() < .18) continue;
+    const core = Math.exp(-((X + 2100) ** 2 + (Z + 4300) ** 2) / 1.8e6);
+    const h = 7 + rng() * 17 + core * rng() ** 2 * 190;
+    parts.push([X + dx, h / 2, Z + dz, 30 + rng() * 14, h, 30 + rng() * 14]);
+  }
+}
+const town = new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ map: tex(gw), roughness: .8 }), parts.length);
+const pose = new THREE.Object3D();
+parts.forEach(([x, y, z, w, h, d], i) => {
+  pose.position.set(x, y, z); pose.scale.set(w, h, d); pose.updateMatrix(); town.setMatrixAt(i, pose.matrix);
+  town.setColorAt(i, new THREE.Color(["#f3e9da", "#dfe4e8", "#e7cdb4", "#cbd3da", "#f7f4ee"][Math.floor(rng() * 5)]));
+});
+town.castShadow = town.receiveShadow = true; town.frustumCulled = false; scene.add(town);
+
+const crowns = [], trunks = [];
+for (let i = 0; i < 420; i++) {
+  const x = -300 + rng() * 570, z = -34 - rng() * 197, s = .8 + rng() * .7;
+  if (Math.abs(x + 38) < 34 && z > -50) continue;
+  trunks.push([x, 1.4 * s, z, .3 * s, 2.8 * s, .3 * s]);
+  for (let k = 0; k < 3; k++) crowns.push([x + (rng() - .5) * 2 * s, (3.7 + rng() * 1.5) * s, z + (rng() - .5) * 2 * s, 1.7 * s, 1.6 * s, 1.7 * s]);
+}
+function batch(list, geo, mat, colors) {
+  const b = new THREE.InstancedMesh(geo, mat, list.length);
+  list.forEach(([x, y, z, w, h, d], i) => {
+    pose.position.set(x, y, z); pose.scale.set(w, h, d); pose.updateMatrix(); b.setMatrixAt(i, pose.matrix);
+    if (colors) b.setColorAt(i, new THREE.Color(colors[i % colors.length]));
+  });
+  b.castShadow = b.receiveShadow = true; b.frustumCulled = false; scene.add(b);
+}
+batch(trunks, box, std("#6b5240"));
+batch(crowns, new THREE.IcosahedronGeometry(1, 2), std("#ffffff", 1), ["#5d8143", "#6f9350", "#4e7240"]);
+
+// ---------- person, 1.75 m ----------
+const person = new THREE.Group(); person.position.set(-.5, .02, .02); person.rotation.y = .45; scene.add(person);
+function limb(a, b, r, mat) {
+  const A = new V(...a), axis = new V(...b).sub(A);
+  const m = add(new THREE.CapsuleGeometry(r, axis.length(), 6, 16), mat, 0, 0, 0, 1, 1, 1, person);
+  m.position.copy(A).addScaledVector(axis, .5);
+  m.quaternion.setFromUnitVectors(new V(0, 1, 0), axis.normalize());
+}
+const coat = std("#e4572e"), jeans = std("#26364f"), skin = std("#b97a58", .6), shoe = std("#f2efe8"), hair = std("#2b1d16");
+for (const s of [-1, 1]) {
+  limb([s * .1, .05, -.02], [s * .1, .05, .1], .048, shoe);
+  limb([s * .1, .13, 0], [s * .095, .5, .015], .06, jeans);
+  limb([s * .095, .5, .015], [s * .085, .9, 0], .078, jeans);
+  limb([s * .18, 1.37, 0], [s * .235, 1.12, -.02], .052, coat);
+  limb([s * .235, 1.12, -.02], [s * .235, .9, .06], .044, coat);
+  limb([s * .235, .84, .08], [s * .235, .8, .09], .036, skin);
+}
+add(new THREE.CylinderGeometry(.17, .155, .4, 28), coat, 0, 1.13, 0, 1, 1, .72, person);
+add(new THREE.SphereGeometry(.17, 28, 18), coat, 0, 1.33, 0, 1, .75, .72, person);
+add(new THREE.CylinderGeometry(.153, .16, .12, 28), jeans, 0, .92, 0, 1, 1, .74, person);
+limb([-.1, 1.36, 0], [.1, 1.36, 0], .085, coat);
+limb([0, 1.44, 0], [0, 1.52, 0], .05, skin);
+add(new THREE.SphereGeometry(.105, 24, 18), skin, 0, 1.62, .012, .92, 1.12, 1, person);
+add(new THREE.SphereGeometry(.112, 24, 18), hair, 0, 1.652, -.022, .95, .9, 1, person);
+
+// ---------- house, 9 m ----------
+const house = new THREE.Group(); house.position.set(-5.6, 0, -4.2); scene.add(house);
+const wall = std("#f1e6d2"), roofM = std("#8f3b2c"), glass = std("#4a6b86", .2, .3), trimM = std("#ffffff");
+add(box, wall, 0, 3.1, 0, 5.4, 6.2, 7, house);
+const gable = new THREE.Shape([new THREE.Vector2(-3.1, 0), new THREE.Vector2(3.1, 0), new THREE.Vector2(0, 2.8)]);
+add(new THREE.ExtrudeGeometry(gable, { depth: 7.5, bevelEnabled: false }), roofM, 0, 6.2, -3.75, 1, 1, 1, house);
+add(new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-2.5, 0), new THREE.Vector2(2.5, 0), new THREE.Vector2(0, 2.25)]), { depth: .1, bevelEnabled: false }), wall, 0, 6.22, 3.72, 1, 1, 1, house);
+add(box, std("#2f5d50"), 1.3, 1.1, 3.52, 1.05, 2.2, .1, house);
+for (const [x, y] of [[-1.2, 1.6], [-1.3, 4.5], [1.3, 4.5]]) {
+  add(box, trimM, x, y, 3.52, 1.55, 1.6, .1, house); add(box, glass, x, y, 3.58, 1.3, 1.35, .1, house);
+  add(box, trimM, x, y, 3.64, .07, 1.35, .06, house);
+}
+for (const z of [-1.8, 1.4]) for (const y of [1.6, 4.5]) { add(box, trimM, 2.72, y, z, .1, 1.6, 1.5, house); add(box, glass, 2.78, y, z, .1, 1.35, 1.25, house); }
+
+// ---------- Statue of Liberty, 93 m ground to torch ----------
+const lib = new THREE.Group(); lib.position.set(-40, 0, -8); scene.add(lib);
+const granite = std("#c9bca4", .95), copper = std("#6fae97", .7, .1), gold = std("#f4b93a", .35, .6);
+const cyl = (r1, r2, h, n = 24) => new THREE.CylinderGeometry(r1, r2, h, n);
+add(cyl(19, 21, 9, 8), granite, 0, 4.5, 0, 1, 1, 1, lib);
+const sq = (r1, r2, h) => cyl(r1 * 1.414, r2 * 1.414, h, 4).rotateY(Math.PI / 4);
+add(sq(9.5, 11, 8), granite, 0, 13, 0, 1, 1, 1, lib);
+add(sq(6.3, 8.6, 25), granite, 0, 29.5, 0, 1, 1, 1, lib);
+add(sq(7.6, 7.2, 3), granite, 0, 43.5, 0, 1, 1, 1, lib);
+add(sq(6, 6.2, 2), granite, 0, 46, 0, 1, 1, 1, lib);
+const robe = new THREE.LatheGeometry([[5.2, 0], [5, 4], [4.3, 12], [4, 18], [4.2, 23], [3.7, 26.5], [1.5, 29]].map(p => new THREE.Vector2(...p)), 72);
+const rp = robe.attributes.position;
+for (let i = 0; i < rp.count; i++) {
+  const a = Math.atan2(rp.getZ(i), rp.getX(i)), f = 1 + .07 * Math.sin(a * 11 + rp.getY(i) * .12) * smoothstep(29, 14, rp.getY(i));
+  rp.setX(i, rp.getX(i) * f); rp.setZ(i, rp.getZ(i) * f * .85);
+}
+robe.computeVertexNormals();
+copper.side = THREE.DoubleSide;
+add(robe, copper, 0, 47, 0, 1, 1, 1, lib);
+function rod(a, b, r, mat, parent) {
+  const A = new V(...a), ax = new V(...b).sub(A), m = add(new THREE.CapsuleGeometry(r, ax.length(), 6, 14), mat, 0, 0, 0, 1, 1, 1, parent);
+  m.position.copy(A).addScaledVector(ax, .5); m.quaternion.setFromUnitVectors(new V(0, 1, 0), ax.normalize());
+}
+rod([0, 75, 0], [0, 77.5, 0], 1.3, copper, lib);
+add(new THREE.SphereGeometry(2.2, 24, 18), copper, 0, 79, .2, .9, 1.15, 1, lib);
+add(cyl(2.5, 2.3, 1), copper, 0, 80.4, .1, 1, 1, 1, lib);
+for (let i = 0; i < 7; i++) { const a = Math.PI * (i / 6); rod([Math.cos(a) * 2, 80.8 + Math.sin(a) * .8, .3], [Math.cos(a) * 4.6, 81 + Math.sin(a) * 3.4, .3], .22, copper, lib); }
+rod([-3, 73.5, 0], [-4.8, 80, .8], 1.35, copper, lib); rod([-4.8, 80, .8], [-5.1, 86.5, 1], 1, copper, lib);
+add(cyl(1.7, .7, 2), copper, -5.1, 88.4, 1, 1, 1, 1, lib);
+add(new THREE.SphereGeometry(1.25, 16, 12), gold, -5.1, 91, 1, 1, 1.6, 1, lib);
+rod([3, 73, 0], [4.6, 67, 1.8], 1.3, copper, lib);
+add(box, copper, 4.4, 68, 3, 3.6, 6.5, .9, lib).rotation.set(-.2, .3, -.2);
+
+// ---------- Burj Khalifa, 828 m ----------
+const burj = new THREE.Group(); burj.position.set(-350, 0, -60); burj.rotation.y = .3; scene.add(burj);
+const gb = canvas(128, 256);
+gb.fillStyle = "#9fb4c6"; gb.fillRect(0, 0, 128, 256);
+for (let y = 0; y < 32; y++) { gb.fillStyle = y % 8 ? "#6f8aa3" : "#e8eef2"; gb.fillRect(0, y * 8, 128, 5); }
+for (let x = 0; x < 16; x++) { gb.fillStyle = "#dce6ed88"; gb.fillRect(x * 8, 0, 2, 256); }
+const steelMat = h => new THREE.MeshStandardMaterial({ map: tex(gb, 1, Math.max(1, h / 90)), roughness: .35, metalness: .25 });
+let step = 0;
+for (let tier = 0; tier < 8; tier++) for (let wing = 0; wing < 3; wing++, step++) {
+  const h = 110 + step * 20.5, reach = 62 - tier * 6.6, r = 12.5 - tier * .55;
+  const a = wing * TAU / 3 + Math.PI / 2, m = steelMat(h);
+  add(cyl(r, r, h, 20), m, Math.cos(a) * reach, h / 2, Math.sin(a) * reach, 1, 1, 1, burj);
+  const slab = add(box, m, Math.cos(a) * reach / 2, h / 2, Math.sin(a) * reach / 2, reach, h, r * 1.7, burj);
+  slab.rotation.y = -a;
+}
+add(cyl(15, 17, 610, 24), steelMat(610), 0, 305, 0, 1, 1, 1, burj);
+add(cyl(9, 11, 70, 20), steelMat(70), 0, 645, 0, 1, 1, 1, burj);
+add(cyl(4.5, 7, 60, 16), steelMat(60), 0, 708, 0, 1, 1, 1, burj);
+add(cyl(.8, 3.6, 90, 12), std("#dfe7ec", .3, .5), 0, 783, 0, 1, 1, 1, burj);
+
+// ---------- clouds ----------
+const gc = canvas(512, 256);
+for (let i = 0; i < 70; i++) {
+  const x = 90 + rng() * 332, y = 165 - rng() * 75 * Math.sin((x - 60) / 400 * Math.PI), r = 26 + rng() * 42;
+  const q = gc.createRadialGradient(x, y, 0, x, y, r);
+  q.addColorStop(0, "#ffffff40"); q.addColorStop(1, "#ffffff00"); gc.fillStyle = q; gc.fillRect(0, 0, 512, 256);
+}
+const cloudMap = tex(gc), clouds = [];
+for (let i = 0; i < 26; i++) {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudMap, transparent: true, depthWrite: false, fog: false }));
+  const nearTower = i < 5;
+  s.userData = nearTower
+    ? { x: [-620, 420, 40, -260, 330][i], y: [560, 640, 470, 330, 380][i], z: [-200, 160, -190, -300, -260][i], w: [420, 330, 380, 440, 360][i] }
+    : { x: -5200 + rng() * 10000, y: 700 + rng() * 900, z: -3500 - rng() * 7000, w: 900 + rng() * 1100 };
+  s.scale.set(s.userData.w, s.userData.w * .5, 1); scene.add(s); clouds.push(s);
+}
+
+// ---------- timeline ----------
+const ease = (a, b, t) => { const u = clamp((t - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const buildS = t => ease(6.5, 8.2, t) + ease(9.9, 11.8, t) + ease(14.1, 17.8, t);
+const viewS = t => buildS(t) - 3 * ease(22.5, 24.6, t) + 3 * ease(26.9, 28.7, t);
+const frameH = [1.75, 10.92, 109.2, 1092.2], cxs = [-.12, -2.1, -14, -105];
+function nodeLerp(arr, s, log) {
+  const i = Math.min(2, Math.floor(s)), f = s - i;
+  return log ? Math.exp(lerp(Math.log(arr[i]), Math.log(arr[i + 1]), f)) : -Math.exp(lerp(Math.log(-arr[i]), Math.log(-arr[i + 1]), f));
+}
+const project = (x, y, z) => { const q = new V(x, y, z).project(camera); return [(1 + q.x) * st.W / 2, (1 - q.y) * st.H / 2]; };
+
+const marks = [
+  { k: 0, name: "PERSON", size: "1.75 m", at: [-.5, 1.75, 0] },
+  { k: 1, name: "HOUSE", size: "9 m", at: [-5.6, 9, -.6] },
+  { k: 2, name: "STATUE OF LIBERTY", size: "93 m", at: [-43, 93, -8] },
+  { k: 3, name: "BURJ KHALIFA", size: "828 m", at: [-350, 828, -60] }
+];
+const txt = (s, x, y, size, o = {}) => st.drawText(s, x, y, { size, weight: 900, align: "center", baseline: "middle", color: "#fff", strokeColor: "#0b1c30", strokeWidth: size * .13, shadowBlur: size * .16, shadowColor: "#0b1c3099", ...o });
+
+st.start(t => {
+  const { W, H, safe, isPortrait: p } = st;
+  const sB = buildS(t), sV = clamp(viewS(t), 0, 3);
+  const Hv = nodeLerp(frameH, sV, true);
+
+  // stacks: blocks land one after another as the total multiplies by ten
+  stacks.forEach((q, k) => {
+    const count = k === 0 ? 10 : 10 ** (sB - k + 1);
+    q.blocks.forEach((m, j) => {
+      const f = k === 0 ? 1 : clamp((count - j) / .9);
+      m.visible = k === 0 || (sB > k - .999 && f > 0);
+      m.position.y = (j + .5 + 1.1 * (1 - f) ** 2) * q.b;
+      if (k === 0) return;
+      // The new stack grows out of the last one, widening only as fast as the shot does.
+      const u = clamp(sB - k + 1), g = 10 ** (u - 1);
+      m.position.x = Math.exp(lerp(Math.log(stacks[k - 1].x), Math.log(q.x), u)) + m.userData.dx * g;
+      m.position.z = -.3 * q.b * g;
+      m.scale.set(q.b * 1.43 * g, q.b * .995, q.b * .62 * g);
+    });
+  });
+
+  // camera: constant framing in log scale, so each tenfold jump feels equal
+  const d = Hv * (p ? 2.2 : 1.75) / 2 / Math.tan(Math.PI / 12);
+  const yaw = lerp(.04, .3, smoothstep(0, .8, sV)) + .05 * Math.sin(t * .33) - .05 * ease(4.3, 6.4, t), pitch = .095 + .022 * Math.sin(t * .27 + 1);
+  const push = 1 - .03 * Math.sin(t * .5);
+  const target = new V(nodeLerp(cxs, sV, false), Hv * .5, 0);
+  camera.aspect = W / H; camera.near = d * .2; camera.far = 70000;
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(d * push).add(target);
+  camera.lookAt(target); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+
+  sun.target.position.copy(target);
+  sun.position.copy(target).add(new V(-.62, .95, .8).multiplyScalar(Hv * 4));
+  const c = sun.shadow.camera, span = Hv * 1.7;
+  c.left = c.bottom = -span; c.right = c.top = span; c.near = Hv * .3; c.far = Hv * 11; c.updateProjectionMatrix();
+  sun.shadow.normalBias = Hv * .0022;
+
+  for (const s of clouds) { s.position.set(s.userData.x + t * 7, s.userData.y, s.userData.z); s.material.opacity = .92 * smoothstep(1.9, 2.6, sV); }
+
+  // sky, with the pale band sitting on the true horizon
+  const hy = project(target.x - Math.sin(yaw) * 60000, 0, -Math.cos(yaw) * 60000)[1];
+  const g = ctx.createLinearGradient(0, 0, 0, H), e = clamp(hy / H, .05, .95);
+  g.addColorStop(0, "#2467b3"); g.addColorStop(e * .55, "#6aa6dc"); g.addColorStop(e, HAZE); g.addColorStop(1, HAZE);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  if (renderer.domElement.width !== W || renderer.domElement.height !== H) renderer.setSize(W, H, false);
+  renderer.render(scene, camera);
+  ctx.drawImage(renderer.domElement, 0, 0);
+
+  // ---------- type ----------
+  const cx = p ? W / 2 : W * .76, top0 = p ? safe.top + 95 : safe.top + 110, tw = p ? safe.w : W * .4;
+  const ask = t > 4.4 && t < 6.5;
+  const s = sV, millions = 10 ** s;
+  let money = millions > 999 ? "$1 BILLION" : `$${Math.round(millions)} MILLION`, tall = M * millions;
+  if (s > 2.9995) tall = M * 1000;
+  const metres = tall < 10 ? tall.toFixed(2) : tall < 20 ? tall.toFixed(1) : Math.round(tall).toLocaleString("en-US");
+  const feet = tall * 3.28084, ft = feet < 10 ? feet.toFixed(1) : Math.round(feet).toLocaleString("en-US");
+  const pop = 1 + .09 * [0, 4.4, 8.2, 11.8, 17.8, 24.6, 28.7].reduce((a, q) => a + (t >= q ? Math.exp(-(t - q) * 7) : 0), 0);
+  ctx.save(); ctx.translate(cx, top0); ctx.scale(pop, pop);
+  txt(ask ? "$1 BILLION?" : money, 0, 0, 148, { maxWidth: tw / 1.1, color: ask || millions > 999 ? "#ffd84a" : "#fff", role: "title" });
+  ctx.restore();
+  if (!ask) txt(`${metres} m  ·  ${ft} ft`, cx, top0 + 122, 62, { maxWidth: tw, weight: 800 });
+
+  for (const m of marks) {
+    const a = 1 - smoothstep(.06, .2, Math.abs(sV - m.k));
+    if (a < .02) continue;
+    const [x, y] = project(...m.at);
+    const lx = clamp(x, safe.left + 150, W - 200);
+    txt(m.name, lx, y - 84, 36, { alpha: a, maxWidth: 400 });
+    txt(m.size, lx, y - 42, 36, { alpha: a, color: "#ffd84a" });
+  }
+
+  // captions
+  const cue = cues.find(q => t >= q.start && t < q.end);
+  if (cue) txt(cue.text, cx, p ? 1540 : safe.bottom - 130, 64, { maxWidth: tw - 30, role: "caption" });
+  const note = smoothstep(.8, 1, sV);
+  if (note > .02) txt("Heights to scale. Stack widened to stay visible.", cx, p ? 1650 : safe.bottom - 40, 29, { alpha: note, weight: 700, maxWidth: tw });
+});
+</script>
+</body>
+</html>
