@@ -1,14 +1,14 @@
 // A flat, ink-outlined cartoon person drawn on a canvas that always faces the camera.
-// Units are metres, y up, origin between the feet. Total height including the cap: 1.75 m.
+// Units are metres, y up, origin between the feet. Total height including the cap: 1.65 m.
 import * as THREE from "three";
 import { clamp, lerp } from "/core/runtime/motion.js";
 
-const W = 1.9, H = 2.0, PX = 720, BASE = .06, INK = "#0a0a0c", LINE = .017;
+const W = 1.9, H = 2.0, PX = 720, BASE = .06, DROP = -.13, INK = "#0a0a0c", LINE = .017;
 const SKIN = ["#ffffff", "#cfd6df"], RED = ["#e5262b", "#a51219"], GREY = ["#a4a9b1", "#747a84"], BLUE = ["#2a62d0", "#173f96"], DARK = ["#3a3d45", "#1d1f25"];
 
 // Hands are targets in metres; look is the pupil direction; mouth: smile, open, flat, sad, grin.
 const POSES = {
-  point:  { l: [-.33, .86], r: [.62, 1.12], look: [.8, -.5], brow: .3, tilt: .03, mouth: "grin", hand: "point" },
+  point:  { l: [-.33, .86], r: [.62, 1.2], look: [.8, -.5], brow: .3, tilt: .03, mouth: "grin", hand: "point" },
   think:  { l: [.1, 1.06], r: [.075, 1.335], look: [.5, 1], brow: .6, tilt: -.05, mouth: "flat", hand: "fist" },
   awe:    { l: [-.5, 1.32], r: [.5, 1.32], look: [.7, .9], brow: 1, tilt: -.04, mouth: "open", hand: "open" },
   idle:   { l: [-.33, .84], r: [.33, .84], look: [.6, -.3], brow: .2, tilt: 0, mouth: "smile", hand: "relax" },
@@ -40,19 +40,18 @@ export function createCartoon(renderer) {
   const line = (d, w = .009, color = INK) => { g.strokeStyle = color; g.lineWidth = w; g.lineJoin = g.lineCap = "round"; g.stroke(new Path2D(d)); };
   const oval = (x, y, rx, ry) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); };
 
-  function limb(points, r0, r1, colors, detail) {
+  function limb(points, r0, r1, colors, swell = 0) {
     // Outline the whole bent limb as one shape, so the joint has no seam.
     const run = (dx, dy, extra, color) => {
       for (let i = 0; i < points.length - 1; i++) {
         const [a, b] = [points[i], points[i + 1]], n = 60;
         for (let k = 0; k <= n; k++) {
-          const u = (i + k / n) / (points.length - 1), r = Math.max(.002, lerp(r0, r1, u) + extra);
+          const u = (i + k / n) / (points.length - 1), r = Math.max(.002, lerp(r0, r1, u) + swell * Math.sin(clamp(u * 2 - 1) * Math.PI) ** 2 + extra);
           oval(lerp(a[0], b[0], k / n) + dx, lerp(a[1], b[1], k / n) + dy, r, r); g.fillStyle = color; g.fill();
         }
       }
     };
     run(0, 0, LINE / 2, INK); run(0, 0, -LINE / 2, colors[1]); run(-.009, .006, -LINE / 2 - .008, colors[0]);
-    detail?.();
   }
   // Two-bone arm: of the two possible elbows take the lower, more outward one, as real arms rest.
   function bend(s, h, out, len = .27) {
@@ -93,24 +92,30 @@ export function createCartoon(renderer) {
     }
     // trousers
     const hem = .085;
-    part(`M-.168 1.0 C-.18 .8 -.185 .4 -.178 ${hem} L-.034 ${hem} C-.03 .35 -.022 .6 0 .8 C.022 .6 .03 .35 .034 ${hem} L.178 ${hem} C.185 .4 .18 .8 .168 1.0 Z`, BLUE, () => {
-      g.fillStyle = "#4f85ea"; for (const s of [-1, 1]) g.fillRect(s < 0 ? -.2 : .02, hem - .01, .18, .045);
-      line(`M-.2 ${hem + .037} L-.02 ${hem + .037} M.02 ${hem + .037} L.2 ${hem + .037}`);
-      g.fillStyle = "#17409a"; g.fill(new Path2D("M0 .8 C-.03 .62 -.04 .4 -.045 .1 L.02 .1 L.03 .4 Z"));
-      line("M-.168 .9 C-.13 .89 -.1 .92 -.098 .965 M.168 .9 C.13 .89 .1 .92 .098 .965 M0 .8 L0 .955 M0 .84 C.03 .85 .034 .89 .034 .95");
-      line("M-.15 .52 C-.125 .505 -.1 .505 -.08 .515 M-.145 .485 C-.12 .474 -.1 .476 -.088 .482 M.15 .52 C.125 .505 .1 .505 .08 .515 M.145 .485 C.12 .474 .1 .476 .088 .482 M-.165 .2 C-.14 .185 -.12 .185 -.1 .195 M.165 .2 C.14 .185 .12 .185 .1 .195 M-.03 .77 C-.06 .75 -.08 .75 -.1 .755 M.03 .77 C.06 .75 .08 .75 .1 .755");
+    const short = d => { let k = 0; return d.replace(/-?\d*\.?\d+/g, n => k++ % 2 ? (n * .87).toFixed(4) : n); };
+    part(short(`M-.168 1.0 C-.18 .8 -.185 .4 -.178 ${hem} L-.034 ${hem} C-.03 .35 -.022 .6 0 .8 C.022 .6 .03 .35 .034 ${hem} L.178 ${hem} C.185 .4 .18 .8 .168 1.0 Z`), BLUE, () => {
+      g.fillStyle = "#4f85ea"; for (const s of [-1, 1]) g.fillRect(s < 0 ? -.2 : .02, hem * .87 - .01, .18, .042);
+      line(short(`M-.2 ${hem + .037} L-.02 ${hem + .037} M.02 ${hem + .037} L.2 ${hem + .037}`));
+      g.fillStyle = "#17409a"; g.fill(new Path2D(short("M0 .8 C-.03 .62 -.04 .4 -.045 .1 L.02 .1 L.03 .4 Z")));
+      line(short("M-.168 .9 C-.13 .89 -.1 .92 -.098 .965 M.168 .9 C.13 .89 .1 .92 .098 .965 M0 .8 L0 .955 M0 .84 C.03 .85 .034 .89 .034 .95"));
+      line(short("M-.15 .52 C-.125 .505 -.1 .505 -.08 .515 M-.145 .485 C-.12 .474 -.1 .476 -.088 .482 M.15 .52 C.125 .505 .1 .505 .08 .515 M.145 .485 C.12 .474 .1 .476 .088 .482 M-.165 .2 C-.14 .185 -.12 .185 -.1 .195 M.165 .2 C.14 .185 .12 .185 .1 .195 M-.03 .77 C-.06 .75 -.08 .75 -.1 .755 M.03 .77 C.06 .75 .08 .75 .1 .755"));
     });
-    line(`M-.032 ${hem} C-.028 .35 -.02 .6 0 .8 C.02 .6 .028 .35 .032 ${hem}`, LINE);
+    line(short(`M-.032 ${hem} C-.028 .35 -.02 .6 0 .8 C.02 .6 .028 .35 .032 ${hem}`), LINE);
+    g.save(); g.translate(0, DROP);
     part("M-.17 .965 L.17 .965 L.168 1.01 L-.168 1.01 Z", DARK, null, [0, .012], .012);
     part("M-.03 .958 L.03 .958 L.03 1.016 L-.03 1.016 Z", ["#f4c542", "#b98618"], () => line("M-.012 .974 L.012 .974 L.012 1 L-.012 1 Z", .007), [-.01, .008], .011);
 
-    g.save(); g.translate(sway, breathe);
+    g.translate(sway, breathe);
     const sL = [-.158, 1.285], sR = [.158, 1.285];
     const pose = (s, k, out) => { const p = bend(s, A[k], out), q = bend(s, B[k], out), mv = (u, v) => [lerp(u[0], v[0], m), lerp(u[1], v[1], m) + wob]; return [mv(p[0], q[0]), mv(p[1], q[1])]; };
     const [eL, hL] = pose(sL, "l", -1), [eR, hR] = pose(sR, "r", 1);
     const arm = (s, e, h, side, kind) => {
-      limb([s, e, h], .046, .034, SKIN);
-      const q = [lerp(s[0], e[0], .74), lerp(s[1], e[1], .74)]; limb([s, q], .062, .066, GREY);
+      limb([s, e, h], .046, .034, SKIN, .012);
+      const f = Math.atan2(h[1] - e[1], h[0] - e[0]), on = (u, v) => `${lerp(e[0], h[0], u) - Math.sin(f) * v} ${lerp(e[1], h[1], u) + Math.cos(f) * v}`;
+      line(`M${on(.3, side * .012)} C${on(.42, side * .03)} ${on(.55, side * .026)} ${on(.66, side * .008)}`, .008);
+      const q = [lerp(s[0], e[0], .74), lerp(s[1], e[1], .74)]; limb([s, q], .066, .066, GREY);
+      const w = Math.atan2(e[1] - s[1], e[0] - s[0]), at = (u, v) => `${lerp(s[0], e[0], u) - Math.sin(w) * v} ${lerp(s[1], e[1], u) + Math.cos(w) * v}`;
+      line(`M${at(.24, side * .03)} C${at(.36, side * .006)} ${at(.48, side * .006)} ${at(.58, side * .032)}`, .008, "#5b616b");
       const n = Math.atan2(e[1] - s[1], e[0] - s[0]), cx = Math.cos(n), cy = Math.sin(n), o = q.map((v, i) => v + [cx, cy][i] * .03);
       line(`M${o[0] - cy * .054} ${o[1] + cx * .054} L${o[0] + cy * .054} ${o[1] - cx * .054}`);
       hand(e, h, kind, side);
@@ -120,24 +125,25 @@ export function createCartoon(renderer) {
     if (!crossR) arm(sR, eR, hR, -1, near.hand);
     // neck and shirt
     part("M-.05 1.27 L-.046 1.4 L.046 1.4 L.05 1.27 Z", SKIN, () => { g.fillStyle = "#b9c2cd"; g.fillRect(-.1, 1.335, .2, .1); });
-    part("M-.176 .985 C-.18 1.1 -.176 1.18 -.205 1.27 C-.19 1.325 -.13 1.345 -.066 1.352 C-.04 1.315 .04 1.315 .066 1.352 C.13 1.345 .19 1.325 .205 1.27 C.176 1.18 .18 1.1 .176 .985 C.08 .97 -.08 .97 -.176 .985 Z", GREY, () => {
+    part("M-.174 .985 C-.17 1.07 -.186 1.17 -.216 1.262 C-.2 1.325 -.135 1.345 -.066 1.352 C-.04 1.315 .04 1.315 .066 1.352 C.135 1.345 .2 1.325 .216 1.262 C.186 1.17 .17 1.07 .174 .985 C.08 .97 -.08 .97 -.174 .985 Z", GREY, () => {
       line("M-.09 1.345 C-.05 1.288 .05 1.288 .09 1.345", .01);
       line("M-.18 1.015 C-.08 1.0 .08 1.0 .18 1.015", .008);
+      g.fillStyle = "#8a9099"; g.fill(new Path2D("M-.16 1.165 C-.14 1.095 -.035 1.09 0 1.128 C.035 1.09 .14 1.095 .16 1.165 C.14 1.115 .035 1.112 0 1.146 C-.035 1.112 -.14 1.115 -.16 1.165 Z"));
+      line("M-.152 1.15 C-.13 1.092 -.035 1.088 -.003 1.128 M.152 1.15 C.13 1.092 .035 1.088 .003 1.128 M0 1.128 L0 1.2", .0085, "#4b5059");
+      line("M0 1.09 L0 1.03 M-.06 1.068 C-.045 1.06 -.03 1.06 -.016 1.066 M.06 1.068 C.045 1.06 .03 1.06 .016 1.066", .007, "#5b616b");
       line("M.045 1.2 L.125 1.2 L.125 1.13 C.105 1.108 .065 1.108 .045 1.13 Z M.045 1.178 L.125 1.178", .009);
       line("M-.17 1.1 C-.14 1.09 -.12 1.075 -.105 1.055 M-.172 1.06 C-.15 1.052 -.135 1.043 -.125 1.03 M.17 1.075 C.145 1.066 .13 1.052 .12 1.035 M-.15 1.235 C-.14 1.215 -.138 1.2 -.14 1.18 M.158 1.24 C.148 1.222 .146 1.21 .148 1.2");
     });
 
-    // head: squared jaw, ears, face, cap
+    // head: a perfect circle, face, cap
     g.save(); g.translate(0, 1.36); g.rotate(-tilt); 
-    for (const s of [-1, 1]) { g.save(); g.scale(s, 1);
-      part("M.148 .165 C.185 .2 .205 .165 .196 .13 C.19 .1 .165 .085 .146 .1 Z", SKIN, null, [-.01, .008]); line("M.166 .155 C.182 .16 .184 .135 .17 .125", .008); g.restore(); }
-    part("M-.158 .24 C-.165 .15 -.156 .09 -.128 .045 C-.095 .004 -.05 -.012 0 -.012 C.05 -.012 .095 .004 .128 .045 C.156 .09 .165 .15 .158 .24 C.12 .34 -.12 .34 -.158 .24 Z", SKIN, () => {
-      g.fillStyle = "#c3ccd6"; g.fill(new Path2D("M-.17 .245 L.17 .245 L.17 .222 C.05 .2 -.05 .2 -.17 .222 Z"));
-    }, [-.03, .014]);
+    part("M-.178 .165 A.178 .178 0 1 0 .178 .165 A.178 .178 0 1 0 -.178 .165 Z", SKIN, () => {
+      g.fillStyle = "#c3ccd6"; g.fill(new Path2D("M-.19 .27 L.19 .27 L.19 .246 C.05 .222 -.05 .222 -.19 .246 Z"));
+    }, [-.024, .014]);
     const blink = still ? 1 : (() => { const p = (t + .8) % 3.1; return p < .14 ? Math.abs(p - .07) / .07 : 1; })();
     const wide = near.mouth === "open" ? 1.14 : 1;
     for (const s of [-1, 1]) {
-      const x = s * .062, y = .117;
+      const x = s * .062, y = .137;
       if (blink < .3) { line(`M${x - .036} ${y - .004} C${x - .015} ${y - .02} ${x + .015} ${y - .02} ${x + .036} ${y - .004}`, .013); }
       else {
         oval(x, y, .041 * wide, .05 * wide * blink); g.fillStyle = "#fff"; g.fill(); g.save(); g.clip();
@@ -148,6 +154,7 @@ export function createCartoon(renderer) {
       const by = y + .066 + Math.max(0, brow) * .008, inner = brow < 0 ? -brow * .022 : -.004;
       line(`M${x - s * .034} ${by + inner} L${x + s * .036} ${by + (brow < 0 ? -.012 : .004)}`, .018);
     }
+    g.save(); g.translate(0, .016);
     line("M.002 .104 C.02 .09 .022 .074 -.002 .072", .011);
     const mouth = near.mouth;
     if (mouth === "smile") line("M-.045 .045 C-.02 .022 .03 .022 .052 .05 M.046 .054 L.06 .046", .012);
@@ -155,6 +162,8 @@ export function createCartoon(renderer) {
     if (mouth === "sad") line("M-.044 .022 C-.02 .052 .025 .052 .048 .024", .013);
     if (mouth === "grin") part("M-.056 .056 C-.02 .044 .03 .044 .062 .06 C.056 .012 .03 .002 .002 .002 C-.028 .002 -.05 .018 -.056 .056 Z", ["#7c1218", "#7c1218"], () => { g.fillStyle = "#fff"; g.fillRect(-.08, .036, .17, .03); g.fillStyle = "#ef6a6f"; oval(.008, .004, .03, .014); g.fill(); }, [0, 0], .012);
     if (mouth === "open") part("M0 .058 C.034 .058 .04 .03 .036 .014 C.03 -.004 -.03 -.004 -.036 .014 C-.04 .03 -.034 .058 0 .058 Z", ["#7c1218", "#7c1218"], () => { g.fillStyle = "#ef6a6f"; oval(0, .004, .026, .014); g.fill(); }, [0, 0], .012);
+    g.restore();
+    g.save(); g.translate(0, .022);
     // cap: dome with stitched panels, button, front patch and a brim pushed to one side
     part("M-.17 .222 C-.18 .33 -.1 .386 0 .386 C.1 .386 .18 .33 .17 .222 C.08 .25 -.08 .25 -.17 .222 Z", RED, () => {
       line("M0 .386 C-.05 .34 -.062 .29 -.06 .23 M0 .386 C.06 .34 .076 .29 .078 .23 M-.02 .384 C-.11 .355 -.14 .3 -.142 .23 M.02 .384 C.115 .35 .145 .3 .146 .23", .008);
@@ -164,7 +173,7 @@ export function createCartoon(renderer) {
     });
     part("M-.015 .381 C-.012 .398 .012 .398 .015 .381 Z", RED, null, [-.005, .004], .011);
     part("M-.176 .226 C-.08 .256 .08 .256 .176 .226 C.235 .218 .262 .2 .25 .188 C.16 .2 .06 .212 -.03 .206 C-.1 .204 -.17 .2 -.182 .206 C-.19 .212 -.186 .222 -.176 .226 Z", RED, () => line("M-.16 .216 C-.06 .234 .1 .23 .225 .204", .007), [-.012, .012]);
-    g.restore();
+    g.restore(); g.restore();
 
     if (crossL) { arm(sL, eL, hL, 1, near.hand === "fist" ? "relax" : near.hand);
       if (b === "watch" || a === "watch") { const q = [lerp(eL[0], hL[0], .78), lerp(eL[1], hL[1], .78)]; g.save(); g.translate(...q); g.rotate(Math.atan2(hL[1] - eL[1], hL[0] - eL[0]));
@@ -175,7 +184,12 @@ export function createCartoon(renderer) {
   }
 
   // beats: [[time, pose], ...] in order. Each change eases over .35 s with a small overshoot.
-  return { mesh, update(t, beats) {
+  // Same drawing on the 2D stage: feet at (x, y), px pixels per metre.
+  const stamp = (ctx, x, y, px) => {
+    ctx.save(); ctx.fillStyle = "#0b1c3066"; ctx.beginPath(); ctx.ellipse(x + .06 * px, y + .005 * px, .36 * px, .055 * px, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.imageSmoothingQuality = "high"; ctx.drawImage(c, x - W / 2 * px, y - (H - BASE) * px, W * px, H * px); ctx.restore();
+  };
+  return { mesh, stamp, update(t, beats) {
     let i = beats.findLastIndex(q => t >= q[0]); if (i < 0) i = 0;
     const u = clamp((t - beats[i][0]) / .35), e = 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2;
     draw(t, beats[Math.max(0, i - 1)][1], beats[i][1], i ? e : 1);

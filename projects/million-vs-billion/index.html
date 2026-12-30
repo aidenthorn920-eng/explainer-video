@@ -176,13 +176,15 @@ function batch(list, geo, mat, colors) {
 batch(trunks, box, std("#6b5240"));
 batch(crowns, new THREE.IcosahedronGeometry(1, 2), std("#ffffff", 1), ["#5d8143", "#6f9350", "#4e7240"]);
 
-// ---------- person, 1.75 m: a flat cartoon standing in the 3D world ----------
+// ---------- person, 1.65 m: a flat cartoon standing in the 3D world ----------
 const person = createCartoon(renderer);
 person.mesh.position.set(-.5, .02, .12); scene.add(person.mesh);
 const acting = [
   [0, "idle"], [.9, "point"], [L[1].at, "think"], [L[2].at + .1, "awe"],
-  [L[7].at + .6, "point"], [L[8].at + .35, "toss"], [L[8].end - .55, "broke"], [L[9].at, "awe"],
-  [L[14].at - .8, "think"], [L[14].at + 1.1, "watch"], [L[15].at - .1, "awe"]
+  [L[3].at + .9, "point"], [L[4].at, "think"], [L[5].at + .2, "awe"], [L[6].at, "point"],
+  [L[7].at + .6, "point"], [L[8].at + .35, "toss"], [L[8].end - .55, "broke"], [L[9].at + 1.2, "idle"],
+  [L[10].at, "watch"], [L[11].at, "think"], [L[12].at, "awe"], [L[13].at, "watch"], [L[13].at + 1.6, "broke"],
+  [L[14].at - .8, "think"], [L[14].at + 1.1, "watch"], [L[15].at - .1, "awe"], [L[16].at, "idle"], [L[17].at, "point"]
 ];
 
 // ---------- house, 9 m ----------
@@ -290,7 +292,7 @@ function nodeLerp(arr, s, log) {
 const project = (x, y, z) => { const q = new V(x, y, z).project(camera); return [(1 + q.x) * st.W / 2, (1 - q.y) * st.H / 2]; };
 
 const marks = [
-  { k: 0, name: "PERSON", size: "1.75 m", at: [-.5, 1.75, 0] },
+  { k: 0, name: "PERSON", size: "1.65 m", at: [-.5, 1.66, 0] },
   { k: 1, name: "HOUSE", size: "9 m", at: [-5.6, 9, -.6] },
   { k: 2, name: "STATUE OF LIBERTY", size: "93 m", at: [-43, 93, -8] },
   { k: 3, name: "BURJ KHALIFA", size: "828 m", at: [-350, 828, -60] }
@@ -331,7 +333,7 @@ st.start(t => {
 
   // Shadows swing round the tower while the centuries pass.
   const century = ramp(L[12].at, L[13].end, t), sweep = century * TAU * 2, calm = Math.sin(century * Math.PI);
-  person.mesh.rotation.y = yaw; if (sV < 2) person.update(t, acting);
+  person.mesh.rotation.y = yaw; person.update(t, acting);
   sun.target.position.copy(target);
   sun.position.copy(target).add(new V(-.62 + 1.1 * Math.sin(sweep) * calm, .95, .8).multiplyScalar(Hv * 4));
   const c = sun.shadow.camera, span = Hv * 1.7;
@@ -377,6 +379,10 @@ st.start(t => {
     txt(m.name, lx, y - 84, 36, { alpha: a, maxWidth: 400 });
     txt(m.size, lx, y - 42, 36, { alpha: a, color: "#ffd84a" });
   }
+
+  // In the wide shots he would be a speck, so he steps in at the corner and reacts from there.
+  const inn = smoothstep(1.12, 1.5, sV);
+  if (inn > 0) person.stamp(ctx, lerp(-190, p ? 158 : 200, inn), p ? 1452 : H - 70, p ? 262 : 300);
 
   // captions
   const cue = cues.find(q => t >= q.start && t < q.end);
