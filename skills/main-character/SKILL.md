@@ -1,13 +1,14 @@
 ---
 name: main-character
-description: The user's own recurring main character, a flat 2D cartoon guy with a big, perfectly round white head, sleepy unimpressed eyes, a purple pill-shaped shirt with a gold lightning bolt and mint stripe, and thin dark stick arms and legs. Use this skill whenever the user asks for a main character, character, host, mascot, narrator figure, stick figure, cartoon guy, "my guy", "my character" or "the same character" in a video, animation, thumbnail, image or page, and whenever a video being made for them needs a person on screen, even if they don't name this skill. Provides the exact drawing code, poses and a reference picture so the character looks identical every time. Skip it only when the user describes a different character or asks for a real person.
+description: Gerald, the user's own recurring main character, a flat 2D cartoon guy with a big, perfectly round white head, sleepy unimpressed eyes, a purple pill-shaped shirt with a gold lightning bolt and mint stripe, and thin dark stick arms and legs. Use this skill whenever the user mentions Gerald or asks for a main character, character, host, mascot, narrator figure, stick figure, cartoon guy, "my guy", "my character" or "the same character" in a video, animation, thumbnail, image or page, and whenever a video being made for them needs a person on screen, even if they don't name this skill. Provides the exact drawing code, poses and a reference picture so the character looks identical every time. Skip it only when the user describes a different character or asks for a real person.
 ---
 
-# Main character
+# Gerald, the main character
 
 The user picked this character and wants the exact same one every time. So draw him with the bundled code. Redrawing him from a description gives a lookalike, which is what this skill exists to prevent.
 
 - `assets/character.js`: the character. Plain JavaScript, no dependencies, works on a 2D canvas or as a flat figure in a Three.js world.
+- `assets/cast.js`: the same code plus the supporting cast.
 - `assets/reference.png`: every pose. Look at it first.
 - `scripts/snapshot.cjs`: writes transparent PNGs of any pose: `node scripts/snapshot.cjs <outDir> [pose ...]` (needs Playwright).
 
@@ -57,6 +58,18 @@ For a new pose, pass `createCharacter({ poses: { cheer: { l: [-.35, 1.45], r: [.
 - Keep him on screen. In wide shots where he would be a speck, `stamp` him in a lower corner, reacting. The user asked for this.
 - Keep captions and labels clear of him.
 - With the explainer-video skill, use him in place of any person or figure the template has.
+
+## Other characters
+
+The user wants everyone else to share his body style but look different: their own shirt colors, some with hats, some without. Only Gerald wears purple with the lightning bolt. Use the ready-made cast in `assets/cast.js`, which draws Gerald identically and adds walking legs:
+
+```js
+import { createCharacter, CAST } from "./cast.js";
+const friend = createCharacter({ ...CAST.rose }); // rose, teal, amber, sky, moss, coal, pink, artist
+friend.update(t, beats, { walk: t * .9, turn: 1 }); // walk = step cycles, turn = 1 right or -1 left; leave both out to stand still
+```
+
+Hats: `straw`, `tricorn`, `bonnet`, `cap`, `top`, `beret`. Emblems: `buttons`, `stripes`, `apron`, `none`. Mix them with new `colors` for more people.
 
 ## With AI image or video generators
 

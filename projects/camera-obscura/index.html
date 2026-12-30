@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Room That Shows a Moving Picture</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { clamp, lerp, smoothstep, createRng, TAU } from "/core/runtime/motion.js";
+import { createCharacter, CAST } from "./character.js";
+
+// Metres. The dark room is x -4..0, its opening sits in the wall at x = 0, the street runs along z beyond it.
+// The picture on the wall is a real pinhole view: a camera in the opening films the street, and the wall shows it turned 180 degrees.
+const SHADE = .23;                       // strength of every painted shadow texture
+const HOLE = 2.3, ROOM = { d: 4, w: 5.4, h: 5 }, PIC = 5;
+const { duration: DUR, lines: L } = await (await fetch("./lines.json")).json(); // written by voice.py
+const cues = await (await fetch("./cues.json")).json();
+const cueAt = s => cues.find(c => c.text.startsWith(s)).start;
+const T = {                               // shot starts
+  close: L[1].at - .12, none: L[3].at - .15, title: L[4].at - .25, street: L[5].at - .25, beam: cueAt("with a small") + 1.15,
+  artist: L[6].at - .2, rays: L[7].at - .25, flip: L[10].at - .2, lens: L[11].at - .2, sharp: L[11].at + 1.45, end: L[12].at - .25
+};
+const order = Object.entries(T);
+const shotAt = t => { let k = "enter"; for (const [n, a] of order) if (t >= a) k = n; return k; };
+const keep = cueAt("worked out how"), photo = cueAt("a photograph");
+const st = new ExplainerStage({
+  id: "camera-obscura", title: document.title, duration: DUR, fps: 30, bg: "#1d1730",
+  events: [
+    [.1, "riser", .45], [cueAt("upside down") - .05, "sub_drop", .7], [T.none, "whoosh", .5], [cueAt("projector"), "pop", .55], [cueAt("But there"), "pop", .0], [cueAt("or electricity"), "pop", .55], [cueAt("But there") + .55, "pop", .55],
+    [T.title, "whoosh", .6], [cueAt("camera obscura"), "stamp", .75], [T.street, "whoosh", .5], [T.beam - 1.2, "riser", .5], [T.beam, "sub_drop", .55],
+    [T.artist, "whoosh", .5], [L[6].at + .9, "paper_flip", .45], [T.rays, "whoosh", .55], [L[8].at + .1, "data_tick", .55], [cueAt("and reach"), "pop", .5], [L[9].at + .1, "data_tick", .55], [L[9].at + 1.1, "pop", .5],
+    [L[10].at + .5, "whoosh", .85], [L[10].at + 1.15, "stamp", .6], [T.lens, "whoosh", .4], [T.lens + 1.0, "stamp", .7], [T.sharp + .3, "riser", .5], [T.end, "whoosh", .5], [keep, "whoosh", .5], [photo + .1, "stamp", .8]
+  ].filter(e => e[2]).map(([t, sfx, gain]) => ({ t: Math.max(0, t), sfx, gain }))
+});
+st.meta.bgm = "docu_drone";
+st.meta.narration = L.map(({ at, text }) => ({ at, text }));
+st.minimalHud = true;
+const ctx = st.ctx;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(46, 9 / 16, .05, 200);
+const hemi = new THREE.HemisphereLight(0xdfeaff, 0xb79d7c, 1.7);
+const sun = new THREE.DirectionalLight(0xffe2b0, 3.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = .04;
+Object.assign(sun.shadow.camera, { left: -19, right: 19, top: 19, bottom: -19, near: 1, far: 80 });
+sun.target.position.set(6, 0, 1);
+const glow = new THREE.PointLight(0xffd9a0, 0, 9, 1.6); glow.position.set(-2.6, 2.2, 0);
+scene.add(hemi, sun, sun.target, glow);
+
+// ---------- painted textures ----------
+const rng = createRng(41), rnd = (a, b) => a + (b - a) * rng(), INK = "#2a1c1a", SH = `rgba(38,20,62,${SHADE})`;
+const canvas = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c.getContext("2d"); };
+function tex(g, rx = 1, ry = 1) { const t = new THREE.CanvasTexture(g.canvas); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; }
+function brush(g, x, y, w, h, n, dark = SH, light = "rgba(255,246,220,.16)") { // short dabs of shade and light
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.lineCap = "round";
+  for (let i = 0; i < n; i++) { const a = rnd(0, w) + x, b = rnd(0, h) + y, l = rnd(14, 60); g.globalAlpha = rnd(.25, .8); g.strokeStyle = rng() < .6 ? dark : light; g.lineWidth = rnd(2, 11); g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo(a + l / 2, b + rnd(-7, 7), a + l, b + rnd(-6, 6)); g.stroke(); }
+  g.restore();
+}
+function hatch(g, x, y, w, h, gap = 11, fade = 1) { // slanted pencil shading, thinning out towards the left
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.strokeStyle = SH; g.lineCap = "round";
+  for (let i = -h; i < w; i += gap) { const u = clamp((i + h) / (w + h)); g.globalAlpha = lerp(1, u, fade); g.lineWidth = rnd(1.6, 4); g.beginPath(); g.moveTo(x + i + rnd(-3, 3), y + h); g.lineTo(x + i + h * .8, y); g.stroke(); }
+  g.restore();
+}
+const softEdge = (g, w, h, a = SHADE) => { for (const [x0, y0, x1, y1] of [[0, h, 0, h * .62], [w, 0, w * .72, 0], [0, 0, 0, h * .2]]) { const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, `rgba(38,20,62,${a * 1.7})`); q.addColorStop(1, "rgba(38,20,62,0)"); g.fillStyle = q; g.fillRect(0, 0, w, h); } };
+const paint = (map, extra = {}) => new THREE.MeshStandardMaterial({ map, roughness: 1, ...extra });
+const flat = (map, extra = {}) => new THREE.MeshBasicMaterial({ map, transparent: true, toneMapped: false, ...extra });
+function add(geo, mat, x, y, z, parent = scene) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; }
+const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+
+function cobbles() {
+  const g = canvas(1024, 1024); g.fillStyle = "#b39a78"; g.fillRect(0, 0, 1024, 1024);
+  for (let r = 0; r < 16; r++) for (let i = -1; i < 13; i++) { const x = i * 85 + (r % 2) * 42 + rnd(-5, 5), y = r * 64 + rnd(-4, 4); g.fillStyle = `hsl(${rnd(28, 42)} ${rnd(18, 32)}% ${rnd(62, 76)}%)`; g.beginPath(); g.roundRect(x, y, 78, 56, 20); g.fill(); g.save(); g.clip(); g.fillStyle = SH; g.fillRect(x, y + 38, 90, 30); g.restore(); g.strokeStyle = "#6f5846"; g.lineWidth = 3.5; g.stroke(); }
+  brush(g, 0, 0, 1024, 1024, 420); return tex(g, 7, 12);
+}
+function planks(base, n, w = 1024, h = 1024) {
+  const g = canvas(w, h); for (let i = 0; i < n; i++) { const y = i * h / n; g.fillStyle = base[i % base.length]; g.fillRect(0, y, w, h / n); g.strokeStyle = INK; g.lineWidth = 5; g.strokeRect(-9, y, w + 18, h / n); g.strokeStyle = SH; for (let k = 0; k < 6; k++) { g.lineWidth = rnd(1.5, 4); const yy = y + rnd(8, h / n - 8); g.beginPath(); g.moveTo(0, yy); g.bezierCurveTo(w * .3, yy + rnd(-9, 9), w * .6, yy + rnd(-9, 9), w, yy); g.stroke(); } }
+  brush(g, 0, 0, w, h, 260); return g;
+}
+function plaster(color, w = 1024, h = 1024, n = 480) { const g = canvas(w, h); g.fillStyle = color; g.fillRect(0, 0, w, h); brush(g, 0, 0, w, h, n); return g; }
+function stone() {
+  const g = canvas(1024, 1024); g.fillStyle = "#7d6b67"; g.fillRect(0, 0, 1024, 1024);
+  for (let r = 0; r < 12; r++) { let x = -rnd(0, 90); while (x < 1024) { const w = rnd(90, 190); g.fillStyle = `hsl(${rnd(18, 40)} ${rnd(12, 26)}% ${rnd(58, 74)}%)`; g.beginPath(); g.roundRect(x + 3, r * 85.3 + 3, w - 6, 79, 13); g.fill(); g.save(); g.clip(); hatch(g, x, r * 85.3 + 44, w, 42, 9, .5); g.restore(); g.strokeStyle = "#4e3f3f"; g.lineWidth = 4; g.stroke(); x += w; } }
+  brush(g, 0, 0, 1024, 1024, 300); return g;
+}
+const tiles = c => { const g = canvas(512, 512); g.fillStyle = c[1]; g.fillRect(0, 0, 512, 512); for (let r = 0; r < 9; r++) for (let i = -1; i < 9; i++) { g.fillStyle = c[Math.floor(rnd(0, 2.99))]; g.beginPath(); g.roundRect(i * 64 + (r % 2) * 32, r * 57 - 14, 62, 72, [0, 0, 28, 28]); g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke(); } brush(g, 0, 0, 512, 512, 90); return tex(g, .42, .42); };
+const roofs = [["#d9603f", "#c4492f", "#e4785a"], ["#3f9b93", "#2f827c", "#58b1a8"], ["#8a6bb8", "#74579f", "#9d80c8"], ["#c98a3a", "#b07428", "#dba354"]].map(c => paint(tiles(c)));
+function facade(color, w, h, i) {
+  const k = 100, g = canvas(w * k, h * k), W = w * k, Hh = h * k; g.fillStyle = color; g.fillRect(0, 0, W, Hh); brush(g, 0, 0, W, Hh, 130);
+  const beam = (x, y, a, b) => { g.fillStyle = "#6a4129"; g.fillRect(x, y, a, b); g.fillStyle = SH; g.fillRect(x, y + (a > b ? b * .6 : 0), a, a > b ? b * .4 : b); g.strokeStyle = INK; g.lineWidth = 3; g.strokeRect(x, y, a, b); };
+  const floors = Math.round(h / 2.7), fh = Hh / floors, n = w > 3.7 ? 3 : 2;
+  hatch(g, W * .55, 0, W * .45, Hh, 13);
+  if (i % 3) for (let f = 1; f < floors; f++) beam(0, f * fh - 9, W, 18);
+  if (i % 3 === 1) for (let q = 0; q <= n; q++) beam(clamp(q * W / n - 8, 0, W - 16), 0, 16, Hh - fh);
+  for (let f = 0; f < floors; f++) for (let q = 0; q < n; q++) {
+    const cx = (q + .5) * W / n, y = f * fh + fh * .26, ww = 62, wh = fh * .5, door = f === floors - 1 && q === i % n;
+    if (door) { g.fillStyle = ["#2f7d6d", "#8c3b34", "#355c9a"][i % 3]; g.beginPath(); g.roundRect(cx - 42, f * fh + fh * .22, 84, fh * .78, [40, 40, 0, 0]); g.fill(); g.strokeStyle = INK; g.lineWidth = 5; g.stroke(); hatch(g, cx - 40, f * fh + fh * .3, 80, fh * .7, 9); g.fillStyle = "#f4c95d"; g.beginPath(); g.arc(cx + 24, f * fh + fh * .64, 6, 0, TAU); g.fill(); continue; }
+    g.fillStyle = "#324863"; g.fillRect(cx - ww / 2, y, ww, wh); g.fillStyle = "#9fc6de88"; g.beginPath(); g.moveTo(cx - ww / 2, y + wh); g.lineTo(cx - ww / 2, y); g.lineTo(cx + ww * .2, y); g.fill();
+    g.strokeStyle = "#fff3d8"; g.lineWidth = 7; g.strokeRect(cx - ww / 2, y, ww, wh); g.lineWidth = 4; g.beginPath(); g.moveTo(cx, y); g.lineTo(cx, y + wh); g.moveTo(cx - ww / 2, y + wh / 2); g.lineTo(cx + ww / 2, y + wh / 2); g.stroke(); g.strokeStyle = INK; g.lineWidth = 3; g.strokeRect(cx - ww / 2 - 5, y - 5, ww + 10, wh + 10);
+    for (const s of [-1, 1]) { const sx = cx + s * (ww / 2 + 17) - 12; g.fillStyle = ["#3c8f86", "#c0503f", "#4a6fb5", "#7f9a3b"][i % 4]; g.fillRect(sx, y - 3, 24, wh + 6); hatch(g, sx, y, 24, wh, 7, 0); g.strokeRect(sx, y - 3, 24, wh + 6); }
+    if ((f + q + i) % 2) { g.fillStyle = "#7a4a2c"; g.fillRect(cx - 38, y + wh + 6, 76, 13); g.strokeRect(cx - 38, y + wh + 6, 76, 13); for (let b = 0; b < 7; b++) { g.fillStyle = b % 2 ? "#5f9b45" : ["#ff6f61", "#ffd23f", "#f59ad0"][i % 3]; g.beginPath(); g.arc(cx - 32 + b * 11, y + wh + 2 - (b % 2) * 5, 8, 0, TAU); g.fill(); } }
+  }
+  softEdge(g, W, Hh); g.strokeStyle = INK; g.lineWidth = 9; g.strokeRect(0, 0, W, Hh);
+  return g;
+}
+function gable(w, rise, depth, front, side) { // ridge runs along x
+  const s = new THREE.Shape([new THREE.Vector2(-w / 2, 0), new THREE.Vector2(w / 2, 0), new THREE.Vector2(0, rise)]);
+  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false }), [front, side]); m.rotation.y = Math.PI / 2; m.castShadow = m.receiveShadow = true; scene.add(m); return m;
+}
+
+// ---------- street ----------
+const ground = add(new THREE.PlaneGeometry(60, 90), paint(cobbles()), 10, 0, 0); ground.rotation.x = -Math.PI / 2;
+const colors = ["#f3d9a6", "#e9a98c", "#cfe0c3", "#f0c86a", "#c9d6ea", "#f4e6cf", "#d9b3cf"];
+{ let z = -24, i = 0; const sidePl = paint(tex(plaster("#cbb08c", 512, 512, 150)));
+  while (z < 25) {
+    const w = rnd(3.1, 4.5), h = rnd(4.2, 6), m = paint(tex(facade(colors[i % 7], w, h, i)));
+    add(box(4, h, w), [sidePl, m, sidePl, sidePl, sidePl, sidePl], 15.2, h / 2, z + w / 2);
+    const r = gable(w + .5, w * .5, 4.5, roofs[(i * 3 + 1) % 4], roofs[(i * 3 + 1) % 4]); r.position.set(12.9, h, z + w / 2);
+    if (i % 2) { const c = add(box(.55, 1.5, .55), sidePl, 15, h + w * .5, z + w * .75); c.receiveShadow = false; }
+    z += w + .06; i++;
+  }
+  // church tower and far hills
+  add(box(3, 15, 3), paint(tex(facade("#e6dcc6", 3, 15, 0))), 24, 7.5, -3.6); const spire = add(new THREE.ConeGeometry(2.4, 6, 4), roofs[1], 24, 18, -3.6); spire.rotation.y = Math.PI / 4;
+}
+const leafT = c => { const g = canvas(512, 512); for (let k = 0; k < 3; k++) for (let i = 0; i < 26; i++) { const a = rnd(0, TAU), r = rnd(0, 150) * (1 - k * .15); g.fillStyle = c[k]; g.beginPath(); g.arc(256 + Math.cos(a) * r - k * 16, 256 + Math.sin(a) * r - k * 22, rnd(44, 82) * (1 - k * .22), 0, TAU); g.fill(); } g.globalCompositeOperation = "source-atop"; hatch(g, 180, 200, 330, 310, 13); const o = canvas(512, 512); for (let i = 0; i < 16; i++) { o.drawImage(g.canvas, Math.cos(i / 16 * TAU) * 6, Math.sin(i / 16 * TAU) * 6); } o.globalCompositeOperation = "source-in"; o.fillStyle = INK; o.fillRect(0, 0, 512, 512); o.globalCompositeOperation = "source-over"; o.drawImage(g.canvas, 0, 0); return tex(o); };
+const leaves = [leafT(["#4f8b46", "#6cab54", "#97cb6b"]), leafT(["#c77a2c", "#e39a3c", "#f6c05d"])], turners = [];
+function tree(x, z, s, k) { const trunk = add(new THREE.CylinderGeometry(.11 * s, .17 * s, 2 * s, 8), paint(tex(planks(["#7a5334"], 6, 256, 256))), x, s, z); const m = add(new THREE.PlaneGeometry(3 * s, 3 * s), new THREE.MeshBasicMaterial({ map: leaves[k], alphaTest: .4, toneMapped: false, side: THREE.DoubleSide }), x, 2.9 * s, z); m.receiveShadow = false; m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: leaves[k], alphaTest: .4, side: THREE.DoubleSide }); turners.push(m); }
+tree(11.4, 4.3, 1.15, 0); tree(11.2, -5.2, 1.05, 1); tree(11.6, 13, 1.2, 0); tree(11.3, -12, 1.2, 0); tree(1.6, -5.4, 1, 1); tree(1.7, 5.3, 1.05, 0);
+{ // market cart and barrels
+  const wood = paint(tex(planks(["#a06b3f", "#8f5c33"], 4, 512, 512))), cart = new THREE.Group(); cart.position.set(10.3, 0, -1.6); scene.add(cart);
+  add(box(1, .5, 2), wood, 0, .85, 0, cart); const cloth = canvas(512, 256); for (let i = 0; i < 8; i++) { cloth.fillStyle = i % 2 ? "#fff3dc" : "#e2574c"; cloth.fillRect(i * 64, 0, 64, 256); } brush(cloth, 0, 0, 512, 256, 60); softEdge(cloth, 512, 256);
+  const aw = add(box(1.5, .07, 2.4), paint(tex(cloth)), 0, 2.05, 0, cart); aw.rotation.z = .16; for (const q of [-1, 1]) add(box(.07, 1.3, .07), wood, -.45, 1.5, q * .95, cart);
+  for (const q of [-.7, .7]) { const w = add(new THREE.CylinderGeometry(.42, .42, .09, 20), wood, -.56, .42, q, cart); w.rotation.z = Math.PI / 2; }
+  ["#e2574c", "#f2a01f", "#7fae3d", "#e2574c", "#f2a01f"].forEach((c, i) => { for (let j = 0; j < 2; j++) add(new THREE.SphereGeometry(.14, 12, 10), new THREE.MeshStandardMaterial({ color: c, roughness: .8 }), -.3 + j * .3, 1.17, -.75 + i * .37, cart); });
+  for (const [x, z] of [[10.9, 1.4], [10.5, 1.95], [2.1, 3.6]]) add(new THREE.CylinderGeometry(.3, .27, .8, 14), wood, x, .4, z);
+}
+const sky = new THREE.Mesh(new THREE.SphereGeometry(110, 24, 24), new THREE.MeshBasicMaterial({ side: THREE.BackSide, toneMapped: false, map: (() => { const g = canvas(8, 512), q = g.createLinearGradient(0, 0, 0, 512); q.addColorStop(0, "#3f8fcf"); q.addColorStop(.3, "#78bde2"); q.addColorStop(.47, "#f7e3b9"); q.addColorStop(.56, "#e7d2a4"); g.fillStyle = q; g.fillRect(0, 0, 8, 512); return tex(g); })() })); scene.add(sky);
+const clouds = []; for (let i = 0; i < 12; i++) {
+  const g = canvas(512, 256), puffs = Array.from({ length: 9 }, (_, k) => [90 + k * 41, 150 - Math.sin(k / 8 * Math.PI) * rnd(20, 62), rnd(34, 62)]);
+  for (const [c, dy, s] of [["#b9b3da", 0, 1.04], ["#ffffff", -12, .97]]) { g.fillStyle = c; g.beginPath(); for (const [x, y, r] of puffs) { g.moveTo(x, y + dy); g.arc(x, y + dy, r * s, 0, TAU); } g.fill(); } g.globalCompositeOperation = "source-atop"; hatch(g, 60, 150, 440, 100, 12, 0); g.clearRect(0, 214, 512, 60);
+  const east = i < 8, m = new THREE.Mesh(new THREE.PlaneGeometry(17, 8.5), flat(tex(g), { depthWrite: false })); m.rotation.y = east ? -Math.PI / 2 : Math.PI / 2; m.userData = { z: i * 14.5, y: east ? 20.5 + i % 3 * 3.4 : 15 + i % 3 * 6, x: east ? 46 : -40, s: .62 + i % 3 * .16 }; scene.add(m); clouds.push(m); }
+
+// ---------- the dark room ----------
+const wallC = plaster("#e9dcc4", 1024, 1024, 700); softEdge(wallC, 1024, 1024);
+{ const g = wallC; g.strokeStyle = "#7d6a5b66"; g.lineWidth = 2.5; for (const [x, y] of [[120, 60], [860, 220], [260, 900]]) { g.beginPath(); g.moveTo(x, y); let a = x, b = y; for (let i = 0; i < 7; i++) g.lineTo(a += rnd(-18, 34), b += rnd(8, 26)); g.stroke(); } }
+const { d: D, w: RW, h: RH } = ROOM, wallMap = tex(wallC);
+const back = add(box(.2, RH, RW), paint(wallMap), -D - .1, RH / 2, 0);
+const floor = add(box(D, .1, RW), paint(tex(planks(["#8a5c3b", "#7c5032", "#966745"], 8), 1, 1)), -D / 2, .0, 0);
+const sideT = paint(tex(plaster("#cdbb9f", 1024, 1024, 420))), beamT = paint(tex(planks(["#6b442b"], 3, 512, 512)));
+const sideL = [add(box(D, RH, .2), sideT, -D / 2, RH / 2, -RW / 2 - .1)], sideR = [add(box(D, RH, .2), sideT, -D / 2, RH / 2, RW / 2 + .1)];
+for (const [arr, z] of [[sideL, -RW / 2 + .04], [sideR, RW / 2 - .04]]) for (const x of [-3.9, -2, -.15]) arr.push(add(box(.2, RH, .12), beamT, x, RH / 2, z));
+const roof = [add(box(D + .5, .16, RW + .4), beamT, -D / 2, RH + .08, 0)]; for (const z of [-1.8, 0, 1.8]) roof.push(add(box(D, .24, .24), beamT, -D / 2, RH - .12, z));
+roof.push(gable(RW + 1, 2.1, D + 1, roofs[0], roofs[0])); roof[roof.length - 1].position.set(-D - .4, RH + .15, 0);
+const front = []; { // stone wall with a real round opening
+  const s = new THREE.Shape([[-RW / 2 - .2, 0], [RW / 2 + .2, 0], [RW / 2 + .2, RH], [-RW / 2 - .2, RH]].map(p => new THREE.Vector2(...p))), h = new THREE.Path(); h.absarc(0, HOLE, .1, 0, TAU, true); s.holes.push(h);
+  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: .24, bevelEnabled: false, curveSegments: 28 }), paint(tex(stone(), .3, .3))); m.rotation.y = Math.PI / 2; m.castShadow = m.receiveShadow = true; scene.add(m); front.push(m);
+  const brass = new THREE.MeshStandardMaterial({ color: "#8c5a2e", roughness: .7 }), rim = add(new THREE.TorusGeometry(.14, .035, 10, 32), brass, .25, HOLE, 0); rim.rotation.y = Math.PI / 2; front.push(rim);
+  const door = canvas(256, 512); door.drawImage(planks(["#7b4c2b", "#6d4125"], 4, 512, 256).canvas, 0, 0, 512, 256, 0, 0, 256, 512); door.strokeStyle = INK; door.lineWidth = 14; door.strokeRect(0, 0, 256, 512); front.push(add(box(.08, 2, 1), paint(tex(door)), .27, 1, 1.75));
+}
+const lens = new THREE.Group(); scene.add(lens); { const br = new THREE.MeshStandardMaterial({ color: "#d9a441", roughness: .45, emissive: "#5a3a08" }), r = add(new THREE.TorusGeometry(.17, .038, 14, 44), br, 0, 0, 0, lens), r2 = add(new THREE.TorusGeometry(.225, .02, 10, 44), new THREE.MeshStandardMaterial({ color: "#7a4d18" }), .02, 0, 0, lens); r.rotation.y = r2.rotation.y = Math.PI / 2;
+  const g = canvas(256, 256), q = g.createRadialGradient(90, 80, 8, 128, 128, 128); q.addColorStop(0, "#ffffffee"); q.addColorStop(.25, "#dff4ff77"); q.addColorStop(1, "#7cc4ee66"); g.fillStyle = q; g.beginPath(); g.arc(128, 128, 126, 0, TAU); g.fill(); const d = new THREE.Mesh(new THREE.PlaneGeometry(.33, .33), flat(tex(g), { side: THREE.DoubleSide, depthWrite: false })); d.rotation.y = -Math.PI / 2; lens.add(d); }
+
+// The picture on the wall.
+const rtOpt = { type: THREE.HalfFloatType, samples: 4 }, live = new THREE.WebGLRenderTarget(1024, 1024, rtOpt), still = new THREE.WebGLRenderTarget(1024, 1024, rtOpt);
+const pin = new THREE.PerspectiveCamera(2 * Math.atan(PIC / 2 / D) * 180 / Math.PI, 1, .05, 200); pin.position.set(.3, HOLE, 0); pin.lookAt(9, HOLE, 0);
+const picMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { live: { value: live.texture }, still: { value: still.texture }, wall: { value: wallMap }, blur: { value: .01 }, gain: { value: 1 }, turn: { value: 0 }, frame: { value: new THREE.Vector4(0, 0, 0, 0) }, sepia: { value: 0 } },
+  vertexShader: "varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
+  fragmentShader: `varying vec2 v; uniform sampler2D live, still, wall; uniform float blur, gain, turn, sepia; uniform vec4 frame;
+    vec3 disc(sampler2D m, vec2 p){ vec3 s = texture2D(m, p).rgb; if (blur < .0008) return s; float n = 1.;
+      for (int i = 0; i < 20; i++) { float a = float(i) * 2.39996, r = sqrt((float(i) + .5) / 20.) * blur; s += texture2D(m, p + r * vec2(cos(a), sin(a))).rgb; n += 1.; } return s / n; }
+    void main(){ vec2 q = v - .5; float c = cos(turn), s = sin(turn); vec2 p = vec2(c * q.x - s * q.y, s * q.x + c * q.y); p = .5 + p; // turn = PI is the true picture
+      vec3 col = disc(live, p); vec2 f = abs(q - frame.xy);
+      if (sepia > 0. && f.x < frame.z && f.y < frame.w) { vec3 k = disc(still, p); float l = dot(k, vec3(.3, .59, .11)); col = mix(col, vec3(1.05, .74, .42) * pow(l, 1.25) * 1.05, sepia); }
+      float edge = 1. - smoothstep(.4, .5, length(q * vec2(1., 1.02)));
+      gl_FragColor = vec4(col * gain * edge * mix(vec3(1.), texture2D(wall, v).rgb, .6), 1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }` });
+const pic = new THREE.Mesh(new THREE.PlaneGeometry(PIC, PIC), picMat); pic.rotation.y = Math.PI / 2; pic.position.set(-D + .012, HOLE, 0); pic.renderOrder = 2; scene.add(pic);
+const beamG = canvas(256, 256); { const q = beamG.createLinearGradient(0, 0, 0, 256); q.addColorStop(0, "#fff2cfee"); q.addColorStop(1, "#ffe2a822"); beamG.fillStyle = q; beamG.fillRect(0, 0, 256, 256); for (let i = 0; i < 40; i++) { beamG.fillStyle = "#00000022"; beamG.fillRect(rnd(0, 256), 0, rnd(1, 9), 256); } }
+const beam = new THREE.Mesh(new THREE.CylinderGeometry(.09, 1.95, D, 48, 1, true), new THREE.MeshBasicMaterial({ map: tex(beamG), transparent: true, opacity: .16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })); beam.rotation.z = -Math.PI / 2; beam.position.set(-D / 2, HOLE, 0); beam.renderOrder = 3; scene.add(beam);
+const frameG = new THREE.Group(); scene.add(frameG); { const m = paint(tex(planks(["#b9803f", "#a56f33"], 3, 256, 256))); for (const [w, h, y, z] of [[1.9, .14, .72, 0], [1.9, .14, -.72, 0], [.14, 1.58, 0, .88], [.14, 1.58, 0, -.88]]) add(box(.09, h, w), m, 0, y, z, frameG); }
+
+// Hidden walls keep casting shadow, so the room stays dark when we look in through them.
+function ghost(list, off) { for (const m of list) for (const k of [m.material].flat()) { if (off && !k.userData.g) { k.userData.g = 1; } } for (const m of list) m.layers.set(off ? 1 : 0); }
+sun.shadow.camera.layers.enable(1);
+
+// ---------- people ----------
+const blobG = canvas(128, 128); { const q = blobG.createRadialGradient(64, 64, 4, 64, 64, 62); q.addColorStop(0, "rgba(38,20,62,.62)"); q.addColorStop(1, "rgba(38,20,62,0)"); blobG.fillStyle = q; blobG.fillRect(0, 0, 128, 128); } const blobT = tex(blobG);
+function actor(opt, px) { const a = createCharacter({ THREE, px, ...opt }); a.blob = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .5), flat(blobT, { depthWrite: false })); a.blob.rotation.x = -Math.PI / 2; scene.add(a.mesh, a.blob); a.mesh.material.alphaTest = .3; return a; }
+const X = { poses: { draw: { l: [-.56, .98], r: [.3, .72], look: [-.9, -.5], lid: .15, brow: [0, .4], mouth: "side", tilt: -.06, hand: "ball" }, shrug: { l: [-.5, 1.0], r: [.5, 1.0], look: [.1, .2], lid: .1, brow: [-.4, .9], mouth: "side", tilt: .08, hand: "open" }, up: { l: [-.3, .7], r: [.42, 1.36], look: [.5, .9], lid: 0, brow: [-.2, 1.1], mouth: "open", tilt: -.05, hand: "point" } } };
+const gerald = actor(X, 720), artist = actor({ ...CAST.artist, ...X }, 560), guests = [actor({ ...CAST.rose, ...X }, 480), actor({ ...CAST.teal, ...X }, 480), actor({ ...CAST.sky, ...X }, 480)];
+const crowd = [["rose", 6.4, -1.4, .62], ["teal", 7.6, 1.2, -.7], ["amber", 5.6, 3.4, -.55], ["sky", 8.6, -3.2, .5], ["moss", 6.9, 5.2, .74], ["coal", 5.2, -5.4, .6], ["pink", 9.2, 2.6, -.46]].map(([k, x, z, v]) => ({ a: actor({ ...CAST[k] }, 300), x, z, v }));
+const wrap = (v, r) => ((v + r) % (2 * r) + 2 * r) % (2 * r) - r;
+function place(a, on, x = 0, z = 0, from = camera, y = 0, tint = "#fff") { a.mesh.visible = a.blob.visible = on; if (!on) return; a.mesh.position.set(x, y, z); a.mesh.rotation.set(0, Math.atan2(from.position.x - x, from.position.z - z), 0, "YXZ"); a.mesh.material.color.set(tint); a.blob.position.set(x, y + .065, z); }
+function street(t, from, show = true, only = () => true) { // side: +1 when the viewer looks towards +x
+  const side = from === pin || camDir.x > 0 ? 1 : -1;
+  for (const { a, x, z, v } of crowd) { const zz = wrap(z + v * t, 7.5); place(a, show && only(x) && !(from === camera && Math.hypot(camera.position.x - x, camera.position.z - zz) < 2.6), x, zz, from); a.blob.position.y = .012; if (show) a.update(t + x, [[0, x > 8 ? "happy" : "base"]], { walk: t * Math.abs(v) / .68 + x, turn: Math.sign(v) * side }); }
+  for (const c of clouds) { const u = c.userData; c.position.set(u.x, u.y, wrap(u.z + t * 3.5, 58)); c.scale.setScalar(u.s); }
+  const lit = from === pin ? 1.7 : 1; sky.material.color.setScalar(lit); for (const c of clouds) c.material.color.setScalar(lit === 1 ? 1 : 2.6); // the sky has to match the sunlit street
+  for (const m of turners) m.rotation.y = Math.atan2(from.position.x - m.position.x, from.position.z - m.position.z);
+}
+const camDir = new THREE.Vector3();
+const look = (x, y, z, a, b, c, fov = 46) => { camera.position.set(x, y, z); camera.fov = fov; camera.lookAt(a, b, c); camera.getWorldDirection(camDir); };
+
+// ---------- the artist's portable box ----------
+const kit = new THREE.Group(); kit.position.set(6, 0, 7.75); scene.add(kit);
+const sheet = canvas(640, 560), sheetT = tex(sheet); {
+  const wood = paint(tex(planks(["#a9713f", "#97622f"], 4, 512, 512))); add(box(.9, .08, 1.5), wood, 0, .62, 0, kit); for (const x of [-.36, .36]) for (const z of [-.66, .66]) add(box(.08, .6, .08), wood, x, .3, z, kit);
+  add(box(.62, .42, .84), wood, .1, .87, 0, kit); const tube = add(new THREE.CylinderGeometry(.13, .13, .3, 20), new THREE.MeshStandardMaterial({ color: "#d9a441", roughness: .5 }), .5, .87, 0, kit); tube.rotation.z = Math.PI / 2;
+  const p = add(box(.03, .74, .86), [wood, new THREE.MeshBasicMaterial({ map: sheetT, toneMapped: false }), wood, wood, wood, wood], -.03, 1.36, 0, kit); p.rotation.z = -.34; }
+function drawSheet(u) {
+  const g = sheet; g.fillStyle = "#fbf1d8"; g.fillRect(0, 0, 640, 560); g.globalAlpha = .2; g.fillStyle = "#6fb4d8"; g.fillRect(30, 30, 580, 300); g.globalAlpha = 1; hatch(g, 380, 60, 260, 500, 16);
+  const seg = [[[90, 480], [90, 230], [190, 110], [290, 230], [290, 480]], [[290, 480], [290, 190], [420, 80], [550, 190], [550, 480]], [[40, 480], [605, 480]], [[150, 480], [150, 370], [225, 370], [225, 480]], [[350, 250], [400, 250], [400, 320], [350, 320], [350, 250]], [[450, 250], [500, 250], [500, 320], [450, 320], [450, 250]], [[395, 480], [395, 380], [455, 380], [455, 480]], [[165, 240], [215, 240], [215, 300], [165, 300], [165, 240]]];
+  const len = s => s.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - s[i][0], q[1] - s[i][1]), 0); let left = u * seg.reduce((a, s) => a + len(s), 0), tip = seg[0][0];
+  g.strokeStyle = "#3a2a4a"; g.lineWidth = 8; g.lineCap = g.lineJoin = "round";
+  for (const s of seg) { if (left <= 0) break; g.beginPath(); g.moveTo(...s[0]); for (let i = 1; i < s.length && left > 0; i++) { const d = Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]), k = Math.min(1, left / d); tip = [lerp(s[i - 1][0], s[i][0], k), lerp(s[i - 1][1], s[i][1], k)]; g.lineTo(...tip); left -= d; } g.stroke(); }
+  g.strokeStyle = INK; g.lineWidth = 12; g.strokeRect(0, 0, 640, 560); sheetT.needsUpdate = true;
+}
+
+// ---------- 2D helpers ----------
+const txt = (s, x, y, size, o = {}) => st.drawText(s, x, y, { size, weight: 900, align: "center", baseline: "middle", color: "#fff", strokeColor: "#1d1330", strokeWidth: size * .15, shadowBlur: size * .16, shadowColor: "#1d133099", ...o });
+const pop = (t, a, d = .32) => { const u = clamp((t - a) / d); return u <= 0 ? 0 : 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2; };
+const shadeG = canvas(1080, 1920); { const g = shadeG; g.fillStyle = "#fff"; g.fillRect(0, 0, 1080, 1920); brush(g, 0, 0, 1080, 1920, 900, "rgba(46,26,74,.5)", "rgba(255,255,255,.5)"); g.strokeStyle = "rgba(46,26,74,.55)"; for (let i = -1920; i < 1080; i += 15) { const e = Math.abs((i + 960) / 1500); g.globalAlpha = clamp(e) * .9; g.lineWidth = rnd(1.5, 4); g.beginPath(); g.moveTo(i + rnd(-4, 4), 1920); g.lineTo(i + 1500, 0); g.stroke(); } g.globalAlpha = 1; const q = g.createRadialGradient(540, 900, 480, 540, 960, 1220); q.addColorStop(0, "rgba(34,16,62,0)"); q.addColorStop(1, "rgba(34,16,62,1)"); g.fillStyle = q; g.fillRect(0, 0, 1080, 1920); }
+const paperG = plaster("#efe0bd", 1080, 1920, 900);
+function icon(k, x, y, s, a) {
+  if (s <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = ctx.lineCap = "round"; const P2 = (d, f) => { const p = new Path2D(d); if (f) { ctx.fillStyle = f; ctx.fill(p); } ctx.strokeStyle = INK; ctx.lineWidth = 9; ctx.stroke(p); };
+  ctx.shadowColor = "#1d133088"; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10; P2("M-125 -100 Q-125 -125 -100 -125 L100 -125 Q125 -125 125 -100 L125 100 Q125 125 100 125 L-100 125 Q-125 125 -125 100 Z", "#fff4d9"); ctx.shadowColor = "transparent";
+  if (k === 0) { P2("M-85 -62 L85 -62 L85 42 L-85 42 Z", "#5aa9e6"); P2("M-40 78 L40 78 M0 42 L0 78"); }
+  if (k === 1) { P2("M-85 -30 L60 -30 L60 50 L-85 50 Z", "#a48bd8"); P2("M60 -14 L92 -30 L92 50 L60 34 Z", "#ffd23f"); P2("M-22 -30 A30 30 0 1 0 -82 -30 M52 -30 A32 32 0 1 0 -12 -30", null); }
+  if (k === 2) P2("M18 -90 L-52 14 L-6 14 L-24 90 L54 -22 L6 -22 Z", "#ffd23f");
+  if (a > 0) { ctx.strokeStyle = "#e23b3b"; ctx.lineWidth = 24; ctx.beginPath(); ctx.moveTo(-98, -98); ctx.lineTo(lerp(-98, 98, clamp(a * 2)), lerp(-98, 98, clamp(a * 2))); if (a > .5) { ctx.moveTo(98, -98); ctx.lineTo(lerp(98, -98, a * 2 - 1), lerp(-98, 98, a * 2 - 1)); } ctx.stroke(); }
+  ctx.restore();
+}
+
+const bld = facade("#f0c86a", 1.9, 6.5, 1).canvas, RY = { hole: [500, 940], wall: 120, face: 850, top: 640, bot: 1290 };
+const onWall = y => RY.hole[1] - (y - RY.hole[1]) * (RY.hole[0] - RY.wall) / (RY.face - RY.hole[0]);
+const doll = createCharacter({ px: 480, ...X });
+function raysShot(t) { // cutaway diagram, drawn to one set of straight lines
+  const { hole: [hx, hy], wall, face, top, bot } = RY, g = ctx, wt = onWall(top), wb = onWall(bot);
+  const z = lerp(1.0, 1.06, smoothstep(T.rays, T.flip, t));
+  g.save(); g.translate(540, 960); g.scale(z, z); g.translate(-540, -960);
+  g.drawImage(paperG.canvas, -40, -40, 1160, 2000);
+  const sk = g.createLinearGradient(0, 300, 0, 1330); sk.addColorStop(0, "#7cc0e4"); sk.addColorStop(1, "#f6e4ba"); g.fillStyle = sk; g.beginPath(); g.roundRect(30, 330, 1020, 1060, 46); g.fill(); g.save(); g.clip();
+  for (let i = 0; i < 3; i++) g.drawImage(clouds[i].material.map.image, 560 + i * 190 + (t * 14) % 60 - 60, 370 + i % 2 * 90, 270, 135);
+  g.fillStyle = "#a9905f"; g.fillRect(0, 1300, 1080, 120); brush2(g, 0, 1300, 1080, 100);
+  // room
+  g.fillStyle = "#3a2d4f"; g.fillRect(84, 452, hx - 84, 856); hatchLive(g, 84, 452, hx - 84, 856);
+  g.fillStyle = "#7c5032"; g.fillRect(84, 1290, hx - 60, 26);
+  g.fillStyle = "#d8c8a9"; g.fillRect(84, 452, wall - 84, 850); g.fillStyle = "#c4553a"; g.beginPath(); g.moveTo(44, 460); g.lineTo(290, 345); g.lineTo(hx + 62, 460); g.closePath(); g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.lineJoin = "round"; g.stroke();
+  for (const [y, h] of [[455, hy - 26 - 455], [hy + 26, 1312 - hy - 26]]) { g.fillStyle = "#a08a7c"; g.fillRect(hx, y, 34, h); hatchLive(g, hx, y, 34, h); g.strokeRect(hx, y, 34, h); }
+  g.strokeRect(84, 455, wall - 84, 857); g.beginPath(); g.moveTo(84, 1314); g.lineTo(hx + 34, 1314); g.stroke();
+  // building
+  g.drawImage(bld, face, top + 60, 176, bot - top - 60 + 14); g.lineWidth = 8; g.strokeRect(face, top + 60, 176, bot - top - 46); g.fillStyle = "#d9603f"; g.beginPath(); g.moveTo(face - 16, top + 64); g.lineTo(face + 14, top); g.lineTo(face + 190, top); g.lineTo(face + 200, top + 64); g.closePath(); g.fill(); g.stroke();
+  // its picture on the wall, upside down
+  const im = smoothstep(L[9].at + 1.0, L[9].at + 1.7, t);
+  if (im > 0) { g.save(); g.globalAlpha = im * .95; g.shadowColor = "#ffe9a8"; g.shadowBlur = 40; g.translate(wall + 4, wt); g.scale(1, -1); const H2 = wt - wb; g.drawImage(bld, 0, 0, 74, H2 - 60); g.fillStyle = "#d9603f"; g.fillRect(0, 0, 0, 0); g.restore(); g.save(); g.globalAlpha = im; g.fillStyle = "#d9603f"; g.fillRect(wall + 4, wt - 62, 74, 62); g.lineWidth = 5; g.strokeStyle = INK; g.strokeRect(wall + 4, wt - 62, 74, 62); g.strokeRect(wall + 4, wb, 74, wt - wb); g.restore(); }
+  // rays
+  const ray = (y, a, color, d = 1.7) => { const u = clamp((t - a) / d); if (u <= 0) return; const y2 = onWall(y), d1 = Math.hypot(face - hx, y - hy), d2 = Math.hypot(hx - wall, y2 - hy), s = u * (d1 + d2), k1 = clamp(s / d1), k2 = clamp((s - d1) / d2);
+    for (const [w, al] of [[34, .25], [13, 1]]) { g.globalAlpha = al; g.strokeStyle = color; g.lineWidth = w; g.lineCap = "round"; g.beginPath(); g.moveTo(face, y); g.lineTo(lerp(face, hx, k1), lerp(y, hy, k1)); if (k2 > 0) g.lineTo(lerp(hx, wall, k2), lerp(hy, y2, k2)); g.stroke(); }
+    g.globalAlpha = 1; for (let i = 0; i < 5; i++) { const q = ((t * .55 + i / 5) % 1) * (d1 + d2); if (q > s) continue; const o = q < d1 ? [lerp(face, hx, q / d1), lerp(y, hy, q / d1)] : [lerp(hx, wall, (q - d1) / d2), lerp(hy, y2, (q - d1) / d2)]; g.fillStyle = "#fff"; g.beginPath(); g.arc(...o, 8, 0, TAU); g.fill(); } };
+  const main = 1 - smoothstep(L[8].at - .1, L[8].at + .3, t); if (main > 0) { g.save(); g.filter = "none"; ray(hy, L[7].at + .1, `rgba(255,210,63,${main})`, 1.2); g.restore(); }
+  ray(top, L[8].at + .1, "#ff6a45", cueAt("of the opposite") - L[8].at + .1); ray(bot, L[9].at + .05, "#2b8cff", 1.25);
+  const gl = .8 + .2 * Math.sin(t * 6), rg = g.createRadialGradient(hx + 17, hy, 4, hx + 17, hy, 64 * gl); rg.addColorStop(0, "#fff8dcff"); rg.addColorStop(1, "#ffe08a00"); g.fillStyle = rg; g.fillRect(hx - 60, hy - 80, 160, 160);
+  doll.update(t, [[0, "point"], [L[8].at, "up"], [L[9].at, "think"], [L[9].at + 1.2, "happy"]]); doll.stamp(g, 418, 1304, 150);
+  g.restore(); g.lineWidth = 10; g.strokeStyle = INK; g.beginPath(); g.roundRect(30, 330, 1020, 1060, 46); g.stroke();
+  const tag = (s, x, y, c, a) => { const k = pop(t, a); if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k); txt(s, 0, 0, 44, { color: c }); g.restore(); };
+  tag("TOP", 905, top - 44, "#ffb199", L[8].at + .1); tag("TOP", 268, wt - 26, "#ffb199", cueAt("and reach") + .5); tag("BOTTOM", 890, bot - 60, "#a9d2ff", L[9].at + .05); tag("BOTTOM", 312, wb + 24, "#a9d2ff", L[9].at + 1.15);
+  g.restore();
+}
+const pats = { h: canvas(480, 900), b: canvas(1080, 100) }; hatch(pats.h, 0, 0, 480, 900, 14, .4); brush(pats.b, 0, 0, 1080, 100, 70);
+const hatchLive = (g, x, y, w, h) => g.drawImage(pats.h.canvas, 0, 0, w, h, x, y, w, h), brush2 = (g, x, y) => g.drawImage(pats.b.canvas, x, y);
+
+st.start(t => {
+  const { W, H, isPortrait: p } = st, s = shotAt(t), wide = p ? 1 : .62, S = s === "enter" ? 0 : T[s], u = t - S;
+  const next = order.find(([, a]) => a > t), k = clamp(u / ((next ? next[1] : DUR) - S)), ease = k * k * (3 - 2 * k);
+  ctx.fillStyle = "#1d1730"; ctx.fillRect(0, 0, W, H);
+  if (s === "rays") {
+    if (p) { ctx.drawImage(paperG.canvas, 0, 0, W, H); ctx.save(); ctx.translate(0, 90); raysShot(t); ctx.restore(); } else { ctx.drawImage(paperG.canvas, 0, 0, W, H); ctx.save(); ctx.translate(W / 2 - 540 * .9, -285); ctx.scale(.9, .9); raysShot(t); ctx.restore(); }
+  } else {
+    const inside = !["street", "artist", "title"].includes(s);
+    camera.aspect = W / H;
+    // default: nobody but the street crowd
+    let blur = .0065, gain = 1.2, turn = Math.PI, amb = inside ? .42 : 1.7, beamA = 0, tint = inside ? "#ece6f7" : "#ffffff"; const hide = { front: true, right: false, roof: false };
+    picMat.uniforms.sepia.value = 0; frameG.visible = lens.visible = kit.visible = false; sun.position.set(-7, 22, 13);
+    for (const a of [gerald, artist, ...guests]) place(a, false);
+    const cast = [];
+    const wallCam = (dist, y, z = 0, fov = 46) => look(-D + dist * wide, y, z, -D, y, z, fov);
+
+    if (s === "enter") {
+      wallCam(lerp(8.2, 7.2, ease), lerp(2.35, 2.45, ease));
+      const w = smoothstep(0, 2.5, t), x = lerp(1.55, .68, w); cast.push([gerald, -2.4, x, [[0, "base"], [2.45, "awe"]], t < 2.5 ? { walk: w * 2.4, turn: 1 } : {}]);
+    }
+    if (s === "close") { const q = smoothstep(L[2].at - .45, L[2].at + .35, t); wallCam(lerp(4.4, 4.1, k), lerp(3.15, 1.25, q), lerp(.35, -.35, k)); gain = lerp(1.3, 1.25, q); }
+    if (s === "none") { wallCam(7.4, 2.5, .1); gain = .65; blur = .013; cast.push([gerald, -2.0, 0, [[T.none, "base"], [T.none + .35, "shrug"], [cueAt("anywhere"), "point"], [cueAt("anywhere") + .9, "shrug"]], {}]); }
+    if (s === "title") { look(lerp(9.5, 8.6, ease), 9.2, lerp(8.8, 7.4, ease), -1.4, 1.55, .1, 50); if (!p) camera.fov = 34; hide.right = hide.roof = true; sun.position.set(10, 22, 11); amb = 1.25; gain = 2.1; beamA = .3; cast.push([gerald, -1.3, 1.3, [[0, "awe"], [T.title + .9, "happy"]], {}]); tint = "#f3eefb"; }
+    if (s === "street") { const q = smoothstep(T.beam - 1.9, T.beam, t) ** 1.5; look(lerp(lerp(12.4, 11.3, k), 1.1, q), lerp(2.6, HOLE, q), lerp(.9, 0, q), 0, lerp(2.75, HOLE, q), 0); hide.front = false; sun.position.set(18, 20, 12); cast.push([gerald, 7.3, .78, [[0, "base"], [L[5].at + .5, "point"], [L[5].at + 2.2, "think"]], {}]); }
+    if (s === "beam") { look(lerp(-2.0, -2.1, k), 2.45, lerp(10.8, 9.9, ease) * wide, -2.1, 2.35, 0); hide.front = false; hide.right = true; beamA = .34; gain = 2.4; amb = .5; cast.push([gerald, -2.5, .6, [[0, "awe"], [S + 1.5, "point"]], {}], [guests[0], -1.35, .3, [[0, "happy"]], { turn: -1 }], [guests[1], -.62, .8, [[0, "awe"]], { turn: -1 }]); }
+    if (s === "artist") {
+      look(lerp(-2, -1.3, ease), 1.95, 7.75, 6, 1.42, 7.75, 40); hide.front = false; kit.visible = true; drawSheet(clamp((t - S - .1) / (T.rays - S - .4)));
+      cast.push([artist, 5.85, 8.72, [[0, "draw"]], {}], [gerald, 6.1, 6.72, [[0, "base"], [S + .7, "awe"], [S + 1.9, "happy"]], { turn: 1 }]);
+    }
+    if (s === "flip") {
+      wallCam(7.4, 2.45); gain = 1.2; const q = pop(t, L[10].at + .42, .75); turn = Math.PI * q; cast.push([gerald, -2.8, .72, [[S, "think"], [L[10].at + .4, "awe"], [L[10].at + 1.15, "happy"]], { flip: q }]);
+    }
+    if (s === "lens") {
+      const q = pop(t, S + .35, .7); look(lerp(-3.7, -3.4, ease), 1.95, 1.25, 0, 1.95, -.12, 42); hide.front = false; lens.visible = true; lens.scale.setScalar(1.7); lens.position.set(-.07, HOLE + (1 - q) * 1.1, 0); amb = .62; glow.position.set(-1, 2.6, .8);
+      cast.push([gerald, -.35, -.5, [[0, "up"]], { turn: 1 }]);
+    }
+    if (s === "sharp") { const q = smoothstep(S + .25, S + 1.25, t); blur = lerp(.028, 0, q); gain = lerp(.5, 1.5, q); wallCam(lerp(6.6, 6.0, ease), 2.5); cast.push([gerald, -3, .62, [[S, "think"], [S + .8, "awe"], [S + 1.5, "happy"]], {}]); }
+    if (s === "end") {
+      wallCam(lerp(8.1, 6.7, ease), lerp(2.35, 2.5, ease)); blur = 0; gain = 1.4;
+      cast.push([gerald, -2.7, .05, [[S, "awe"], [S + 2, "happy"], [keep, "think"], [photo + .1, "awe"], [photo + 1, "wave"]], {}], [guests[0], -3.2, .92, [[S, "happy"], [S + 2.6, "awe"], [photo + .2, "happy"]], {}], [guests[2], -3.2, -.9, [[S, "awe"], [S + 3.2, "happy"]], { turn: -1 }]);
+      const q = pop(t, keep, .5); if (q > 0) { frameG.visible = true; frameG.position.set(-D + .08, lerp(6.4, 3.12, q), 0); picMat.uniforms.frame.value.set(0, (3.12 - HOLE) / PIC, .8 / PIC, .66 / PIC); picMat.uniforms.sepia.value = smoothstep(photo, photo + .12, t); }
+    }
+
+    ghost(front, hide.front); ghost(sideR, hide.right); ghost(roof, hide.roof); camera.layers.set(0);
+    camera.updateProjectionMatrix();
+    // film the street through the opening
+    const seen = s !== "street" && s !== "artist";
+    hemi.intensity = 1.7; glow.intensity = 0; beam.visible = pic.visible = false; renderer.shadowMap.needsUpdate = true;
+    if (seen) {
+      const freeze = picMat.uniforms.sepia.value > 0;
+      if (freeze) { street(photo, pin); renderer.setRenderTarget(still); renderer.render(scene, pin); renderer.shadowMap.needsUpdate = true; }
+      street(t, pin); renderer.setRenderTarget(live); renderer.render(scene, pin); renderer.setRenderTarget(null);
+    }
+    // then the shot itself
+    pic.visible = seen; beam.visible = beamA > 0; beam.material.opacity = beamA; hemi.intensity = amb; if (s !== "lens") glow.position.set(-2.6, 2.2, 0); glow.intensity = inside ? 3.2 * Math.min(gain, 2) / 1.5 : 0;
+    picMat.uniforms.blur.value = blur; picMat.uniforms.gain.value = gain * .2; picMat.uniforms.turn.value = turn;
+    const outdoors = ["title", "street", "artist", "lens"].includes(s);
+    street(t, camera, outdoors, x => s === 'street' ? x < 6.6 : s === 'artist' ? x > 8 : true); // keep passers-by behind the leads
+    for (const [a, x, z, beats, o] of cast) {
+      const out = s === "street" || s === "artist"; place(a, true, x, z, camera, out ? 0 : .05, out ? "#fff" : tint); if (out) a.blob.position.y = .014;
+      a.update(t, beats, o); if (o.flip) { a.mesh.rotation.z = Math.PI * o.flip; a.mesh.position.y = .05 + 1.6 * clamp(o.flip) + .5 * Math.sin(clamp(o.flip) * Math.PI); }
+    }
+    renderer.shadowMap.needsUpdate = outdoors;
+    if (renderer.domElement.width !== W || renderer.domElement.height !== H) renderer.setSize(W, H, false);
+    renderer.render(scene, camera); ctx.drawImage(renderer.domElement, 0, 0);
+  }
+  // painted shade over the whole picture
+  ctx.save(); ctx.globalCompositeOperation = "multiply"; ctx.globalAlpha = SHADE; ctx.drawImage(shadeG.canvas, 0, 0, W, H); ctx.restore();
+
+  const cx = W / 2;
+  if (s === "none") [["screen", 0], ["projector", 1], ["electricity", 2]].forEach(([w, i]) => { const a = i === 0 ? cueAt("But there") + .55 : cueAt(i === 1 ? "projector" : "or electricity"); icon(i, cx + (i - 1) * 300, p ? 560 : 230, pop(t, a), clamp((t - a - .22) / .3)); });
+  if (s === "lens") { // light bursts out of the glass
+    const v = new THREE.Vector3(-.1, HOLE, 0).project(camera), x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, a = smoothstep(S + .95, S + 1.3, t), R = (p ? 900 : 700) * a;
+    if (a > 0) { ctx.save(); ctx.globalCompositeOperation = "screen"; for (let i = 0; i < 14; i++) { const th = i / 14 * TAU + t * .12, q = .07 + .03 * Math.sin(i * 2.3 + t * 2), g = ctx.createRadialGradient(x, y, 40, x, y, R); g.addColorStop(0, "rgba(255,232,170,.55)"); g.addColorStop(1, "rgba(255,220,140,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, R, th - q, th + q); ctx.fill(); }
+      const g = ctx.createRadialGradient(x, y, 10, x, y, R * .45); g.addColorStop(0, "rgba(255,246,214,.9)"); g.addColorStop(1, "rgba(255,226,150,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  }
+  if (s === "title") { const a = cueAt("camera obscura"), q = pop(t, a, .4); if (q > 0) { ctx.save(); ctx.translate(cx, p ? 330 : 190); ctx.scale(q, q); txt("CAMERA", 0, -66, 150, { color: "#ffd23f", role: "title" }); txt("OBSCURA", 0, 84, 150, { color: "#ffd23f", role: "title" }); ctx.restore(); } }
+  if (s === "street" && u > .4) { const a = T.beam - 1.0, q = pop(t, a); if (q > 0 && t < T.beam - .35) { const v = new THREE.Vector3(.25, HOLE, 0).project(camera); ctx.strokeStyle = "#ffd23f"; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc((v.x + 1) / 2 * W, (1 - v.y) / 2 * H, 150 * q + 10 * Math.sin(t * 9), 0, TAU); ctx.stroke(); } }
+  if (s === "street") { const d = smoothstep(T.beam - .22, T.beam, t); ctx.fillStyle = `rgba(20,14,34,${d})`; ctx.fillRect(0, 0, W, H); }
+  const flash = t >= photo && t < photo + .3 ? 1 - (t - photo) / .3 : 0; if (flash) { ctx.fillStyle = `rgba(255,248,225,${flash * .75})`; ctx.fillRect(0, 0, W, H); }
+  const cue = cues.find(q => t >= q.start && t < q.end);
+  if (cue && !(p && cue.text === "camera obscura.")) txt(cue.text, cx, p ? 300 : H - 130, 68, { maxWidth: p ? 900 : 1300, role: "caption" });
+});
+</script>
+</body>
+</html>
