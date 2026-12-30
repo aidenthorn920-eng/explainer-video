@@ -1,1 +1,95 @@
-[{"at": 0.15, "text": "A million dollars, in hundred dollar bills, comes up to your waist."}, {"at": 4.4, "text": "So how tall is a billion?"}, {"at": 6.6, "text": "Ten million is already taller than a house."}, {"at": 10.0, "text": "A hundred million clears the Statue of Liberty."}, {"at": 13.6, "text": "And a billion? It blows past the Burj Khalifa, the tallest building on Earth."}, {"at": 19.5, "text": "That's more than a kilometer of cash."}, {"at": 22.5, "text": "Now look back down. That's your million."}, {"at": 25.9, "text": "A billion isn't a bit more. It's a thousand of these."}]
+{
+ "duration": 59.56666666666667,
+ "lines": [
+  {
+   "at": 0.2,
+   "end": 3.731,
+   "text": "A million dollars, in hundred dollar bills, comes up to your waist."
+  },
+  {
+   "at": 4.131,
+   "end": 5.355,
+   "text": "So how tall is a billion?"
+  },
+  {
+   "at": 6.055,
+   "end": 8.401,
+   "text": "Ten million is already taller than a house."
+  },
+  {
+   "at": 9.401,
+   "end": 11.785,
+   "text": "A hundred million clears the Statue of Liberty."
+  },
+  {
+   "at": 12.785,
+   "end": 13.429,
+   "text": "And a billion?"
+  },
+  {
+   "at": 13.929,
+   "end": 17.434,
+   "text": "It blows past the Burj Khalifa, the tallest building on Earth."
+  },
+  {
+   "at": 18.234,
+   "end": 20.154,
+   "text": "That's more than a kilometer of cash."
+  },
+  {
+   "at": 20.854,
+   "end": 22.969,
+   "text": "Now look back down. That's your million."
+  },
+  {
+   "at": 23.569,
+   "end": 27.577,
+   "text": "Spend a thousand dollars every single day, and it's gone in under three years."
+  },
+  {
+   "at": 28.677,
+   "end": 30.03,
+   "text": "Now do the same with the billion."
+  },
+  {
+   "at": 30.73,
+   "end": 33.758,
+   "text": "Three years later, your stack is about one meter shorter."
+  },
+  {
+   "at": 34.158,
+   "end": 35.705,
+   "text": "You can't even see the difference."
+  },
+  {
+   "at": 36.505,
+   "end": 39.778,
+   "text": "To spend it all, you'd need more than twenty-seven hundred years."
+  },
+  {
+   "at": 40.278,
+   "end": 43.796,
+   "text": "Start today, and you'd finish after the year 4700."
+  },
+  {
+   "at": 45.096,
+   "end": 48.925,
+   "text": "Or think of it as time. A million seconds is under twelve days."
+  },
+  {
+   "at": 49.725,
+   "end": 52.613,
+   "text": "A billion seconds? Nearly thirty-two years."
+  },
+  {
+   "at": 53.813,
+   "end": 55.875,
+   "text": "So a billion isn't a bit more than a million."
+  },
+  {
+   "at": 56.375,
+   "end": 57.354,
+   "text": "It's a thousand of them."
+  }
+ ]
+}

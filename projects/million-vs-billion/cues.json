@@ -1,117 +1,232 @@
 [
 {
-"start": 0.21,
-"end": 1.385,
+"start": 0.16,
+"end": 1.316,
 "text": "A million dollars,"
 },
 {
-"start": 1.385,
-"end": 2.788,
+"start": 1.346,
+"end": 2.657,
 "text": "in hundred dollar bills,"
 },
 {
-"start": 2.835,
-"end": 4.25,
+"start": 2.673,
+"end": 3.881,
 "text": "comes up to your waist."
 },
 {
-"start": 4.46,
-"end": 5.26,
+"start": 4.091,
+"end": 4.761,
 "text": "So how tall"
 },
 {
-"start": 5.26,
-"end": 6.138000000000001,
+"start": 4.761,
+"end": 5.505,
 "text": "is a billion?"
 },
 {
-"start": 6.66,
-"end": 7.885,
+"start": 6.015,
+"end": 7.239,
 "text": "Ten million is already"
 },
 {
-"start": 7.885,
-"end": 9.212,
+"start": 7.239,
+"end": 8.551,
 "text": "taller than a house."
 },
 {
-"start": 10.06,
-"end": 10.972000000000001,
+"start": 9.361,
+"end": 10.275,
 "text": "A hundred million"
 },
 {
-"start": 10.972000000000001,
-"end": 11.96,
+"start": 10.275,
+"end": 11.203,
 "text": "clears the Statue"
 },
 {
-"start": 11.96,
-"end": 12.737,
+"start": 11.203,
+"end": 11.935,
 "text": "of Liberty."
 },
 {
-"start": 13.66,
-"end": 14.613,
+"start": 12.745,
+"end": 13.579,
 "text": "And a billion?"
 },
 {
-"start": 15.285,
-"end": 16.235,
+"start": 13.889,
+"end": 14.726,
 "text": "It blows past"
 },
 {
-"start": 16.235,
-"end": 17.387999999999998,
+"start": 14.726,
+"end": 15.819,
 "text": "the Burj Khalifa,"
 },
 {
-"start": 17.448,
-"end": 18.435000000000002,
+"start": 15.938,
+"end": 16.879,
 "text": "the tallest building"
 },
 {
-"start": 18.435000000000002,
-"end": 19.2,
+"start": 16.879,
+"end": 17.584,
 "text": "on Earth."
 },
 {
-"start": 19.560000000000002,
-"end": 20.272000000000002,
+"start": 18.194,
+"end": 18.851,
 "text": "That's more than"
 },
 {
-"start": 20.272000000000002,
-"end": 21.837999999999997,
+"start": 18.851,
+"end": 20.304,
 "text": "a kilometer of cash."
 },
 {
-"start": 22.560000000000002,
-"end": 24.049999999999997,
+"start": 20.814,
+"end": 22.009,
 "text": "Now look back down."
 },
 {
-"start": 24.723000000000003,
-"end": 25.875,
+"start": 22.195,
+"end": 23.119,
 "text": "That's your million."
 },
 {
-"start": 25.96,
-"end": 26.823,
-"text": "A billion isn't"
+"start": 23.529,
+"end": 24.856,
+"text": "Spend a thousand dollars"
 },
 {
-"start": 26.823,
-"end": 27.738,
-"text": "a bit more."
+"start": 24.856,
+"end": 25.923,
+"text": "every single day,"
 },
 {
-"start": 28.41,
-"end": 29.185000000000002,
+"start": 25.965,
+"end": 26.506,
+"text": "and it's gone"
+},
+{
+"start": 26.506,
+"end": 27.727,
+"text": "in under three years."
+},
+{
+"start": 28.637,
+"end": 29.384,
+"text": "Now do the same"
+},
+{
+"start": 29.384,
+"end": 30.18,
+"text": "with the billion."
+},
+{
+"start": 30.69,
+"end": 31.743,
+"text": "Three years later,"
+},
+{
+"start": 31.875,
+"end": 32.842,
+"text": "your stack is about"
+},
+{
+"start": 32.842,
+"end": 33.908,
+"text": "one meter shorter."
+},
+{
+"start": 34.118,
+"end": 34.814,
+"text": "You can't even"
+},
+{
+"start": 34.814,
+"end": 35.855,
+"text": "see the difference."
+},
+{
+"start": 36.465,
+"end": 37.518,
+"text": "To spend it all,"
+},
+{
+"start": 37.599,
+"end": 38.346,
+"text": "you'd need more than"
+},
+{
+"start": 38.346,
+"end": 39.928,
+"text": "twenty-seven hundred years."
+},
+{
+"start": 40.238,
+"end": 41.201,
+"text": "Start today,"
+},
+{
+"start": 41.269,
+"end": 42.042,
+"text": "and you'd finish"
+},
+{
+"start": 42.042,
+"end": 43.946,
+"text": "after the year 4700."
+},
+{
+"start": 45.056,
+"end": 46.406,
+"text": "Or think of it as time."
+},
+{
+"start": 46.591,
+"end": 47.699,
+"text": "A million seconds"
+},
+{
+"start": 47.699,
+"end": 49.075,
+"text": "is under twelve days."
+},
+{
+"start": 49.685,
+"end": 51.022,
+"text": "A billion seconds?"
+},
+{
+"start": 51.207,
+"end": 52.763,
+"text": "Nearly thirty-two years."
+},
+{
+"start": 53.773,
+"end": 54.778,
+"text": "So a billion isn't"
+},
+{
+"start": 54.778,
+"end": 55.268,
+"text": "a bit more"
+},
+{
+"start": 55.268,
+"end": 56.025,
+"text": "than a million."
+},
+{
+"start": 56.335,
+"end": 57.069,
 "text": "It's a thousand"
 },
 {
-"start": 29.185000000000002,
-"end": 29.95,
-"text": "of these."
+"start": 57.069,
+"end": 57.504,
+"text": "of them."
 }
 ]

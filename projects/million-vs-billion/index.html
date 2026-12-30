@@ -14,22 +14,21 @@ import { clamp, lerp, smoothstep, createRng, noise2D, TAU } from "/core/runtime/
 // A $100 bill is 0.0043 in (0.10922 mm) thick. 10,000 of them = $1M = 1.0922 m.
 // Heights are true scale, in metres. Only the width of the larger stacks is enlarged.
 const M = 1.0922;
-const lines = await (await fetch("./lines.json")).json();
+const { duration: DUR, lines: L } = await (await fetch("./lines.json")).json(); // written by voice.py
 const cues = await (await fetch("./cues.json")).json();
-const DUR = 30.5;
 const st = new ExplainerStage({
   id: "million-vs-billion", title: document.title, duration: DUR, fps: 30, bg: "#2f74c0",
   events: [
-    { t: 0.05, sfx: "stamp", gain: .7 }, { t: 4.4, sfx: "riser", gain: .55 },
-    { t: 6.6, sfx: "whoosh", gain: .7 }, { t: 8.1, sfx: "stamp", gain: .7 },
-    { t: 10.0, sfx: "whoosh", gain: .7 }, { t: 11.7, sfx: "stamp", gain: .75 },
-    { t: 14.2, sfx: "riser", gain: .7 }, { t: 17.7, sfx: "sub_drop", gain: .85 },
-    { t: 22.6, sfx: "whoosh", gain: .9 }, { t: 24.5, sfx: "pop", gain: .7 },
-    { t: 27.0, sfx: "whoosh", gain: .8 }, { t: 28.6, sfx: "sub_drop", gain: .85 }
-  ]
+    [.05, "stamp", .6], [L[1].at, "riser", .5], [L[2].at - .1, "whoosh", .65], [L[2].at + 1.5, "stamp", .65],
+    [L[3].at - .1, "whoosh", .65], [L[3].at + 1.7, "stamp", .7], [L[4].at + .3, "riser", .65], [L[5].at + 3, "sub_drop", .85],
+    [L[7].at, "whoosh", .85], [L[8].at + .6, "paper_flip", .6], [L[8].at + 1.8, "paper_flip", .5], [L[8].end, "pop", .7],
+    [L[9].at, "whoosh", .75], [L[10].at + .3, "data_tick", .7], [L[12].at + .2, "riser", .6], [L[13].end, "sub_drop", .8],
+    [L[14].at - .8, "whoosh", .75], [L[14].end - .8, "pop", .6], [L[15].at - .1, "whoosh", .75], [L[15].at + 1.6, "sub_drop", .8],
+    [L[17].at, "stamp", .8]
+  ].map(([t, sfx, gain]) => ({ t: Math.max(0, t), sfx, gain }))
 });
 st.meta.bgm = "docu_drone";
-st.meta.narration = lines;
+st.meta.narration = L.map(({ at, text }) => ({ at, text }));
 st.minimalHud = true;
 const ctx = st.ctx;
 const V = THREE.Vector3;
@@ -285,8 +284,17 @@ for (let i = 0; i < 26; i++) {
 
 // ---------- timeline ----------
 const ease = (a, b, t) => { const u = clamp((t - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
-const buildS = t => ease(6.5, 8.2, t) + ease(9.9, 11.8, t) + ease(14.1, 17.8, t);
-const viewS = t => buildS(t) - 3 * ease(22.5, 24.6, t) + 3 * ease(26.9, 28.7, t);
+const up = i => L[i].at - .1;
+const buildS = t => ease(up(2), up(2) + 1.6, t) + ease(up(3), up(3) + 1.8, t) + ease(L[4].at + .3, L[5].at + 3, t);
+const viewS = t => buildS(t) - 3 * ease(L[7].at, L[7].at + 1.8, t) + 3 * ease(L[9].at - .1, L[9].at + 1.9, t)
+  - 3 * ease(L[14].at - .9, L[14].at + .8, t) + 3 * ease(L[15].at - .2, L[15].at + 1.7, t);
+// Spending $1,000 a day: $1M lasts 1,000 days, $1B lasts 1,000,000 days (2,738 years).
+const ramp = (a, b, t) => clamp((t - a) / (b - a));
+const spentM = t => ramp(L[8].at + .5, L[8].end + .1, t);
+const threeYears = 1095 / 1e6;
+const spentB = t => threeYears * ramp(L[10].at, L[10].at + .8, t) + (1 - threeYears) * ease(L[12].at, L[13].end - .1, t);
+const leftM = t => t > L[9].at + 1 ? 1 : 1 - spentM(t);
+const leftB = t => t > L[14].at ? 1 : 1 - spentB(t);
 const frameH = [1.75, 10.92, 109.2, 1092.2], cxs = [-.12, -2.1, -14, -105];
 function nodeLerp(arr, s, log) {
   const i = Math.min(2, Math.floor(s)), f = s - i;
@@ -310,30 +318,34 @@ st.start(t => {
   // stacks: blocks land one after another as the total multiplies by ten
   stacks.forEach((q, k) => {
     const count = k === 0 ? 10 : 10 ** (sB - k + 1);
+    const left = 10 * (k === 0 ? leftM(t) : k === 3 ? leftB(t) : 1);
+    // The new stack slides out from behind the last one, widening only as fast as the shot does.
+    const u = k ? clamp(sB - k + 1) : 1, g = 10 ** (u - 1);
     q.blocks.forEach((m, j) => {
-      const f = k === 0 ? 1 : clamp((count - j) / .9);
-      m.visible = k === 0 || (sB > k - .999 && f > 0);
-      m.position.y = (j + .5 + 1.1 * (1 - f) ** 2) * q.b;
-      if (k === 0) return;
-      // The new stack grows out of the last one, widening only as fast as the shot does.
-      const u = clamp(sB - k + 1), g = 10 ** (u - 1);
-      m.position.x = Math.exp(lerp(Math.log(stacks[k - 1].x), Math.log(q.x), u)) + m.userData.dx * g;
-      m.position.z = -.3 * q.b * g;
-      m.scale.set(q.b * 1.43 * g, q.b * .995, q.b * .62 * g);
+      const f = k === 0 ? 1 : clamp((count - j) / .9), rest = clamp(left - j);
+      m.visible = rest > .001 && (k === 0 || (u > .001 && f > 0));
+      m.scale.set(q.b * 1.43 * g, q.b * .995 * Math.max(rest, .001), q.b * .62 * g);
+      m.position.y = (j + rest / 2 + 1.1 * (1 - f) ** 2) * q.b;
+      if (k) {
+        m.position.x = Math.exp(lerp(Math.log(stacks[k - 1].x), Math.log(q.x), u)) + m.userData.dx * g;
+        m.position.z = -.3 * q.b * g - .75 * stacks[k - 1].b;
+      }
     });
   });
 
   // camera: constant framing in log scale, so each tenfold jump feels equal
   const d = Hv * (p ? 2.2 : 1.75) / 2 / Math.tan(Math.PI / 12);
-  const yaw = lerp(.04, .3, smoothstep(0, .8, sV)) + .05 * Math.sin(t * .33) - .05 * ease(4.3, 6.4, t), pitch = .095 + .022 * Math.sin(t * .27 + 1);
+  const yaw = lerp(.04, .3, smoothstep(0, .8, sV)) + .045 * Math.sin(t * .33), pitch = .095 + .022 * Math.sin(t * .27 + 1);
   const push = 1 - .03 * Math.sin(t * .5);
   const target = new V(nodeLerp(cxs, sV, false), Hv * .5, 0);
   camera.aspect = W / H; camera.near = d * .2; camera.far = 70000;
   camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(d * push).add(target);
   camera.lookAt(target); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
 
+  // Shadows swing round the tower while the centuries pass.
+  const century = ramp(L[12].at, L[13].end, t), sweep = century * TAU * 2, calm = Math.sin(century * Math.PI);
   sun.target.position.copy(target);
-  sun.position.copy(target).add(new V(-.62, .95, .8).multiplyScalar(Hv * 4));
+  sun.position.copy(target).add(new V(-.62 + 1.1 * Math.sin(sweep) * calm, .95, .8).multiplyScalar(Hv * 4));
   const c = sun.shadow.camera, span = Hv * 1.7;
   c.left = c.bottom = -span; c.right = c.top = span; c.near = Hv * .3; c.far = Hv * 11; c.updateProjectionMatrix();
   sun.shadow.normalBias = Hv * .0022;
@@ -351,17 +363,23 @@ st.start(t => {
 
   // ---------- type ----------
   const cx = p ? W / 2 : W * .76, top0 = p ? safe.top + 95 : safe.top + 110, tw = p ? safe.w : W * .4;
-  const ask = t > 4.4 && t < 6.5;
-  const s = sV, millions = 10 ** s;
-  let money = millions > 999 ? "$1 BILLION" : `$${Math.round(millions)} MILLION`, tall = M * millions;
-  if (s > 2.9995) tall = M * 1000;
-  const metres = tall < 10 ? tall.toFixed(2) : tall < 20 ? tall.toFixed(1) : Math.round(tall).toLocaleString("en-US");
-  const feet = tall * 3.28084, ft = feet < 10 ? feet.toFixed(1) : Math.round(feet).toLocaleString("en-US");
-  const pop = 1 + .09 * [0, 4.4, 8.2, 11.8, 17.8, 24.6, 28.7].reduce((a, q) => a + (t >= q ? Math.exp(-(t - q) * 7) : 0), 0);
+  const n = v => Math.round(v).toLocaleString("en-US"), GOLD = "#ffd84a";
+  const millions = 10 ** sV, tall = sV > 2.9995 ? M * 1000 : M * millions, feet = tall * 3.28084;
+  let head = millions > 999 ? "$1 BILLION" : `$${Math.round(millions)} MILLION`, color = millions > 999 ? GOLD : "#fff";
+  let sub = `${tall < 10 ? tall.toFixed(2) : tall < 20 ? tall.toFixed(1) : n(tall)} m  ·  ${feet < 10 ? feet.toFixed(1) : n(feet)} ft`;
+  if (t > L[1].at && t < up(2)) { head = "$1 BILLION?"; color = GOLD; sub = ""; }
+  else if (t > L[8].at + .3 && t < L[9].at - .1) { head = `$${n(1e6 * (1 - spentM(t)))}`; sub = `DAY ${n(1000 * spentM(t))}  ·  ${(1000 * spentM(t) / 365.25).toFixed(1)} YEARS`; }
+  else if (t > L[10].at && t < L[12].at) { head = `$${(1000 * (1 - spentB(t))).toFixed(1)} MILLION`; sub = `${Math.round(3 * ramp(L[10].at, L[10].at + .8, t))} YEARS LATER  ·  −${(M * 1000 * spentB(t)).toFixed(1)} m`; }
+  else if (t >= L[12].at && t < L[14].at - .85) { head = spentB(t) > .9995 ? "$0" : `$${n(1000 * (1 - spentB(t)))} MILLION`; sub = `YEAR ${2026 + Math.round(1e6 * spentB(t) / 365.25)}`; }
+  else if (t >= L[14].at - .85 && t < L[15].at - .1) { head = "1 MILLION SECONDS"; color = "#fff"; sub = "11.6 DAYS"; }
+  else if (t >= L[15].at - .1 && t < L[16].at - .5) { head = "1 BILLION SECONDS"; color = GOLD; sub = t > L[15].at + .9 ? "31.7 YEARS" : ""; }
+  else if (t >= L[17].at) { head = "1,000 × $1 MILLION"; color = GOLD; }
+  const beats = [0, L[1].at, up(2) + 1.6, up(3) + 1.8, L[5].at + 3, L[8].end + .1, L[10].at + .8, L[13].end - .1, L[14].at, L[15].at + 1.1, L[17].at];
+  const pop = 1 + .09 * beats.reduce((a, q) => a + (t >= q ? Math.exp(-(t - q) * 7) : 0), 0);
   ctx.save(); ctx.translate(cx, top0); ctx.scale(pop, pop);
-  txt(ask ? "$1 BILLION?" : money, 0, 0, 148, { maxWidth: tw / 1.1, color: ask || millions > 999 ? "#ffd84a" : "#fff", role: "title" });
+  txt(head, 0, 0, 148, { maxWidth: tw / 1.1, color, role: "title" });
   ctx.restore();
-  if (!ask) txt(`${metres} m  ·  ${ft} ft`, cx, top0 + 122, 62, { maxWidth: tw, weight: 800 });
+  if (sub) txt(sub, cx, top0 + 122, 62, { maxWidth: tw, weight: 800 });
 
   for (const m of marks) {
     const a = 1 - smoothstep(.06, .2, Math.abs(sV - m.k));
