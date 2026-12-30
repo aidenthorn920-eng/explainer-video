@@ -1,11 +1,11 @@
 ---
 name: main-character
-description: The user's own recurring main character, a flat 2D ink-outlined cartoon guy with a white body, perfectly round head, red cap with a dollar sign, gray shirt, blue pants and red sneakers. Use this skill whenever the user asks for a main character, character, host, mascot, narrator figure, stick figure, cartoon guy, "my guy", "my character" or "the same character" in a video, animation, thumbnail, image or page, and whenever a video being made for them needs a person on screen, even if they don't name this skill. Provides the exact drawing code, poses and a reference picture so the character looks identical every time. Skip it only when the user describes a different character or asks for a real person.
+description: The user's own recurring main character, a flat 2D cartoon guy with a big, perfectly round white head, sleepy unimpressed eyes, a purple pill-shaped shirt with a gold lightning bolt and mint stripe, and thin dark stick arms and legs. Use this skill whenever the user asks for a main character, character, host, mascot, narrator figure, stick figure, cartoon guy, "my guy", "my character" or "the same character" in a video, animation, thumbnail, image or page, and whenever a video being made for them needs a person on screen, even if they don't name this skill. Provides the exact drawing code, poses and a reference picture so the character looks identical every time. Skip it only when the user describes a different character or asks for a real person.
 ---
 
 # Main character
 
-The user designed this character over several rounds and wants the exact same one every time. So draw him with the bundled code. Redrawing him from a description gives a lookalike, which is what this skill exists to prevent.
+The user picked this character and wants the exact same one every time. So draw him with the bundled code. Redrawing him from a description gives a lookalike, which is what this skill exists to prevent.
 
 - `assets/character.js`: the character. Plain JavaScript, no dependencies, works on a 2D canvas or as a flat figure in a Three.js world.
 - `assets/reference.png`: every pose. Look at it first.
@@ -15,14 +15,16 @@ The user designed this character over several rounds and wants the exact same on
 
 | Part | Look |
 |---|---|
-| Outline | thick near-black ink (`#0a0a0c`) around every body part |
-| Head | a perfect circle, white, no ears, big oval eyes, short thick brows |
-| Cap | red `#e5262b`, white patch with a dollar sign, brim to one side |
-| Body | white skin, light chest, stomach and arm definition |
-| Clothes | gray shirt `#a4a9b1` with a pocket, blue pants `#2a62d0`, red sneakers with white soles |
-| Size | 1.65 m tall with the cap, legs on the short side |
+| Head | a big, perfect white circle with soft lavender shading on the right |
+| Face | small dark oval eyes with heavy flat lids, thin brows, small mouth; no nose, ears or hair |
+| Shirt | purple pill shape `#7a3df0`, gold lightning bolt `#ffd23f`, mint stripe `#36e0b4` near the hem |
+| Limbs | thin dark stick arms and legs, ball hands, tiny feet |
+| Outline | thin near-black brown `#2a1c1a`, with a warm cream rim on the left like a paper cut-out |
+| Size | 1.6 m tall |
 
-Colors, face and proportions stay fixed. The user already asked for a rounder head and shorter legs, so don't drift back. Change his look only when they ask, and then edit `character.js` so the change is consistent.
+Colors, face and proportions stay fixed. Change his look only when the user asks, and then edit `character.js` so the change is consistent. He is a base character, so props, hats or outfits for a story can be drawn on top of him.
+
+He replaced an earlier character with a red cap, gray shirt and blue pants. Use that one only if the user asks for "the red-cap guy"; his code is not in this skill.
 
 ## Use him
 
@@ -30,7 +32,7 @@ Copy `assets/character.js` into the project, then:
 
 ```js
 import { createCharacter } from "./character.js";
-const beats = [[0, "idle"], [0.9, "point"], [4.1, "think"], [6.2, "awe"]]; // [seconds, pose]
+const beats = [[0, "base"], [0.9, "point"], [4.1, "think"], [6.2, "awe"]]; // [seconds, pose]
 
 // 2D canvas: feet at (x, y), px = pixels per metre
 const hero = createCharacter();
@@ -46,9 +48,9 @@ hero.update(t, beats);
 
 `update` depends only on `t`, so frame-by-frame rendering is repeatable. He blinks and breathes by himself. Call `update` before `stamp`, every frame.
 
-Poses: `idle`, `point` (to his left, screen right), `think`, `awe`, `toss` (arms out, happy), `broke` (sad shrug), `watch` (checks his wrist). Match the pose to what the narration says at that moment, and change it every few seconds so he feels alive.
+Poses: `base` (deadpan), `point` (screen right), `think`, `awe`, `happy`, `sad`, `angry`, `wave`. Match the pose to what the narration says at that moment, and change it every few seconds so he feels alive.
 
-For a new pose, pass `createCharacter({ poses: { wave: { l: [-.33, .84], r: [.45, 1.6], look: [.3, .2], brow: .4, tilt: .03, mouth: "grin", hand: "open" } } })`. `l` and `r` are hand positions in metres before a .13 m drop, so aim .13 higher than the height you want. Mouths: `smile`, `grin`, `open`, `flat`, `sad`. Hands: `relax`, `open`, `point`, `fist`. Look at a frame before rendering, since an arm can cover his face.
+For a new pose, pass `createCharacter({ poses: { cheer: { l: [-.35, 1.45], r: [.35, 1.45], look: [.3, .4], lid: 0, brow: [-.2, 1], mouth: "grin", tilt: .04, hand: "open" } } })`. `l` and `r` are hand positions in metres from the feet; `lid` runs from 0 (open) to 1 (shut); `brow` is [tilt, lift], where positive tilt looks angry and negative looks sad. Mouths: `flat`, `side`, `grin`, `open`, `sad`. Hands: `ball`, `open`, `point`. Look at a frame before rendering, since an arm can cover his face.
 
 ## In videos
 
