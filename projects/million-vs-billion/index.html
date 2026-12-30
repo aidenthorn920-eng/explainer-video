@@ -10,6 +10,7 @@
 import * as THREE from "three";
 import { ExplainerStage } from "/core/runtime/stage.js";
 import { clamp, lerp, smoothstep, createRng, noise2D, TAU } from "/core/runtime/motion.js";
+import { createCartoon } from "./cartoon.js";
 
 // A $100 bill is 0.0043 in (0.10922 mm) thick. 10,000 of them = $1M = 1.0922 m.
 // Heights are true scale, in metres. Only the width of the larger stacks is enlarged.
@@ -175,30 +176,14 @@ function batch(list, geo, mat, colors) {
 batch(trunks, box, std("#6b5240"));
 batch(crowns, new THREE.IcosahedronGeometry(1, 2), std("#ffffff", 1), ["#5d8143", "#6f9350", "#4e7240"]);
 
-// ---------- person, 1.75 m ----------
-const person = new THREE.Group(); person.position.set(-.5, .02, .02); person.rotation.y = .45; scene.add(person);
-function limb(a, b, r, mat) {
-  const A = new V(...a), axis = new V(...b).sub(A);
-  const m = add(new THREE.CapsuleGeometry(r, axis.length(), 6, 16), mat, 0, 0, 0, 1, 1, 1, person);
-  m.position.copy(A).addScaledVector(axis, .5);
-  m.quaternion.setFromUnitVectors(new V(0, 1, 0), axis.normalize());
-}
-const coat = std("#e4572e"), jeans = std("#26364f"), skin = std("#b97a58", .6), shoe = std("#f2efe8"), hair = std("#2b1d16");
-for (const s of [-1, 1]) {
-  limb([s * .1, .05, -.02], [s * .1, .05, .1], .048, shoe);
-  limb([s * .1, .13, 0], [s * .095, .5, .015], .06, jeans);
-  limb([s * .095, .5, .015], [s * .085, .9, 0], .078, jeans);
-  limb([s * .18, 1.37, 0], [s * .235, 1.12, -.02], .052, coat);
-  limb([s * .235, 1.12, -.02], [s * .235, .9, .06], .044, coat);
-  limb([s * .235, .84, .08], [s * .235, .8, .09], .036, skin);
-}
-add(new THREE.CylinderGeometry(.17, .155, .4, 28), coat, 0, 1.13, 0, 1, 1, .72, person);
-add(new THREE.SphereGeometry(.17, 28, 18), coat, 0, 1.33, 0, 1, .75, .72, person);
-add(new THREE.CylinderGeometry(.153, .16, .12, 28), jeans, 0, .92, 0, 1, 1, .74, person);
-limb([-.1, 1.36, 0], [.1, 1.36, 0], .085, coat);
-limb([0, 1.44, 0], [0, 1.52, 0], .05, skin);
-add(new THREE.SphereGeometry(.105, 24, 18), skin, 0, 1.62, .012, .92, 1.12, 1, person);
-add(new THREE.SphereGeometry(.112, 24, 18), hair, 0, 1.652, -.022, .95, .9, 1, person);
+// ---------- person, 1.75 m: a flat cartoon standing in the 3D world ----------
+const person = createCartoon(renderer);
+person.mesh.position.set(-.5, .02, .12); scene.add(person.mesh);
+const acting = [
+  [0, "idle"], [.9, "point"], [L[1].at, "think"], [L[2].at + .1, "awe"],
+  [L[7].at + .6, "point"], [L[8].at + .35, "toss"], [L[8].end - .55, "broke"], [L[9].at, "awe"],
+  [L[14].at - .8, "think"], [L[14].at + 1.1, "watch"], [L[15].at - .1, "awe"]
+];
 
 // ---------- house, 9 m ----------
 const house = new THREE.Group(); house.position.set(-5.6, 0, -4.2); scene.add(house);
@@ -346,6 +331,7 @@ st.start(t => {
 
   // Shadows swing round the tower while the centuries pass.
   const century = ramp(L[12].at, L[13].end, t), sweep = century * TAU * 2, calm = Math.sin(century * Math.PI);
+  person.mesh.rotation.y = yaw; if (sV < 2) person.update(t, acting);
   sun.target.position.copy(target);
   sun.position.copy(target).add(new V(-.62 + 1.1 * Math.sin(sweep) * calm, .95, .8).multiplyScalar(Hv * 4));
   const c = sun.shadow.camera, span = Hv * 1.7;
