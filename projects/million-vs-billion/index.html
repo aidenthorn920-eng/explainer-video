@@ -115,8 +115,10 @@ const g1 = canvas(512, 512);
 g1.fillStyle = "#b9b4a8"; g1.fillRect(0, 0, 512, 512);
 for (let i = 0; i < 9000; i++) { g1.fillStyle = rng() < .5 ? "#ffffff14" : "#00000012"; g1.fillRect(rng() * 512, rng() * 512, 3, 3); }
 g1.strokeStyle = "#8d887c"; g1.lineWidth = 5; g1.strokeRect(0, 0, 512, 512);
-const plane = (w, d, mat, x, y, z) => { const p = add(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2), mat, x, y, z); p.castShadow = false; return p; };
-plane(34, 26, new THREE.MeshStandardMaterial({ map: tex(g1, 28, 21), roughness: .95 }), -2, .02, 3);
+const plane = (w, d, mat, x, y, z, order) => { const p = add(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2), mat, x, y, z); p.castShadow = false;
+  // Paint the flat ground first, in order, without depth: coplanar layers must never compete.
+  mat.depthWrite = mat.depthTest = false; p.renderOrder = order; return p; };
+plane(34, 26, new THREE.MeshStandardMaterial({ map: tex(g1, 28, 21), roughness: .95 }), -2, .02, 3, -1);
 
 const g2 = canvas(512, 512);
 g2.fillStyle = "#86a05e"; g2.fillRect(0, 0, 512, 512);
@@ -124,12 +126,12 @@ for (let y = 0; y < 512; y += 4) for (let x = 0; x < 512; x += 4) {
   const n = noise2D(x / 40, y / 40, 5) * .5 + (rng() - .5) * .5;
   g2.fillStyle = n > 0 ? `rgba(190,205,120,${n * .28})` : `rgba(40,70,35,${-n * .3})`; g2.fillRect(x, y, 4, 4);
 }
-plane(620, 1000, new THREE.MeshStandardMaterial({ map: tex(g2, 12, 20), roughness: 1 }), -20, -.02, 250);
+plane(620, 1000, new THREE.MeshStandardMaterial({ map: tex(g2, 12, 20), roughness: 1 }), -20, -.02, 250, -2);
 
 const g3 = canvas(256, 256);
 g3.fillStyle = "#6d7176"; g3.fillRect(0, 0, 256, 256);
 g3.fillStyle = "#a9a698"; g3.fillRect(22, 22, 212, 212);
-const city = plane(120000, 120000, new THREE.MeshStandardMaterial({ map: tex(g3, 1000, 1000), roughness: 1 }), 0, -.3, 0);
+const city = plane(120000, 120000, new THREE.MeshStandardMaterial({ map: tex(g3, 1000, 1000), roughness: 1 }), 0, -.3, 0, -3);
 city.receiveShadow = true;
 
 const gw = canvas(64, 128);
