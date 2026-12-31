@@ -1,0 +1,313 @@
+{
+ "duration": 77.9,
+ "lines": [
+  {
+   "at": 0.2,
+   "parts": [
+    {
+     "at": 0.2,
+     "end": 3.541,
+     "emotion": "neutral",
+     "text": "On an ordinary afternoon in 1919, the people of Boston"
+    },
+    {
+     "at": 3.641,
+     "end": 5.93,
+     "emotion": "tense",
+     "text": "experienced something nobody could have imagined."
+    }
+   ],
+   "end": 5.93,
+   "text": "On an ordinary afternoon in 1919, the people of Boston experienced something nobody could have imagined."
+  },
+  {
+   "at": 6.15,
+   "parts": [
+    {
+     "at": 6.15,
+     "end": 8.132,
+     "emotion": "scared",
+     "text": "A massive wave was about to tear through their neighborhood."
+    }
+   ],
+   "end": 8.132,
+   "text": "A massive wave was about to tear through their neighborhood."
+  },
+  {
+   "at": 8.382,
+   "parts": [
+    {
+     "at": 8.382,
+     "end": 9.28,
+     "emotion": "serious",
+     "text": "But it wasn't water."
+    }
+   ],
+   "end": 9.28,
+   "text": "But it wasn't water."
+  },
+  {
+   "at": 9.38,
+   "parts": [
+    {
+     "at": 9.38,
+     "end": 10.469,
+     "emotion": "tense",
+     "text": "It wasn't a hurricane."
+    }
+   ],
+   "end": 10.469,
+   "text": "It wasn't a hurricane."
+  },
+  {
+   "at": 10.749,
+   "parts": [
+    {
+     "at": 10.749,
+     "end": 12.555,
+     "emotion": "shock",
+     "text": "It was millions of gallons of molasses."
+    }
+   ],
+   "end": 12.555,
+   "text": "It was millions of gallons of molasses."
+  },
+  {
+   "at": 12.985,
+   "parts": [
+    {
+     "at": 12.985,
+     "end": 16.359,
+     "emotion": "neutral",
+     "text": "On January 15th, Boston's North End was going about its normal day."
+    }
+   ],
+   "end": 16.359,
+   "text": "On January 15th, Boston's North End was going about its normal day."
+  },
+  {
+   "at": 16.509,
+   "parts": [
+    {
+     "at": 16.509,
+     "end": 21.531,
+     "emotion": "curious",
+     "text": "Nearby stood a gigantic storage tank holding approximately 2.3 million gallons of molasses."
+    }
+   ],
+   "end": 21.531,
+   "text": "Nearby stood a gigantic storage tank holding approximately 2.3 million gallons of molasses."
+  },
+  {
+   "at": 21.751,
+   "parts": [
+    {
+     "at": 21.751,
+     "end": 22.741,
+     "emotion": "tense",
+     "text": "But there was a problem."
+    }
+   ],
+   "end": 22.741,
+   "text": "But there was a problem."
+  },
+  {
+   "at": 22.931,
+   "parts": [
+    {
+     "at": 22.931,
+     "end": 25.188,
+     "emotion": "serious",
+     "text": "The tank had reportedly been leaking for years,"
+    },
+    {
+     "at": 25.288,
+     "end": 27.912,
+     "emotion": "tense",
+     "text": "and residents had already noticed the warning signs."
+    }
+   ],
+   "end": 27.912,
+   "text": "The tank had reportedly been leaking for years, and residents had already noticed the warning signs."
+  },
+  {
+   "at": 28.282,
+   "parts": [
+    {
+     "at": 28.282,
+     "end": 31.211,
+     "emotion": "whisper",
+     "text": "Then, shortly after midday, everything changed."
+    }
+   ],
+   "end": 31.211,
+   "text": "Then, shortly after midday, everything changed."
+  },
+  {
+   "at": 31.581,
+   "parts": [
+    {
+     "at": 31.581,
+     "end": 32.714,
+     "emotion": "shock",
+     "text": "The tank suddenly ruptured,"
+    },
+    {
+     "at": 32.814,
+     "end": 34.598,
+     "emotion": "urgent",
+     "text": "releasing an enormous wave of thick molasses."
+    }
+   ],
+   "end": 34.598,
+   "text": "The tank suddenly ruptured, releasing an enormous wave of thick molasses."
+  },
+  {
+   "at": 34.718,
+   "parts": [
+    {
+     "at": 34.718,
+     "end": 37.333,
+     "emotion": "urgent",
+     "text": "It rushed through the streets at an estimated 35 miles per hour,"
+    },
+    {
+     "at": 37.433,
+     "end": 41.549,
+     "emotion": "scared",
+     "text": "destroying buildings, damaging railway structures, and sweeping through everything in its path."
+    }
+   ],
+   "end": 41.549,
+   "text": "It rushed through the streets at an estimated 35 miles per hour, destroying buildings, damaging railway structures, and sweeping through everything in its path."
+  },
+  {
+   "at": 42.049,
+   "parts": [
+    {
+     "at": 42.049,
+     "end": 43.259,
+     "emotion": "sad",
+     "text": "Imagine the confusion."
+    }
+   ],
+   "end": 43.259,
+   "text": "Imagine the confusion."
+  },
+  {
+   "at": 43.479,
+   "parts": [
+    {
+     "at": 43.479,
+     "end": 45.591,
+     "emotion": "serious",
+     "text": "People had been enjoying an ordinary afternoon,"
+    },
+    {
+     "at": 45.691,
+     "end": 49.573,
+     "emotion": "scared",
+     "text": "and suddenly their entire neighborhood was covered in a disaster unlike anything they had ever seen."
+    }
+   ],
+   "end": 49.573,
+   "text": "People had been enjoying an ordinary afternoon, and suddenly their entire neighborhood was covered in a disaster unlike anything they had ever seen."
+  },
+  {
+   "at": 49.793,
+   "parts": [
+    {
+     "at": 49.793,
+     "end": 50.661,
+     "emotion": "urgent",
+     "text": "Rescuers rushed in,"
+    },
+    {
+     "at": 50.761,
+     "end": 52.97,
+     "emotion": "serious",
+     "text": "working through the thick mess to help those trapped."
+    }
+   ],
+   "end": 52.97,
+   "text": "Rescuers rushed in, working through the thick mess to help those trapped."
+  },
+  {
+   "at": 53.28,
+   "parts": [
+    {
+     "at": 53.28,
+     "end": 57.912,
+     "emotion": "sad",
+     "text": "Tragically, 21 people lost their lives and around 150 were injured."
+    }
+   ],
+   "end": 57.912,
+   "text": "Tragically, 21 people lost their lives and around 150 were injured."
+  },
+  {
+   "at": 58.472,
+   "parts": [
+    {
+     "at": 58.472,
+     "end": 59.637,
+     "emotion": "serious",
+     "text": "The cleanup took weeks."
+    }
+   ],
+   "end": 59.637,
+   "text": "The cleanup took weeks."
+  },
+  {
+   "at": 59.827,
+   "parts": [
+    {
+     "at": 59.827,
+     "end": 62.205,
+     "emotion": "neutral",
+     "text": "The disaster also triggered a major legal battle,"
+    },
+    {
+     "at": 62.305,
+     "end": 65.404,
+     "emotion": "angry",
+     "text": "exposing serious problems with the tank's construction and oversight."
+    }
+   ],
+   "end": 65.404,
+   "text": "The disaster also triggered a major legal battle, exposing serious problems with the tank's construction and oversight."
+  },
+  {
+   "at": 65.654,
+   "parts": [
+    {
+     "at": 65.654,
+     "end": 70.145,
+     "emotion": "neutral",
+     "text": "Today, the Great Molasses Flood remains one of the strangest industrial disasters ever recorded."
+    }
+   ],
+   "end": 70.145,
+   "text": "Today, the Great Molasses Flood remains one of the strangest industrial disasters ever recorded."
+  },
+  {
+   "at": 70.455,
+   "parts": [
+    {
+     "at": 70.455,
+     "end": 73.388,
+     "emotion": "tense",
+     "text": "And to think, it all started with a storage tank full of something"
+    },
+    {
+     "at": 73.788,
+     "end": 75.493,
+     "emotion": "whisper",
+     "text": "most people put on pancakes."
+    }
+   ],
+   "end": 75.493,
+   "text": "And to think, it all started with a storage tank full of something most people put on pancakes."
+  }
+ ]
+}

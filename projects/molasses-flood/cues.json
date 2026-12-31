@@ -1,0 +1,344 @@
+[
+ {
+  "start": 0.16,
+  "end": 2.562,
+  "text": "On an ordinary afternoon in 1919,",
+  "emotion": "neutral"
+ },
+ {
+  "start": 2.571,
+  "end": 3.601,
+  "text": "the people of Boston",
+  "emotion": "neutral"
+ },
+ {
+  "start": 3.601,
+  "end": 4.665,
+  "text": "experienced something",
+  "emotion": "tense"
+ },
+ {
+  "start": 4.665,
+  "end": 6.08,
+  "text": "nobody could have imagined.",
+  "emotion": "tense"
+ },
+ {
+  "start": 6.11,
+  "end": 7.126,
+  "text": "A massive wave was about",
+  "emotion": "scared"
+ },
+ {
+  "start": 7.126,
+  "end": 8.282,
+  "text": "to tear through their neighborhood.",
+  "emotion": "scared"
+ },
+ {
+  "start": 8.342,
+  "end": 9.34,
+  "text": "But it wasn't water.",
+  "emotion": "serious"
+ },
+ {
+  "start": 9.34,
+  "end": 10.619,
+  "text": "It wasn't a hurricane.",
+  "emotion": "tense"
+ },
+ {
+  "start": 10.709,
+  "end": 11.863,
+  "text": "It was millions of gallons",
+  "emotion": "shock"
+ },
+ {
+  "start": 11.863,
+  "end": 12.705,
+  "text": "of molasses.",
+  "emotion": "shock"
+ },
+ {
+  "start": 12.945,
+  "end": 14.239,
+  "text": "On January 15th,",
+  "emotion": "neutral"
+ },
+ {
+  "start": 14.239,
+  "end": 15.135,
+  "text": "Boston's North End",
+  "emotion": "neutral"
+ },
+ {
+  "start": 15.135,
+  "end": 16.469,
+  "text": "was going about its normal day.",
+  "emotion": "neutral"
+ },
+ {
+  "start": 16.469,
+  "end": 18.327,
+  "text": "Nearby stood a gigantic storage tank",
+  "emotion": "curious"
+ },
+ {
+  "start": 18.327,
+  "end": 19.318,
+  "text": "holding approximately",
+  "emotion": "curious"
+ },
+ {
+  "start": 19.318,
+  "end": 21.681,
+  "text": "2.3 million gallons of molasses.",
+  "emotion": "curious"
+ },
+ {
+  "start": 21.711,
+  "end": 22.891,
+  "text": "But there was a problem.",
+  "emotion": "tense"
+ },
+ {
+  "start": 22.891,
+  "end": 24.032,
+  "text": "The tank had reportedly",
+  "emotion": "serious"
+ },
+ {
+  "start": 24.032,
+  "end": 25.248,
+  "text": "been leaking for years,",
+  "emotion": "serious"
+ },
+ {
+  "start": 25.248,
+  "end": 26.486,
+  "text": "and residents had already",
+  "emotion": "tense"
+ },
+ {
+  "start": 26.486,
+  "end": 28.062,
+  "text": "noticed the warning signs.",
+  "emotion": "tense"
+ },
+ {
+  "start": 28.242,
+  "end": 30.2,
+  "text": "Then, shortly after midday,",
+  "emotion": "whisper"
+ },
+ {
+  "start": 30.3,
+  "end": 31.361,
+  "text": "everything changed.",
+  "emotion": "whisper"
+ },
+ {
+  "start": 31.541,
+  "end": 32.774,
+  "text": "The tank suddenly ruptured,",
+  "emotion": "shock"
+ },
+ {
+  "start": 32.774,
+  "end": 33.785,
+  "text": "releasing an enormous wave",
+  "emotion": "urgent"
+ },
+ {
+  "start": 33.785,
+  "end": 34.678,
+  "text": "of thick molasses.",
+  "emotion": "urgent"
+ },
+ {
+  "start": 34.678,
+  "end": 35.575,
+  "text": "It rushed through the streets",
+  "emotion": "urgent"
+ },
+ {
+  "start": 35.575,
+  "end": 37.393,
+  "text": "at an estimated 35 miles per hour,",
+  "emotion": "urgent"
+ },
+ {
+  "start": 37.393,
+  "end": 38.467,
+  "text": "destroying buildings,",
+  "emotion": "scared"
+ },
+ {
+  "start": 38.511,
+  "end": 39.883,
+  "text": "damaging railway structures,",
+  "emotion": "scared"
+ },
+ {
+  "start": 39.883,
+  "end": 40.604,
+  "text": "and sweeping through",
+  "emotion": "scared"
+ },
+ {
+  "start": 40.604,
+  "end": 41.699,
+  "text": "everything in its path.",
+  "emotion": "scared"
+ },
+ {
+  "start": 42.009,
+  "end": 43.409,
+  "text": "Imagine the confusion.",
+  "emotion": "sad"
+ },
+ {
+  "start": 43.439,
+  "end": 44.459,
+  "text": "People had been enjoying",
+  "emotion": "serious"
+ },
+ {
+  "start": 44.459,
+  "end": 45.651,
+  "text": "an ordinary afternoon,",
+  "emotion": "serious"
+ },
+ {
+  "start": 45.651,
+  "end": 47.084,
+  "text": "and suddenly their entire neighborhood",
+  "emotion": "scared"
+ },
+ {
+  "start": 47.084,
+  "end": 48.13,
+  "text": "was covered in a disaster",
+  "emotion": "scared"
+ },
+ {
+  "start": 48.13,
+  "end": 49.723,
+  "text": "unlike anything they had ever seen.",
+  "emotion": "scared"
+ },
+ {
+  "start": 49.753,
+  "end": 50.721,
+  "text": "Rescuers rushed in,",
+  "emotion": "urgent"
+ },
+ {
+  "start": 50.721,
+  "end": 51.947,
+  "text": "working through the thick mess",
+  "emotion": "serious"
+ },
+ {
+  "start": 51.947,
+  "end": 53.12,
+  "text": "to help those trapped.",
+  "emotion": "serious"
+ },
+ {
+  "start": 53.24,
+  "end": 54.043,
+  "text": "Tragically,",
+  "emotion": "sad"
+ },
+ {
+  "start": 54.043,
+  "end": 55.937,
+  "text": "21 people lost their lives",
+  "emotion": "sad"
+ },
+ {
+  "start": 55.937,
+  "end": 58.062,
+  "text": "and around 150 were injured.",
+  "emotion": "sad"
+ },
+ {
+  "start": 58.432,
+  "end": 59.787,
+  "text": "The cleanup took weeks.",
+  "emotion": "serious"
+ },
+ {
+  "start": 59.787,
+  "end": 61.103,
+  "text": "The disaster also triggered",
+  "emotion": "neutral"
+ },
+ {
+  "start": 61.103,
+  "end": 62.265,
+  "text": "a major legal battle,",
+  "emotion": "neutral"
+ },
+ {
+  "start": 62.265,
+  "end": 63.672,
+  "text": "exposing serious problems",
+  "emotion": "angry"
+ },
+ {
+  "start": 63.672,
+  "end": 64.733,
+  "text": "with the tank's construction",
+  "emotion": "angry"
+ },
+ {
+  "start": 64.733,
+  "end": 65.554,
+  "text": "and oversight.",
+  "emotion": "angry"
+ },
+ {
+  "start": 65.614,
+  "end": 67.361,
+  "text": "Today, the Great Molasses Flood",
+  "emotion": "neutral"
+ },
+ {
+  "start": 67.361,
+  "end": 68.479,
+  "text": "remains one of the strangest",
+  "emotion": "neutral"
+ },
+ {
+  "start": 68.479,
+  "end": 70.295,
+  "text": "industrial disasters ever recorded.",
+  "emotion": "neutral"
+ },
+ {
+  "start": 70.415,
+  "end": 71.207,
+  "text": "And to think,",
+  "emotion": "tense"
+ },
+ {
+  "start": 71.207,
+  "end": 71.9,
+  "text": "it all started with",
+  "emotion": "tense"
+ },
+ {
+  "start": 71.9,
+  "end": 73.538,
+  "text": "a storage tank full of something",
+  "emotion": "tense"
+ },
+ {
+  "start": 73.748,
+  "end": 75.643,
+  "text": "most people put on pancakes.",
+  "emotion": "whisper"
+ }
+]
