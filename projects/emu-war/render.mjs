@@ -3,7 +3,7 @@
 import fs from "node:fs"; import path from "node:path"; import { execFileSync, spawn } from "node:child_process"; import { once } from "node:events";
 import { startStaticServer, REPO_ROOT } from "../../core/render/server.mjs";
 import { launchHeadlessBrowser } from "../../core/render/browser.mjs";
-const [work, out, n = "3", redo = "0"] = process.argv.slice(2), N = +n, FPS = 30;
+const [work, out, n = "3", redo = "0"] = process.argv.slice(2), N = +n, FPS = 60;
 const srv = await startStaticServer({ rootDir: REPO_ROOT });
 const open = async () => {
   const b = await launchHeadlessBrowser(), pg = await (await b.newContext({ viewport: { width: 1080, height: 1920 } })).newPage();
