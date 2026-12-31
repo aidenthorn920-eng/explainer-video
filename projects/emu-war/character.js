@@ -18,7 +18,7 @@ export const POSES = {
   wave:  { l: [-.3, .7],   r: [.5, 1.36],  look: [.3, 0],   lid: .1,  brow: [0, .7],   mouth: "grin",  tilt: .05,  hand: "open" }
 };
 
-// This copy draws more detailed faces: lids, sockets, cheeks, nose, lips and worry lines, on the same round head.
+// Same faces as the saved cast; this copy only adds the soldier outfits.
 // Everyone else shares Gerald's body with their own colors, emblem and hat. Gerald is the default and wears none.
 export const CAST = {
   rose:   { colors: { shirt: ["#ff8a7a", "#ee5b52", "#b7323a"], trim: "#ffe3a8" }, emblem: "buttons", hat: "straw" },
@@ -139,44 +139,27 @@ export function createCharacter({ THREE = null, poses = {}, colors = {}, emblem 
     g.save(); g.translate(0, 1.07); g.rotate(-tilt); g.translate(0, .27);
     const w = g.createRadialGradient(-.09, .08, .05, -.03, .02, .33); w.addColorStop(0, "#ffffff"); w.addColorStop(.62, "#fbfaff"); w.addColorStop(1, "#c9c3e2");
     cutout("M-.262 0 A.262 .262 0 1 0 .262 0 A.262 .262 0 1 0 -.262 0 Z", w);
-    const phase = (t + .8) % 3.3, shut = phase < .14 ? 1 - Math.abs(phase - .07) / .07 : 0, close = Math.max(lid, shut), mouth = near.mouth, wide = ["grin", "yell", "teeth"].includes(mouth), SK = "#8d7fb5";
-    // smooth form shadow down the right side and under the brow
-    g.save(); g.beginPath(); g.arc(0, 0, .258, 0, Math.PI * 2); g.clip();
-    const fs = g.createRadialGradient(-.1, .09, .16, -.05, .04, .36); fs.addColorStop(0, "rgba(74,52,120,0)"); fs.addColorStop(.62, "rgba(74,52,120,.05)"); fs.addColorStop(1, "rgba(74,52,120,.46)"); g.fillStyle = fs; g.fillRect(-.3, -.3, .6, .6);
-    if (hat) { const hs = g.createLinearGradient(0, .2, 0, .1); hs.addColorStop(0, "rgba(60,36,90,.42)"); hs.addColorStop(1, "rgba(60,36,90,0)"); g.fillStyle = hs; g.fillRect(-.3, .06, .6, .24); }
-    g.translate(.035 + look[0] * .018 + turn * .055, look[1] * .012);
-    const soft = (x, y, rx, ry, c, a) => { g.save(); g.translate(x, y); g.scale(rx, ry); const q = g.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, c + a + ")"); q.addColorStop(1, c + "0)"); g.fillStyle = q; g.fillRect(-1, -1, 2, 2); g.restore(); };
-    for (const q of [-1, 1]) { soft(q * .068, .03, .064, .085, "rgba(110,88,170,", .3); soft(q * .135, -.05, .055, .04, "rgba(255,120,110,", wide ? .5 : .34); }
-    soft(0, -.17, .1, .035, "rgba(110,88,170,", .28);
+    const phase = (t + .8) % 3.3, shut = phase < .14 ? 1 - Math.abs(phase - .07) / .07 : 0, close = Math.max(lid, shut);
+    g.save(); g.translate(.035 + look[0] * .018 + turn * .055, look[1] * .012);
     for (const q of [-1, 1]) {
-      const x = q * .068, y = .02, rx = .037, ry = .053, top = y + ry - Math.min(close, .97) * ry * 1.75;
-      const eye = new Path2D(); eye.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
-      g.fillStyle = "#fff"; g.fill(eye); g.save(); g.clip(eye);
-      const px = x + look[0] * .012, py = y + look[1] * .016; dot(px, py, .027, .037, "#3a2416"); dot(px, py, .018, .027, "#140b0c"); dot(px - .009, py + .014, .0095, .012, "#fff"); dot(px + .009, py - .013, .0045, .005, "#ffffffbb");
-      g.fillStyle = "rgba(60,36,90,.28)"; g.fillRect(x - .06, top - .014, .12, .02);
-      g.fillStyle = "#e9e3f6"; g.fillRect(x - .06, top, .12, .12); g.restore();
-      line(eye, .0075); // lids: heavy upper line, fine lower line, crease
-      g.save(); g.clip(eye); line(`M${x - .05} ${top} L${x + .05} ${top}`, .013); g.restore();
-      if (close < .3) line(`M${x - rx} ${y + .026} Q${x} ${y + ry + .016} ${x + rx} ${y + .026}`, .0125);
-      line(`M${x - .032} ${y + ry + .016} Q${x} ${y + ry + .028} ${x + .032} ${y + ry + .016}`, .0042, SK);
-      line(`M${x - .026} ${y - ry - .013} Q${x} ${y - ry - .021} ${x + .026} ${y - ry - .013}`, .0045, SK);
-      const by = y + .094 + brow[1] * .02, k = brow[0] * .02, a = [x - .044, by - q * k], b = [x + .044, by + q * k], inn = q < 0 ? b : a, out = q < 0 ? a : b; // tapered brow
-      const br = new Path2D(`M${inn[0]} ${inn[1] - .011} Q${x} ${by + .004} ${out[0]} ${out[1]} Q${x} ${by + .03} ${inn[0]} ${inn[1] + .012} Z`); g.fillStyle = INK; g.fill(br); line(br, .005);
+      const x = q * .068, y = .02, ry = .046;
+      if (close > .85) line(`M${x - .032} ${y} L${x + .032} ${y}`, .015);
+      else {
+        const top = y + ry - close * ry * 1.7;
+        g.save(); g.beginPath(); g.rect(x - .1, y - .1, .2, top - y + .1); g.clip();
+        dot(x + look[0] * .006, y + look[1] * .008, .03, ry); dot(x + look[0] * .006 - .009, y + look[1] * .008 + .012, .0085, .011, "#fff"); g.restore();
+        if (close > .12) line(`M${x - .039} ${top} L${x + .039} ${top}`, .014);
+      }
+      const by = y + .082 + brow[1] * .02, k = brow[0] * .018;
+      line(`M${x - .036} ${by - q * k} Q${x} ${by + .011} ${x + .036} ${by + q * k}`, .016);
     }
-    if (brow[0] > .7) line("M-.012 .1 L-.008 .072 M.012 .1 L.008 .072", .006, SK);
-    if (brow[1] > .8 || brow[0] < -.6) line("M-.06 .168 Q0 .182 .06 .168 M-.042 .19 Q0 .2 .042 .19", .0048, SK);
-    line("M.004 -.012 Q.02 -.04 .002 -.043", .0075, "#6a588f"); soft(.012, -.05, .03, .012, "rgba(74,52,120,", .4); // nose
-    const lip = (d, w = .0135) => line(d, w), under = y => line(`M-.026 ${y} Q0 ${y - .007} .026 ${y}`, .0055, SK);
-    const jaw = (d, teeth, ty, tongue) => { const p = new Path2D(d); g.fillStyle = "#5c1020"; g.fill(p); g.save(); g.clip(p); dot(0, tongue, .042, .028, "#f2707c"); if (teeth) { g.fillStyle = "#fff"; g.fillRect(-.12, ty, .24, .06); line(`M-.12 ${ty} L.12 ${ty}`, .004, "#b9aed2"); } g.restore(); line(p, .012); };
-    if (mouth === "flat") { lip("M-.038 -.092 Q0 -.098 .042 -.088"); under(-.115); }
-    if (mouth === "side") { lip("M-.03 -.096 Q.02 -.106 .056 -.078"); line("M.06 -.066 Q.07 -.078 .064 -.09", .006, SK); under(-.12); }
-    if (mouth === "sad") { lip("M-.046 -.112 Q0 -.07 .048 -.112"); under(-.125); line("M-.058 -.1 L-.064 -.118 M.06 -.1 L.066 -.118", .0055, SK); }
-    if (mouth === "grin") { jaw("M-.076 -.068 Q0 -.086 .078 -.066 Q.062 -.156 0 -.156 Q-.062 -.156 -.076 -.068 Z", true, -.094, -.158); line("M-.088 -.054 Q-.098 -.068 -.09 -.084 M.09 -.052 Q.1 -.066 .092 -.082", .0065, SK); under(-.174); }
-    if (mouth === "open") { jaw("M-.036 -.108 C-.036 -.05 .036 -.05 .036 -.108 C.036 -.166 -.036 -.166 -.036 -.108 Z", false, 0, -.15); under(-.176); }
-    if (mouth === "yell") { jaw("M-.07 -.088 C-.07 -.052 .072 -.052 .072 -.088 C.078 -.2 -.076 -.2 -.07 -.088 Z", true, -.08, -.17); line("M-.09 -.06 Q-.104 -.09 -.092 -.13 M.094 -.06 Q.108 -.09 .096 -.13", .0065, SK); }
-    if (mouth === "teeth") { const p = new Path2D("M-.066 -.078 Q0 -.07 .068 -.078 L.062 -.126 Q0 -.134 -.06 -.126 Z"); g.fillStyle = "#fff"; g.fill(p); g.save(); g.clip(p); line("M-.08 -.102 L.08 -.102 M-.04 -.06 L-.04 -.14 M-.014 -.06 L-.014 -.14 M.014 -.06 L.014 -.14 M.042 -.06 L.042 -.14", .0045, "#7d6f9f"); g.restore(); line(p, .012); line("M-.082 -.068 Q-.092 -.1 -.08 -.13 M.084 -.068 Q.094 -.1 .082 -.13", .006, SK); }
+    const mouth = near.mouth;
+    if (mouth === "flat") line("M-.036 -.083 Q.002 -.088 .04 -.08", .014);
+    if (mouth === "side") line("M-.02 -.084 Q.02 -.094 .05 -.074", .014);
+    if (mouth === "sad") line("M-.04 -.1 Q0 -.066 .042 -.1", .014);
+    if (mouth === "grin") { const p = new Path2D("M-.066 -.062 Q0 -.078 .068 -.06 Q.054 -.142 0 -.142 Q-.054 -.142 -.066 -.062 Z"); g.fillStyle = "#6b1626"; g.fill(p); g.save(); g.clip(p); dot(0, -.142, .036, .025, "#ff7d86"); g.fillStyle = "#fff"; g.fillRect(-.08, -.084, .16, .03); g.restore(); line(p, .013); }
+    if (mouth === "open") { dot(0, -.108, .034, .044, "#6b1626"); dot(0, -.134, .022, .014, "#ff7d86"); g.beginPath(); g.ellipse(0, -.108, .034, .044, 0, 0, Math.PI * 2); g.strokeStyle = INK; g.lineWidth = .013; g.stroke(); }
     g.restore();
-    if (near.sweat) for (const [x, y, o] of [[.2, .1, 0], [-.2, .04, .5]]) { const q = (t * .7 + o) % 1; g.save(); g.globalAlpha *= 1 - q; g.translate(x, y - q * .14); const d = new Path2D("M0 .035 C.022 .004 .02 -.02 0 -.02 C-.02 -.02 -.022 .004 0 .035 Z"); g.fillStyle = "#8fd4f5"; g.fill(d); line(d, .007); g.restore(); }
     if (hat) drawHat(hat);
     g.restore();
 
