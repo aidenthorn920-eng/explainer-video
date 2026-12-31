@@ -1,20 +1,20 @@
-[neutral] On an ordinary afternoon in 1919, | the people of Boston | [tense] experienced something | nobody could have imagined. # 0.22
-[scared] A massive wave was about | to tear through their neighborhood. # 0.25
-[serious] But it wasn't water. # 0.10
-[tense] It wasn't a hurricane. # 0.28
-[shock] It was millions of gallons | of molasses. # 0.43
-[neutral] On January 15th, | Boston's North End | was going about its normal day. # 0.15
-[curious] Nearby stood a gigantic storage tank | holding approximately | 2.3 million gallons of molasses. # 0.22
-[tense] But there was a problem. # 0.19
-[serious] The tank had reportedly | been leaking for years, | [tense] and residents had already | noticed the warning signs. # 0.37
-[whisper] Then, shortly after midday, | everything changed. # 0.37
-[shock] The tank suddenly ruptured, | [urgent] releasing an enormous wave | of thick molasses. # 0.12
-[urgent] It rushed through the streets | at an estimated 35 miles per hour, | [scared] destroying buildings, | damaging railway structures, | and sweeping through | everything in its path. # 0.50
-[sad] Imagine the confusion. # 0.22
-[serious] People had been enjoying | an ordinary afternoon, | [scared] and suddenly their entire neighborhood | was covered in a disaster | unlike anything they had ever seen. # 0.22
-[urgent] Rescuers rushed in, | [serious] working through the thick mess | to help those trapped. # 0.31
-[sad] Tragically, | 21 people lost their lives | and around 150 were injured. # 0.56
-[serious] The cleanup took weeks. # 0.19
-[neutral] The disaster also triggered | a major legal battle, | [angry] exposing serious problems | with the tank's construction | and oversight. # 0.25
-[neutral] Today, the Great Molasses Flood | remains one of the strangest | industrial disasters ever recorded. # 0.31
-[tense] And to think, | it all started with | a storage tank full of something | [beat 0.3] [whisper] most people put on pancakes. # 2.40
+On an ordinary afternoon in 1919, | the people of Boston | experienced something | nobody could have imagined. # 0.22
+A massive wave was about | to tear through their neighborhood. # 0.25
+But it wasn't water. # 0.15
+It wasn't a hurricane. # 0.35
+It was millions of gallons | of molasses. # 0.4
+On January 15th, | Boston's North End | was going about its normal day. # 0.2
+Nearby stood a gigantic storage tank | holding approximately | 2.3 million gallons of molasses. # 0.25
+But there was a problem. # 0.12
+The tank had reportedly | been leaking for years, | and residents had already | noticed the warning signs. # 0.35
+Then, shortly after midday, | everything changed. # 0.6
+The tank suddenly ruptured, | [pause .1] releasing an enormous wave | of thick molasses. # 0.2
+It rushed through the streets | at an estimated 35 miles per hour, | [pause .1] destroying buildings, | [pause .25] damaging railway structures, | [pause .25] and sweeping through | everything in its path. # 0.5
+Imagine the confusion. # 0.3
+People had been enjoying | an ordinary afternoon, | [pause .1] and suddenly their entire neighborhood | was covered in a disaster | unlike anything they had ever seen. # 0.25
+Rescuers rushed in, | working through the thick mess | to help those trapped. # 0.45
+Tragically, | [pause .2] 21 people lost their lives | and around 150 were injured. # 0.5
+The cleanup took weeks. # 0.2
+The disaster also triggered | a major legal battle, | exposing serious problems | with the tank's construction | and oversight. # 0.25
+Today, the Great Molasses Flood | remains one of the strangest | industrial disasters ever recorded. # 0.3
+And to think, | it all started with | a storage tank full of something | [pause .25] most people put on pancakes. # 2.0

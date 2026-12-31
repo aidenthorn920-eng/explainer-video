@@ -18,11 +18,11 @@ execFileSync("python3", [path.join(REPO_ROOT, "projects/molasses-flood/sound.py"
 const from = +redo, tag = from ? `redo${from}-` : "part";
 const parts = await Promise.all(pages.map(async ([b, pg], i) => {
   const file = path.resolve(work, `${tag}${i}.mp4`), a = from + Math.floor((total - from) * i / N), z = from + Math.floor((total - from) * (i + 1) / N);
-  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-vcodec", "mjpeg", "-framerate", String(FPS), "-i", "-", "-c:v", "libx264", "-threads", "2", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p", file], { stdio: ["pipe", "inherit", "inherit"] });
+  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-vcodec", "mjpeg", "-framerate", String(FPS), "-i", "-", "-vf", "unsharp=3:3:0.4:3:3:0", "-c:v", "libx264", "-threads", "2", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p", file], { stdio: ["pipe", "inherit", "inherit"] });
   const done = once(ff, "close");
   for (let f = a; f < z; f++) {
     await pg.evaluate(t => window.seekTo(t), f / FPS);
-    if (!ff.stdin.write(await pg.screenshot({ type: "jpeg", quality: 92 }))) await once(ff.stdin, "drain");
+    if (!ff.stdin.write(await pg.screenshot({ type: "jpeg", quality: 94 }))) await once(ff.stdin, "drain");
     if ((f - a) % 60 === 0) console.log(`part ${i}: ${f - a}/${z - a}`);
   }
   ff.stdin.end(); const [code] = await done; if (code) throw new Error("ffmpeg " + code);
