@@ -143,7 +143,8 @@ const dustG = canvas(256, 256); dustG.fillStyle = rad(dustG, 128, 128, 6, 126, "
 const face = (m, x, y, z) => { m.position.set(x, y, z); m.rotation.set(0, Math.atan2(camera.position.x - x, camera.position.z - z), 0); };
 function put(name, x, z, beats, t, o = {}, y = 0, s = 1) { const a = cast[name], k = Object.keys(cast).indexOf(name) * .67; a.mesh.visible = a.blob.visible = true; face(a.mesh, x, y, z); a.mesh.scale.setScalar(s); a.blob.position.set(x, y + .02, z); a.blob.scale.set(1.15 * s, 1, .55 * s); a.update(t + k, beats.map(([q, n]) => [q + k, n]), o); return a; }
 function emu(set, x, z, { p = 0, dir = 1, s = 1, y = 0 } = {}) { const m = herd[used++]; if (!m) return; const f = sets[set][Math.floor(((p % 1) + 1) % 1 * sets[set].length)]; m.material = f[0]; m.customDepthMaterial = f[1]; m.visible = m.blob.visible = true; face(m, x, y, z); m.scale.set(s * dir, s, s); m.blob.position.set(x, y + .02, z); m.blob.scale.set(1.5 * s, 1, .7 * s); return m; }
-function puff(x, y, z, s, a = 1) { const m = puffs[usedP++]; if (!m) return; m.visible = true; face(m, x, y, z); m.scale.setScalar(s); m.material.opacity = a; }
+function puff(x, y, z, s, a = 1) { const near = Math.hypot(camera.position.x - x, camera.position.y - y, camera.position.z - z); a *= smoothstep(1.4, 3, near); if (a <= 0) return; const m = puffs[usedP++]; // fade out before it can slice across the lens
+  if (!m) return; m.visible = true; face(m, x, y, z); m.scale.setScalar(s); m.material.opacity = a; }
 const look = (x, y, z, a, b, c, fov = 46) => { camera.position.set(x, y, z); camera.fov = fov; camera.lookAt(a, b, c); };
 
 // ---------- flat graphics ----------
