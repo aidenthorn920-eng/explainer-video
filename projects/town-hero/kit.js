@@ -1,14 +1,15 @@
 // Smooth toy-style town characters and street for My Weird Town. Body is 5.2 units tall, feet at y = 0, facing +z.
 import { RoundedBoxGeometry } from "/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { toCreasedNormals } from "/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js";
-export function makeKit(THREE) {
+// opt: seg = corner smoothness of boxes, leaf = detail of tree leaves; lower values render faster for backgrounds.
+export function makeKit(THREE, { seg = 5, leaf = 1 } = {}) {
   const V = (x, y, z) => new THREE.Vector3(x, y, z), rnd = s => { const v = Math.sin(s * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
   const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
   let grain = null, wear = null;
   const plastic = (color, o = {}) => { grain ??= noiseTex(512, 1, 2.2); wear ??= noiseTex(512, 6, 1); return new THREE.MeshPhysicalMaterial({ color, roughness: .62, roughnessMap: wear, bumpMap: grain, bumpScale: .55, clearcoat: .1, clearcoatRoughness: .6, ...o }); };
   function noiseTex(n, blur, amp) { const t = canvasTex(n, n, g => { const im = g.createImageData(n, n); for (let i = 0; i < n * n; i++) { const v = 255 * Math.min(1, Math.max(0, .78 + (rnd(i * .731) - .5) * .32 * amp)); im.data.set([v, v, v, 255], i * 4); } g.putImageData(im, 0, 0); if (blur > 1) { g.filter = `blur(${blur}px) contrast(2.6)`; g.drawImage(g.canvas, 0, 0); } }, false); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
   const mesh = (g, m) => { const q = new THREE.Mesh(g, m); q.castShadow = q.receiveShadow = true; return q; };
-  const rbox = (w, h, d, m, x = 0, y = 0, z = 0, r = .07) => { const q = mesh(new RoundedBoxGeometry(w, h, d, 5, r), m); q.position.set(x, y, z); return q; };
+  const rbox = (w, h, d, m, x = 0, y = 0, z = 0, r = .07) => { const q = mesh(new RoundedBoxGeometry(w, h, d, seg, r), m); q.position.set(x, y, z); return q; };
   const canvasTex = (w, h, draw, srgb = true) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t; };
 
   // Drawn-on faces, black ink only.
@@ -137,9 +138,9 @@ export function makeKit(THREE) {
         vec3 p = vec3(v.x, 0., v.z) / (y + .24) * 1.9 + vec3(t * .012, y * 1.4, 0.); float q = fb(p + .9 * fb(p * 1.3)); float k = smoothstep(cover, cover + .2, q);
         float shade = clamp((q - fb(p + sun * .2 + .9 * fb(p * 1.3))) * 3.4 + .55, 0., 1.); vec3 cl = mix(dark, lit, shade * (.72 + .28 * smoothstep(0., .5, 1. - (q - cover) * 2.2))); cl += lit * .35 * pow(g, 5.);
         c = mix(c, cl, k * smoothstep(.0, .12, y)); gl_FragColor = vec4(c, 1.); }` }));
-  function trees(n, place, seed = 1) { const g = new THREE.Group(), L = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), n * 170), o = new THREE.Object3D(), c = new THREE.Color(); for (let i = 0; i < n; i++) { const [x, y, z, s] = place(i); for (let j = 0; j < 170; j++) { const A = rnd(i * 7 + j * 1.3 + seed) * 6.3, E = rnd(i + j * 3.1) * 1.9 - .5, q = Math.cos(E) * s * (.75 + rnd(j * 5 + i) * .3); o.position.set(x + Math.cos(A) * q, y + s * 1.25 + Math.sin(E) * s * 1.15, z + Math.sin(A) * q); o.rotation.set(i + j, j * 2, i); o.scale.setScalar(s * (.09 + rnd(i * 2 + j) * .11)); o.updateMatrix(); L.setMatrixAt(i * 170 + j, o.matrix); L.setColorAt(i * 170 + j, c.setHSL(.235 + rnd(i) * .07, .48, .1 + rnd(i * 5 + j) * .15)); } } L.castShadow = L.receiveShadow = true; g.add(L); return g; }
+  function trees(n, place, seed = 1) { const g = new THREE.Group(), L = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, leaf), new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), n * 170), o = new THREE.Object3D(), c = new THREE.Color(); for (let i = 0; i < n; i++) { const [x, y, z, s] = place(i); for (let j = 0; j < 170; j++) { const A = rnd(i * 7 + j * 1.3 + seed) * 6.3, E = rnd(i + j * 3.1) * 1.9 - .5, q = Math.cos(E) * s * (.75 + rnd(j * 5 + i) * .3); o.position.set(x + Math.cos(A) * q, y + s * 1.25 + Math.sin(E) * s * 1.15, z + Math.sin(A) * q); o.rotation.set(i + j, j * 2, i); o.scale.setScalar(s * (.09 + rnd(i * 2 + j) * .11)); o.updateMatrix(); L.setMatrixAt(i * 170 + j, o.matrix); L.setColorAt(i * 170 + j, c.setHSL(.235 + rnd(i) * .07, .48, .1 + rnd(i * 5 + j) * .15)); } } L.castShadow = L.receiveShadow = true; g.add(L); return g; }
   function rocks(n, place) { const g = new THREE.Group(); for (let i = 0; i < n; i++) { const [x, y, z, s] = place(i), m = mesh(new THREE.DodecahedronGeometry(s, 0), plastic("#7d6552", { roughness: .95, flatShading: true })); m.position.set(x, y, z); m.rotation.set(i * 2, i, i * 3); m.scale.set(1, .6 + rnd(i) * .5, .8); g.add(m); } return g; }
   const glow = canvasTex(128, 128, g => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, "#fff"); q.addColorStop(.3, "#ffffff90"); q.addColorStop(1, "#ffffff00"); g.fillStyle = q; g.fillRect(0, 0, 128, 128); });
   function motes(n, size, color, place, opacity) { const p = []; for (let i = 0; i < n; i++) p.push(...place(i)); const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); return new THREE.Points(g, new THREE.PointsMaterial({ map: glow, size, color, transparent: true, opacity, depthWrite: false, fog: false })); }
-  return { trees, rocks, motes, V, rnd, plastic, mesh, rbox, person, ground, building, lamp, hill, bush, sky, FACES: Object.keys(faces) };
+  return { trees, rocks, motes, V, rnd, plastic, mesh, rbox, person, ground, building, lamp, hill, bush, sky, FACES: Object.keys(faces), faces, hats, hood, slab, rubber, canvasTex, glow, ss, draw: { eye, lid, brow, smile, mouth } };
 }

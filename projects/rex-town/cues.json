@@ -1,0 +1,754 @@
+[
+{
+"start": 0.16,
+"end": 0.95,
+"text": "In my town,",
+"who": "N",
+"words": [
+0.2,
+0.365,
+0.507
+]
+},
+{
+"start": 0.95,
+"end": 1.646,
+"text": "a meteor lands",
+"who": "N",
+"words": [
+0.99,
+1.037,
+1.403
+]
+},
+{
+"start": 1.646,
+"end": 2.425,
+"text": "once a year,",
+"who": "N",
+"words": [
+1.686,
+1.922,
+1.957
+]
+},
+{
+"start": 2.435,
+"end": 3.568,
+"text": "and everyone who touches it",
+"who": "N",
+"words": [
+2.475,
+2.7,
+2.994,
+3.1,
+3.513
+]
+},
+{
+"start": 3.568,
+"end": 4.677,
+"text": "gets a superpower.",
+"who": "N",
+"words": [
+3.608,
+3.796,
+3.855
+]
+},
+{
+"start": 4.837,
+"end": 5.781,
+"text": "A number pops up",
+"who": "N",
+"words": [
+4.877,
+5.031,
+5.325,
+5.667
+]
+},
+{
+"start": 5.781,
+"end": 6.323,
+"text": "over your head",
+"who": "N",
+"words": [
+5.821,
+6.021,
+6.163
+]
+},
+{
+"start": 6.323,
+"end": 7.751,
+"text": "to show how strong you are.",
+"who": "N",
+"words": [
+6.363,
+6.458,
+6.717,
+6.906,
+7.236,
+7.354
+]
+},
+{
+"start": 7.911,
+"end": 9.257,
+"text": "My sister got fire.",
+"who": "N",
+"words": [
+7.951,
+8.14,
+8.529,
+8.694
+]
+},
+{
+"start": 9.406,
+"end": 10.304,
+"text": "Ninety-two.",
+"who": "N",
+"words": [
+9.446
+]
+},
+{
+"start": 10.314,
+"end": 11.434,
+"text": "My best friend Milo",
+"who": "N",
+"words": [
+10.354,
+10.554,
+10.849,
+11.108
+]
+},
+{
+"start": 11.434,
+"end": 12.166,
+"text": "got speed.",
+"who": "N",
+"words": [
+11.474,
+11.663
+]
+},
+{
+"start": 12.316,
+"end": 13.26,
+"text": "Ninety-five.",
+"who": "N",
+"words": [
+12.356
+]
+},
+{
+"start": 13.27,
+"end": 14.096,
+"text": "Even my grandma",
+"who": "N",
+"words": [
+13.31,
+13.582,
+13.735
+]
+},
+{
+"start": 14.096,
+"end": 14.899,
+"text": "got strength.",
+"who": "N",
+"words": [
+14.136,
+14.336
+]
+},
+{
+"start": 15.048,
+"end": 15.969,
+"text": "Ninety-nine.",
+"who": "N",
+"words": [
+15.088
+]
+},
+{
+"start": 16.229,
+"end": 17.103,
+"text": "Then I touched it.",
+"who": "N",
+"words": [
+16.269,
+16.47,
+16.529,
+16.859
+]
+},
+{
+"start": 17.263,
+"end": 18.314,
+"text": "And my number was...",
+"who": "N",
+"words": [
+17.303,
+17.504,
+17.598,
+17.869
+]
+},
+{
+"start": 18.574,
+"end": 19.259,
+"text": "zero.",
+"who": "N",
+"words": [
+18.614
+]
+},
+{
+"start": 19.569,
+"end": 20.383,
+"text": "So the whole school",
+"who": "N",
+"words": [
+19.609,
+19.857,
+19.94,
+20.152
+]
+},
+{
+"start": 20.383,
+"end": 21.375,
+"text": "called me Zero.",
+"who": "N",
+"words": [
+20.423,
+20.694,
+20.824
+]
+},
+{
+"start": 21.685,
+"end": 22.825,
+"text": "Then a new kid moved in.",
+"who": "N",
+"words": [
+21.725,
+21.914,
+21.949,
+22.114,
+22.267,
+22.515
+]
+},
+{
+"start": 22.825,
+"end": 24.006,
+"text": "His name was Rex.",
+"who": "N",
+"words": [
+22.865,
+23.101,
+23.302,
+23.455
+]
+},
+{
+"start": 24.016,
+"end": 25.145,
+"text": "He was super nice.",
+"who": "N",
+"words": [
+24.056,
+24.221,
+24.351,
+24.646
+]
+},
+{
+"start": 25.145,
+"end": 26.644,
+"text": "He shook everybody's hand.",
+"who": "N",
+"words": [
+25.185,
+25.35,
+25.645,
+26.164
+]
+},
+{
+"start": 26.904,
+"end": 28.162,
+"text": "And every hand he shook,",
+"who": "N",
+"words": [
+26.944,
+27.18,
+27.38,
+27.592,
+27.675
+]
+},
+{
+"start": 28.162,
+"end": 28.634,
+"text": "their number",
+"who": "N",
+"words": [
+28.202,
+28.379
+]
+},
+{
+"start": 28.634,
+"end": 29.614,
+"text": "dropped to zero.",
+"who": "N",
+"words": [
+28.674,
+28.969,
+29.063
+]
+},
+{
+"start": 30.024,
+"end": 30.673,
+"text": "By Friday,",
+"who": "N",
+"words": [
+30.064,
+30.253
+]
+},
+{
+"start": 30.673,
+"end": 31.676,
+"text": "Rex had all of them.",
+"who": "N",
+"words": [
+30.713,
+30.913,
+31.102,
+31.267,
+31.338
+]
+},
+{
+"start": 31.686,
+"end": 32.348,
+"text": "Fire.",
+"who": "N",
+"words": [
+31.726
+]
+},
+{
+"start": 32.617,
+"end": 33.338,
+"text": "Speed.",
+"who": "N",
+"words": [
+32.657
+]
+},
+{
+"start": 33.61,
+"end": 34.319,
+"text": "Strength.",
+"who": "N",
+"words": [
+33.65
+]
+},
+{
+"start": 34.429,
+"end": 35.183,
+"text": "He ripped the roof",
+"who": "N",
+"words": [
+34.469,
+34.669,
+34.87,
+34.964
+]
+},
+{
+"start": 35.183,
+"end": 35.785,
+"text": "off the school",
+"who": "N",
+"words": [
+35.223,
+35.365,
+35.448
+]
+},
+{
+"start": 35.785,
+"end": 36.383,
+"text": "and yelled,",
+"who": "N",
+"words": [
+35.825,
+35.931
+]
+},
+{
+"start": 36.383,
+"end": 37.109,
+"text": "\"Kneel!\"",
+"who": "R",
+"words": [
+36.423
+]
+},
+{
+"start": 37.469,
+"end": 38.378,
+"text": "Everybody did.",
+"who": "N",
+"words": [
+37.509,
+37.969
+]
+},
+{
+"start": 38.538,
+"end": 39.318,
+"text": "Except me.",
+"who": "N",
+"words": [
+38.578,
+38.991
+]
+},
+{
+"start": 39.628,
+"end": 41.195,
+"text": "\"You don't even have a power,\"",
+"who": "R",
+"words": [
+39.668,
+39.885,
+40.114,
+40.382,
+40.599,
+40.688
+]
+},
+{
+"start": 41.195,
+"end": 41.934,
+"text": "he laughed.",
+"who": "N",
+"words": [
+41.235,
+41.435
+]
+},
+{
+"start": 41.934,
+"end": 43.285,
+"text": "\"What are you going to do?\"",
+"who": "R",
+"words": [
+41.974,
+42.153,
+42.242,
+42.382,
+42.625,
+42.752
+]
+},
+{
+"start": 43.595,
+"end": 44.469,
+"text": "I didn't know.",
+"who": "N",
+"words": [
+43.635,
+43.812,
+44.059
+]
+},
+{
+"start": 44.529,
+"end": 45.107,
+"text": "So I just",
+"who": "N",
+"words": [
+44.569,
+44.852,
+44.923
+]
+},
+{
+"start": 45.107,
+"end": 46.122,
+"text": "held out my hand.",
+"who": "N",
+"words": [
+45.147,
+45.359,
+45.465,
+45.583
+]
+},
+{
+"start": 46.482,
+"end": 47.238,
+"text": "He grabbed it.",
+"who": "N",
+"words": [
+46.522,
+46.687,
+46.994
+]
+},
+{
+"start": 47.398,
+"end": 48.543,
+"text": "And everything stopped.",
+"who": "N",
+"words": [
+47.438,
+47.674,
+48.004
+]
+},
+{
+"start": 49.153,
+"end": 50.275,
+"text": "His fire went out.",
+"who": "N",
+"words": [
+49.193,
+49.429,
+49.736,
+49.901
+]
+},
+{
+"start": 50.285,
+"end": 51.56,
+"text": "His feet hit the ground.",
+"who": "N",
+"words": [
+50.325,
+50.561,
+50.761,
+50.903,
+50.997
+]
+},
+{
+"start": 51.62,
+"end": 52.398,
+"text": "And behind me,",
+"who": "N",
+"words": [
+51.66,
+51.86,
+52.261
+]
+},
+{
+"start": 52.398,
+"end": 53.035,
+"text": "the whole town",
+"who": "N",
+"words": [
+52.438,
+52.556,
+52.839
+]
+},
+{
+"start": 53.035,
+"end": 53.968,
+"text": "started to glow.",
+"who": "N",
+"words": [
+53.075,
+53.405,
+53.488
+]
+},
+{
+"start": 54.328,
+"end": 55.414,
+"text": "I wasn't a zero.",
+"who": "N",
+"words": [
+54.368,
+54.545,
+54.828,
+54.863
+]
+},
+{
+"start": 55.574,
+"end": 56.565,
+"text": "My power was giving",
+"who": "N",
+"words": [
+55.614,
+55.815,
+56.18,
+56.334
+]
+},
+{
+"start": 56.565,
+"end": 57.368,
+"text": "powers back.",
+"who": "N",
+"words": [
+56.605,
+56.959
+]
+},
+{
+"start": 57.778,
+"end": 58.863,
+"text": "Grandma picked Rex up",
+"who": "N",
+"words": [
+57.818,
+58.231,
+58.49,
+58.773
+]
+},
+{
+"start": 58.863,
+"end": 59.701,
+"text": "by his jacket.",
+"who": "N",
+"words": [
+58.903,
+59.033,
+59.162
+]
+},
+{
+"start": 59.811,
+"end": 60.98,
+"text": "But Rex wasn't mad.",
+"who": "N",
+"words": [
+59.851,
+60.064,
+60.288,
+60.535
+]
+},
+{
+"start": 61.09,
+"end": 62.011,
+"text": "He was shaking.",
+"who": "N",
+"words": [
+61.13,
+61.295,
+61.413
+]
+},
+{
+"start": 62.321,
+"end": 63.148,
+"text": "\"You don't get it,\"",
+"who": "R",
+"words": [
+62.361,
+62.54,
+62.757,
+62.935
+]
+},
+{
+"start": 63.148,
+"end": 63.963,
+"text": "he whispered.",
+"who": "N",
+"words": [
+63.188,
+63.389
+]
+},
+{
+"start": 64.023,
+"end": 65.451,
+"text": "\"I wasn't stealing them.",
+"who": "R",
+"words": [
+64.063,
+64.229,
+64.586,
+65.007
+]
+},
+{
+"start": 65.561,
+"end": 66.72,
+"text": "I was hiding them.\"",
+"who": "R",
+"words": [
+65.601,
+65.754,
+65.971,
+66.315
+]
+},
+{
+"start": 67.13,
+"end": 68.216,
+"text": "\"Hiding them from what?\"",
+"who": "N",
+"words": [
+67.17,
+67.512,
+67.642,
+67.807
+]
+},
+{
+"start": 68.365,
+"end": 69.086,
+"text": "I said.",
+"who": "N",
+"words": [
+68.405,
+68.618
+]
+},
+{
+"start": 69.596,
+"end": 70.765,
+"text": "And that's when the meteor",
+"who": "N",
+"words": [
+69.636,
+69.813,
+70.025,
+70.143,
+70.214
+]
+},
+{
+"start": 70.875,
+"end": 71.808,
+"text": "opened its eye.",
+"who": "N",
+"words": [
+70.915,
+71.292,
+71.422
+]
+}
+]

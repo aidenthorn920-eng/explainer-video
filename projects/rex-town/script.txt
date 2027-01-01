@@ -1,16 +1,43 @@
-In my town, a star falls once a year, and everyone it shines on gets a superpower.
-My sister can shoot fire. My best friend Milo runs so fast, he's early for yesterday. Even my grandma can lift a bus with one hand.
-Me? I got nothing. The whole school called me Zero.
-Then a new kid moved in. His name was Rex. He was super nice. He shook everybody's hand.
-And every hand he shook lost its power.
-By Friday, Rex had all of them. Fire. Speed. Strength. He ripped the roof off the school and yelled, "Kneel!"
-Everybody did. Except me.
-"You don't even have a power," he laughed. "What are you going to do?"
-I didn't know. So I just held out my hand.
-He grabbed it. And everything stopped.
-His fire went out. His feet hit the ground. And behind me, the whole town started to glow.
-I wasn't a zero. My power was giving powers back.
-Grandma picked Rex up by his jacket. But Rex wasn't mad. He was shaking.
-"You don't get it," he whispered. "I wasn't stealing them. I was hiding them."
-"Hiding them from what?" I said.
-And that's when the star opened its eye.
+N: In my town, | a meteor lands | once a year, # 0.2
+N: and everyone who touches it | gets a superpower. # 0.35
+N: A number pops up | over your head | to show how strong you are. # 0.35
+N: My sister got fire. | Ninety-two. # 0.2
+N: My best friend Milo | got speed. | Ninety-five. # 0.2
+N: Even my grandma | got strength. | Ninety-nine. # 0.45
+N: Then I touched it. # 0.35
+N: And my number was... # 0.45
+N: zero. # 0.5
+N: So the whole school | called me Zero. # 0.5
+N: Then a new kid moved in. # 0.15
+N: His name was Rex. # 0.2
+N: He was super nice. # 0.15
+N: He shook everybody's hand. # 0.45
+N: And every hand he shook, | [pause .15] their number | dropped to zero. # 0.6
+N: By Friday, | Rex had all of them. # 0.2
+N: Fire. [pause .12] | Speed. [pause .12] | Strength. # 0.3
+N: He ripped the roof | off the school | and yelled, # 0.15
+R: "Kneel!" # 0.55
+N: Everybody did. # 0.35
+N: Except me. # 0.5
+R: "You don't even have a power," # 0.1
+N: he laughed. # 0.15
+R: "What are you going to do?" # 0.5
+N: I didn't know. # 0.25
+N: So I just | held out my hand. # 0.55
+N: He grabbed it. # 0.35
+N: And everything stopped. # 0.8
+N: His fire went out. # 0.2
+N: His feet hit the ground. # 0.25
+N: And behind me, | the whole town | started to glow. # 0.55
+N: I wasn't a zero. # 0.35
+N: My power was giving | powers back. # 0.6
+N: Grandma picked Rex up | by his jacket. # 0.3
+N: But Rex wasn't mad. # 0.3
+N: He was shaking. # 0.5
+R: "You don't get it," # 0.1
+N: he whispered. # 0.25
+R: "I wasn't stealing them. # 0.3
+R: I was hiding them." # 0.6
+N: "Hiding them from what?" | I said. # 0.7
+N: And that's when the meteor # 0.3
+N: opened its eye. # 1.9
