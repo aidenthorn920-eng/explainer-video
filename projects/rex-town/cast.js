@@ -1,5 +1,6 @@
 // Cast and props for the Rex story, built on the My Weird Town kit.
 import { mergeGeometries } from "/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js";
+import { makeWear } from "./wear.js";
 export function makeCast(THREE, K, KT) {
   const { V, rnd, plastic, mesh, rbox, hood, slab, rubber, canvasTex, ss, faces, draw, hats } = K, INK = "#15100f";
   const box = KT.rbox;
@@ -22,7 +23,8 @@ export function makeCast(THREE, K, KT) {
   });
   // ---- extra hair ----
   const strandTex = canvasTex(256, 256, g => { g.fillStyle = "#999"; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(${rnd(i) > .5 ? "255,255,255" : "0,0,0"},${.1 + rnd(i * 3) * .25})`; g.fillRect(rnd(i * 7) * 256, 0, 1 + rnd(i * 5) * 3, 256); } }, false); strandTex.wrapS = strandTex.wrapT = THREE.RepeatWrapping;
-  const hairMat = c => { const m = rubber(c); m.bumpMap = strandTex; m.bumpScale = 1.6; m.roughness = .55; return m; };
+  const strandCol = canvasTex(256, 256, g => { g.fillStyle = "#e4e4e4"; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 300; i++) { g.fillStyle = rnd(i) > .5 ? `rgba(255,255,255,${.3 + rnd(i * 3) * .5})` : `rgba(20,10,10,${.14 + rnd(i * 3) * .36})`; g.fillRect(rnd(i * 7) * 256, 0, 1 + rnd(i * 5) * 4, 256); } }); strandCol.wrapS = strandCol.wrapT = THREE.RepeatWrapping;
+  const hairMat = c => { const m = rubber(c); m.bumpMap = strandTex; m.bumpScale = 2.6; m.roughness = .42; m.map = strandCol; m.color.lerp(new THREE.Color("#fff"), .07); m.clearcoat = .35; m.clearcoatRoughness = .45; return m; };
   function lock(mat, a, b, c, w, d = .5) { const q = new THREE.QuadraticBezierCurve3(a, b, c), n = 16, m = 12, pos = [], uv = [], idx = []; for (let i = 0; i <= n; i++) { const u = i / n, p = q.getPoint(u), t = q.getTangent(u), out = p.clone().sub(V(0, .75, 0)).normalize(), side = out.clone().cross(t).normalize(), up = t.clone().cross(side).normalize(), k = w * Math.sqrt(Math.max(0, 1 - Math.max(0, (u - .45) / .55) ** 2)) * Math.min(1, .55 + u * 2); for (let j = 0; j <= m; j++) { const A = j / m * 6.2832, x = Math.cos(A) * k, y = Math.sin(A) * k * d; pos.push(p.x + side.x * x + up.x * y, p.y + side.y * x + up.y * y, p.z + side.z * x + up.z * y); uv.push(j / m * 1.2, u * .4); } } for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const e = i * (m + 1) + j, f = e + m + 1; idx.push(e, f, e + 1, e + 1, f, f + 1); } const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); const M = mesh(g, mat); M.material.side = THREE.DoubleSide; return M; }
   const cap = (M, lo = .42) => hood(M, { R: .665, top: .43, edge: a => { a = Math.abs(a); return 1.03 + (lo - 1.03) * ss(.85, 1.25, a) - .2 * ss(1.5, 2.6, a); } }).mesh;
   // Side-swept fringe with a parting, the sort of hair an ordinary kid in town has.
@@ -44,9 +46,13 @@ export function makeCast(THREE, K, KT) {
   add("milo", { hat: "beanie", shirt: "#2f9e6e", pants: "#4b3a30", skin: "#8b5a3c", sleeve: .4 });
   add("gran", { hat: "bun", shirt: "#a78be0", pants: "#4f6392", shoes: "#8c4a5c", skin: "#f3c9aa", sleeve: .86 });
   const rex = add("rex", { hat: "swoop", shirt: "#4b2378", pants: "#23252f", shoes: "#f2efe8", skin: "#f0c29a", sleeve: .86 }, 1.04);
-  { const J = rex.body.children[0].material, L = plastic("#2c1450"), W = plastic("#efeaf2"), Z = plastic("#d9b04a", { metalness: .6, roughness: .3 }); rex.body.add(box(.5, 1.96, .06, W, 0, 1, .47, .02)); for (const q of [-1, 1]) { const c = slab([[0, 0], [.34, .1], [.4, .62], [.05, .5]], .05, L); c.scale.x = q; c.position.set(q * .2, 1.42, .5); rex.body.add(c, box(.06, 1.5, .05, Z, q * .27, .72, .49, .02)); } rex.body.add(box(1.0, .3, .9, J, 0, 2.02, -.06, .12)); rex.collar = true; }
+  { const H = plastic("#a2a4ad", { roughness: .95 }), h = mesh(new THREE.TorusGeometry(.66, .2, 14, 40), H); h.rotation.x = Math.PI / 2 - .22; h.position.set(0, 2.0, -.12); h.scale.set(1.05, .78, 1); const d = mesh(new THREE.SphereGeometry(.6, 28, 18), H); d.scale.set(1.15, .85, .42); d.position.set(0, 1.62, -.56); rex.body.add(h, d); }
   const looks = [["short", "#3a7bd5", "#2b2d3a", "#f0c29a", "#5a341e"], ["long", "#f2c230", "#375a9e", "#c98a5c", "#1d1512"], ["beanie", "#d9573b", "#2e3b2f", "#f4cda8", "#3aa0c9"], ["hair", "#5bb98c", "#333a63", "#8b5a3c", "#f0a030"], ["short", "#e8e4da", "#7a4a2c", "#6f4630", "#15110f"], ["long", "#e06a8c", "#3c3350", "#f4d0b0", "#b5622a"], ["short", "#7c5cc4", "#3b3b40", "#eab68a", "#d9a441"], ["beanie", "#2aa5a0", "#4b3a30", "#a8704a", "#e0d6c6"]];
   const crowd = looks.map(([hat, shirt, pants, skin, hatColor], i) => add("c" + i, { hat, shirt, pants, skin, hatColor, sleeve: i % 3 ? .42 : .86 }, .94 + rnd(i * 9) * .1));
+
+  const WR = makeWear(THREE, K), OUT = { hero: ["tee", "tee", "#d4161c", "#1d1f26"], sis: ["hoodie", "knit", "#f08fbb", "#5a7fb8"], milo: ["buttons", "plaid", "#2f9e6e", "#5b4a3a"], gran: ["cardigan", "knit", "#a78be0", "#4f6392"], c0: ["tee", "stripe", "#2f6fd0", "#33415e"], c1: ["denimJacket", "denim", "#3d6496", "#2c2f3d"], c2: ["buttons", "plaid", "#cf4a30", "#3b4a66"], c3: ["hoodie", "tee", "#4fae82", "#33406b"], c4: ["cardigan", "knit", "#e0d6bd", "#6d4a30"], c5: ["tee", "stripe", "#dc4f78", "#3f4f86"], c6: ["denimJacket", "denim", "#4a4f63", "#4a6fa3"], c7: ["hoodie", "tee", "#2aa5a0", "#4b4038"] };
+  Object.entries(OUT).forEach(([n, [kind, weave, top, pants]], i) => WR.dress(P[n], { kind, weave, top, pants }, i * 13 + 3)); WR.dress(rex, { kind: "varsity", weave: "wool", top: "#4a2180", pants: "#4e6c9c", sleeveColor: "#1b1822", sleeveWeave: "tee", sleeveGloss: true, cuff: true }, 99);
+  for (const n in P) WR.band(P[n], ["rex", "sis", "gran"].includes(n) ? 0 : 1);
 
   // ---- props ----
   const bus = new THREE.Group(); { const Y = plastic("#f7b21a", { clearcoat: .6 }), B = plastic("#1c1c22"), G = new THREE.MeshPhysicalMaterial({ color: "#7fa3bf", roughness: .2, clearcoat: 1 }), W = plastic("#f5f1e6");
@@ -82,5 +88,5 @@ export function makeCast(THREE, K, KT) {
   // Static scenery: one mesh per material, so a frame needs far fewer draw calls.
   function bake(group) { group.updateMatrixWorld(true); const by = new Map(), out = new THREE.Group(), inv = group.matrixWorld.clone().invert(); group.traverse(m => { if (!m.isMesh) return; if (m.isInstancedMesh) { out.add(m.clone()); return; } const M = m.material, k = M.map || M.isShaderMaterial ? M.uuid : [M.type, M.color?.getHex(), M.roughness, M.metalness, M.flatShading, M.emissive?.getHex(), m.castShadow].join(); let g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); g.applyMatrix4(inv.clone().multiply(m.matrixWorld)); for (const a in g.attributes) if (!["position", "normal", "uv"].includes(a)) g.deleteAttribute(a); if (!by.has(k)) by.set(k, { M, c: m.castShadow, r: m.receiveShadow, g: [] }); by.get(k).g.push(g); });
     for (const { M, c, r, g } of by.values()) { const q = new THREE.Mesh(mergeGeometries(g), M); q.castShadow = c; q.receiveShadow = r; out.add(q); } out.position.copy(group.position); out.rotation.copy(group.rotation); out.scale.copy(group.scale); return out; }
-  return { P, crowd, bus, school, roof, crater, star, starMat, note, bake };
+  return { WR, P, crowd, bus, school, roof, crater, star, starMat, note, bake };
 }
