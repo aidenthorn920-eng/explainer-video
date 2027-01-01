@@ -1,6 +1,6 @@
 N: In my town, | a meteor lands | once a year, # 0.2
 N: and everyone who touches it | gets a superpower. # 0.35
-N: A number pops up | over your head | to show how strong you are. # 0.35
+N: A number pops up | over your head | to show | how strong you are. # 0.35
 N: My sister got fire. | Ninety-two. # 0.2
 N: My best friend Milo | got speed. | Ninety-five. # 0.2
 N: Even my grandma | got strength. | Ninety-nine. # 0.45

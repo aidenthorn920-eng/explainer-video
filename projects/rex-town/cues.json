@@ -81,12 +81,20 @@
 },
 {
 "start": 6.323,
-"end": 7.751,
-"text": "to show how strong you are.",
+"end": 6.677,
+"text": "to show",
 "who": "N",
 "words": [
 6.363,
-6.458,
+6.458
+]
+},
+{
+"start": 6.677,
+"end": 7.751,
+"text": "how strong you are.",
+"who": "N",
+"words": [
 6.717,
 6.906,
 7.236,
