@@ -54,11 +54,15 @@ export function makeKit(THREE) {
   function eyes(h, at, ang, s, size, white = "#fffdf6", slit = false) { const W = rubber(white), K = rubber("#17130f"); for (const q of [-1, 1]) { const a = q * ang, p = at(a, s), e = new THREE.Group(), w = mesh(facet(new THREE.SphereGeometry(size, 12, 9), .5), W), k = mesh(new THREE.SphereGeometry(size * .5, 12, 9), K); w.scale.z = .42; k.scale.set(slit ? .5 : .95, slit ? 1.35 : 1.15, .42); k.position.set(-q * size * .14, -size * .06, size * .3); e.add(w, k); e.position.copy(p); h.add(e); e.updateWorldMatrix(true, false); e.lookAt(p.clone().add(V(Math.sin(a) * .8, .28, 1)).applyMatrix4(h.matrixWorld)); } }
 
   const hats = {
+    // The main character's hat: smooth, close to the head, one small fin on top and nothing on the sides.
     shark(h, color = "#1b6fe0") {
-      const B = rubber(color), at = shell(h, B, { snout: .22 }); teeth(h, at, 3, .165, .15, .19); eyes(h, at, .6, .36, .2);
-      for (const q of [-1, 1]) { const f = low([[0, .2], [.34, .22], [.68, -.1], [.36, -.13], [0, -.2]], .07, B); f.scale.x = q; f.material = B2(B); f.position.set(q * .7, .92, -.1); f.rotation.y = q * .45; h.add(f); }
-      const fin = low([[-.36, -.06], [-.2, .34], [.1, .6], [.36, .66], [.24, .34], [.34, -.06]], .1, B); fin.rotation.y = Math.PI / 2; fin.position.set(0, 1.56, -.1); h.add(fin);
-      const tail = low([[0, .05], [.16, .24], [.42, .4], [.3, .05], [.36, -.28], [.14, -.18]], .08, B); tail.rotation.y = Math.PI / 2; tail.position.set(0, .3, -.76); h.add(tail);
+      const B = rubber(color), W = rubber("#fffdf6"), K = rubber("#17130f");
+      const edge = a => { a = Math.abs(a); return 1.03 + (-.03 - 1.03) * ss(.6, 1.12, a) + .04 * ss(1.4, 2.6, a); };
+      const { mesh: q, at } = hood(B, { R: .7, top: .58, edge, bulge: (a, y) => .13 * Math.max(0, Math.cos(a)) ** 2 * Math.exp(-(((y - 1.14) / .22) ** 2)) }); h.add(q);
+      const rim = []; for (let i = 0; i < 160; i++) rim.push(at(-Math.PI + i / 160 * Math.PI * 2, 1)); h.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rim, true), 300, .042, 14, true), B));
+      for (let i = -3; i <= 3; i++) { const A = i * .17, t = mesh(new THREE.ConeGeometry(.062, i % 2 ? .12 : .15, 20), W); t.scale.z = .6; t.position.copy(at(A, 1)).add(V(0, -.075, .01)); t.rotation.set(Math.PI + .08, A, 0); h.add(t); }
+      for (const k of [-1, 1]) { const a = k * .56, p = at(a, .37), e = new THREE.Group(), w = mesh(new THREE.SphereGeometry(.145, 36, 24), W), c = mesh(new THREE.SphereGeometry(.075, 28, 18), K); w.scale.z = .3; c.scale.set(.95, 1.12, .3); c.position.set(-k * .018, -.008, .03); e.add(w, c); e.position.copy(p); h.add(e); e.updateWorldMatrix(true, false); e.lookAt(p.clone().add(V(Math.sin(a) * .8, .42, 1)).applyMatrix4(h.matrixWorld)); }
+      const fin = slab([[-.27, -.08], [-.14, .3, .2, .4], [.13, .2, .25, -.08], [-.27, -.08]], .06, B); fin.rotation.y = Math.PI / 2; fin.position.set(0, 1.54, -.08); h.add(fin);
     },
     dragon(h, color = "#c9252b") {
       const B = rubber(color), C = rubber("#ffdf9e"), K = rubber("#2a1014"), at = shell(h, B, { snout: .2 }); teeth(h, at, 2, .3, .2, .2); eyes(h, at, .62, .36, .2, "#ffe14d", true);
