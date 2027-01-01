@@ -1,0 +1,74 @@
+N: In my town, | a meteor falls | once a year. #.16
+N: Touch it, | and a wristband snaps | onto your arm | and tells you | your power. #.34
+N: My sister Lily | got fire. #.1
+N: She's banned | from birthday cakes. #.3
+N: My best friend Milo | got speed. #.1
+N: He finished seventh grade | in a week. #.28
+N: Our neighbor Jade | got flight. #.1
+N: She hasn't used stairs since. #.28
+N: Even my grandma | got super strength. #.1
+N: So nobody argues | about bedtime. #.45
+N: This year, | it was finally | my turn. #.2
+N: I put my hand | on the meteor. #.15
+N: The wristband snapped on. #.15
+N: And it said... #.42
+N: error. #.6
+=
+N: I tried again. #.18
+N: Error. #.4
+N: The whole town | went quiet. #.45
+N: Then somebody laughed. #.5
+N: After that, | nobody called me Max. #.18
+N: They called me | Error. #.5
+N: Nobody except | the new kid | next door. #.15
+N: His name | was Rex. #.25
+R: "I like Max better," #.08
+N: he said. #.4
+N: Rex was nice | to everyone. #.14
+N: He shook | everybody's hand. #.2
+N: But he never | shook mine. #.5
+=
+N: Then things | got weird. #.2
+N: Jade fell | out of the sky. #.14
+N: Milo tripped | over his own feet. #.14
+N: Lily couldn't | light a candle. #.3
+N: Every wristband in town | had gone dark. #.3
+N: Except one. #.5
+N: Rex tapped his wrist. #.15
+N: Fire. #.3
+N: He tapped again. #.12
+N: Speed. #.18
+N: Flight. #.18
+N: Strength. #.3
+N: He had | all of them. #.45
+N: He picked up | a school bus | and aimed it right | at the meteor. #.15
+R: "Everybody get back!" #.1
+N: he yelled. #.35
+N: They all ran. #.25
+N: I didn't. #.25
+N: I had nothing left | to take. #.45
+=
+N: "Shake my hand," #.08
+N: I said. #.3
+N: His face | went white. #.2
+R: "Max, don't." #.3
+N: So I grabbed it. #.5
+N: His wristband spun | like a slot machine. #.25
+N: And all over town, | one by one, | the lights | came back on. #.4
+N: Mine was never broken. #.25
+N: I don't get | a power. #.25
+N: I give them back. #.5
+N: Everybody cheered. #.12
+N: Grandma picked Rex up | with one finger. #.35
+N: But Rex | wasn't angry. #.25
+N: He was crying. #.45
+R: "You don't get it," #.08
+N: he whispered. #.25
+R: "The meteor doesn't | give us powers. #.15
+R: It plants them. #.3
+R: And every year, | it comes back | to eat." #.5
+R: "I was hiding them, Max. #.25
+R: So it wouldn't | wake up." #.55
+N: Behind me, | something cracked. #.5
+N: I turned around. #.4
+N: And the meteor | opened its eye. #2.2
