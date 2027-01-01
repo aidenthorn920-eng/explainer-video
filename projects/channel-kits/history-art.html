@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id="v"></canvas>
+<script type="module">
+import { createCharacter, CAST } from "./character.js";
+const mode = new URLSearchParams(location.search).get("mode") || "banner", v = document.getElementById("v"), W = v.width = innerWidth, H = v.height = innerHeight, g = v.getContext("2d");
+await document.fonts.load("900 40px Inter");
+const cx = W / 2, cy = H / 2, bg = g.createRadialGradient(cx, cy, 20, cx, cy, W * .62); bg.addColorStop(0, "#ffd779"); bg.addColorStop(.55, "#f09a3c"); bg.addColorStop(1, "#a8481f"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+g.fillStyle = "#fff3c826"; for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, W, a, a + Math.PI / 24); g.fill(); }
+const who = (o, pose, x, y, px, t = 1) => { const c = createCharacter({ ...o, px: 900 }); c.update(t, [[0, pose]]); c.stamp(g, x, y, px); };
+const say = (s, x, y, z, f) => { g.font = `900 ${z}px Inter`; g.textAlign = "center"; g.lineJoin = "round"; g.strokeStyle = "#3a160c"; g.lineWidth = z * .2; g.strokeText(s, x, y); g.fillStyle = f; g.fillText(s, x, y); };
+if (mode === "avatar") { who({}, "awe", 400, 945, 530); }
+else {
+  const pic = async (n, x, y, w, h, r, sy) => { const im = new Image(); im.src = `shots/${n}.jpg`; await im.decode(); const sw = im.width, sh = sw * h / w; g.save(); g.translate(x, y); g.rotate(r); g.shadowColor = "#3a160c88"; g.shadowBlur = 30; g.shadowOffsetY = 14; g.fillStyle = "#fff6e0"; g.fillRect(-w / 2 - 16, -h / 2 - 16, w + 32, h + 32); g.shadowColor = "transparent"; g.drawImage(im, 0, im.height * sy, sw, sh, -w / 2, -h / 2, w, h); g.restore(); };
+  await pic("camera-obscura", 300, 340, 400, 440, -.08, .25); await pic("molasses-flood", 2250, 350, 400, 440, .08, .3); await pic("watermark", 300, 1090, 400, 440, .06, .2); await pic("emu-poster", 2250, 1090, 400, 440, -.07, .36);
+  say("HISTORY", 1060, 690, 168, "#fff"); say("FUN FACTS", 1060, 835, 132, "#ffe14d"); say("Strange. True. Explained.", 1060, 905, 44, "#fff");
+  who(CAST.coal, "think", 1890, 912, 215); who({}, "point", 1680, 918, 255);
+}
+window.READY = true;
+</script>

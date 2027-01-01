@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden;background:#111}canvas{position:fixed;left:0;top:0}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three"; import { makeKit } from "./block-town.js";
+const mode = new URLSearchParams(location.search).get("mode") || "banner", W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.25; document.body.append(r.domElement);
+const S = new THREE.Scene(), K = makeKit(THREE); S.fog = new THREE.Fog("#4a3f9a", 26, 75);
+const sky = document.createElement("canvas"); sky.width = 64; sky.height = 512; const sg = sky.getContext("2d"), gr = sg.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#171447"); gr.addColorStop(.5, "#4a3a9c"); gr.addColorStop(.72, "#c65c9a"); gr.addColorStop(1, "#ff9d6b"); sg.fillStyle = gr; sg.fillRect(0, 0, 64, 512); S.background = new THREE.CanvasTexture(sky); S.background.colorSpace = THREE.SRGBColorSpace;
+S.add(new THREE.HemisphereLight("#8f8cff", "#5a3550", 1.5)); const key = new THREE.DirectionalLight("#ffc79a", 2.6); key.position.set(-9, 13, 14); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); Object.assign(key.shadow.camera, { left: -28, right: 28, top: 24, bottom: -12 }); key.shadow.bias = -.0006; S.add(key);
+const rim = new THREE.DirectionalLight("#7ad7ff", 1.8); rim.position.set(12, 9, -12); S.add(rim);
+S.add(K.box(140, 1, 90, "#3f7a5b", 0, -.5, -10)); S.add(K.box(140, .06, 5, "#4b4a66", 0, .03, 3)); for (let i = -14; i < 15; i++) S.add(K.box(1.4, .02, .18, "#ffe9a8", i * 3, .07, 3)); S.add(K.box(140, .16, 1.4, "#8d86a8", 0, .08, .1));
+const put = (o, x, z, ry = 0, y = 0) => (o.position.set(x, y, z), o.rotation.y = ry, S.add(o), o);
+const cols = [["#e8735a", "#4a2c55"], ["#f2c14e", "#7d3a4d"], ["#5bb5a6", "#2c3e66"], ["#d98fb8", "#4d2f66"], ["#7f9df0", "#39305e"], ["#f09a5a", "#5b2f45"]];
+[-19, -13.5, -8.3, 8.3, 13.6, 19, 24.5, -24.5].forEach((x, i) => put(K.house(4.4 + i % 2 * .5, 4 + K.rnd(i) * 2.5, ...cols[i % 6], i + 1), x, -3.4));
+for (let i = 0; i < 46; i++) { const x = (i - 23) * 2.2, h = 2 + 4 * Math.abs(Math.sin(i * .37)); S.add(K.box(2.3, h, 7, "#31456e", x, h / 2, -17 - (i % 3))); }
+[-10.9, -5.2, 5.2, 10.9, -16.4, 16.4].forEach((x, i) => put(i % 2 ? K.tree(.9) : K.lamp(), x, .1)); put(K.lamp(), 5.1, .4);
+for (let i = 0; i < 90; i++) { const s = .08 + K.rnd(i) * .14, m = new THREE.Mesh(new THREE.BoxGeometry(s, s, s), new THREE.MeshBasicMaterial({ color: "#fff3cf", fog: false })); m.position.set((K.rnd(i + 5) - .5) * 90, 10 + K.rnd(i + 50) * 26, -34); S.add(m); }
+const moon = new THREE.Mesh(new THREE.BoxGeometry(5, 5, 1), new THREE.MeshBasicMaterial({ color: "#fff0c0", fog: false })); moon.position.set(-15, 17, -36); S.add(moon);
+const M = put(K.monster(), 0, -9);
+const hero = K.person({ mood: "calm" }), a = K.person({ mood: "scared", top: "#26b8a5", hair: "#e0a23c", skin: "#8d5a3b", legs: "#473a66", hood: false, star: false }), b = K.person({ mood: "scared", top: "#f05a8c", hair: "#2a1d2e", skin: "#f6cfae", legs: "#3b3b55", star: false });
+put(hero.group, 0, 5.4); put(a.group, -1.5, 4.5, .25); put(b.group, 1.5, 4.5, -.25); for (const p of [a, b]) { p.arms[0].rotation.z = -2.6; p.arms[1].rotation.z = 2.6; } hero.arms[0].rotation.z = -.12; hero.arms[1].rotation.z = .12;
+const cam = new THREE.PerspectiveCamera(30, W / H, .1, 200);
+if (mode === "banner") { M.scale.setScalar(.62); M.position.set(0, 0, -7); cam.fov = 34; cam.position.set(0, 2.5, 20); cam.lookAt(0, 2.5, 0); for (const p of [hero, a, b]) p.group.scale.setScalar(1.25); hero.group.position.x = 0; a.group.position.x = -1.45; b.group.position.x = 1.45; }
+else { M.scale.setScalar(.36); M.position.set(0, 1.5, 0); S.add(K.box(2.9, 1.7, 1.8, '#5a3fb0', 0, .8, 0)); a.group.visible = b.group.visible = false; hero.group.position.set(0, 0, 5.4); cam.fov = 26; cam.position.set(0, 1.55, 10.6); cam.lookAt(0, 1.95, 5); }
+cam.updateProjectionMatrix(); r.render(S, cam); window.READY = true;
+</script>
