@@ -1,5 +1,6 @@
 // Smooth toy-style town characters and street for My Weird Town. Body is 5.2 units tall, feet at y = 0, facing +z.
 import { RoundedBoxGeometry } from "/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { toCreasedNormals } from "/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js";
 export function makeKit(THREE) {
   const V = (x, y, z) => new THREE.Vector3(x, y, z), rnd = s => { const v = Math.sin(s * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
   const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
@@ -37,34 +38,56 @@ export function makeKit(THREE) {
   }
   function slab(pts, d, mat) { const s = new THREE.Shape(); s.moveTo(...pts[0]); for (const p of pts.slice(1)) p.length === 2 ? s.lineTo(...p) : s.quadraticCurveTo(...p); const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: .045, bevelSize: .045, bevelSegments: 5, curveSegments: 20 }); g.translate(0, 0, -d / 2); return mesh(g, mat); }
 
+  // Matte rubber with soft facets: low-poly shapes whose gentle bends stay smooth and sharper ones show an edge.
+  const rubber = color => new THREE.MeshPhysicalMaterial({ color, roughness: .7, sheen: .35, sheenRoughness: .6, sheenColor: new THREE.Color(color).lerp(new THREE.Color("#fff"), .5) });
+  const B2 = m => { const q = m.clone(); q.side = THREE.DoubleSide; return q; };
+  const facet = (g, a = .34) => toCreasedNormals(g.index ? g.toNonIndexed() : g, a);
+  function low(pts, d, mat) { const s = new THREE.Shape(pts.map(p => new THREE.Vector2(...p))), g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: .05, bevelSize: .05, bevelSegments: 2, curveSegments: 4 }); g.translate(0, 0, -d / 2); return mesh(facet(g, .6), mat); }
+  function shell(h, mat, { snout = .2, tip } = {}) {
+    const edge = a => { a = Math.abs(a); return 1.05 + (.12 - 1.05) * ss(.5, 1.08, a) - .2 * ss(1.3, 2.4, a); }, { mesh: q, at } = hood(mat, { R: .75, top: .68, edge, n: 30, m: 13, bulge: (a, y) => snout * Math.max(0, Math.cos(a)) ** 2 * Math.exp(-(((y - 1.16) / .23) ** 2)) });
+    q.geometry.deleteAttribute("normal"); q.geometry = facet(q.geometry); h.add(q);
+    const rim = []; for (let i = 0; i < 60; i++) rim.push(at(-Math.PI + i / 60 * Math.PI * 2, 1)); h.add(mesh(facet(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rim, true), 64, .05, 6, true), .7), mat));
+    for (const k of [-1, 1]) { const f = low(k < 0 ? [[-.02, .6], [.1, .6], [.15, .1], [.17, -.3], [.09, -.44], [-.07, -.44], [-.16, -.3], [-.12, .1]] : [[-.1, .6], [.02, .6], [.12, .1], [.17, -.3], [.09, -.44], [-.07, -.44], [-.16, -.3], [-.15, .1]], .05, mat); f.position.set(k * .62, 0, .47); f.rotation.set(-.16, k * .42, k * .05); h.add(f); if (tip) { const t = low([[.16, -.2], [.175, -.3], [.095, -.45], [-.075, -.45], [-.165, -.3], [-.15, -.2]], .065, rubber(tip)); t.position.copy(f.position); t.rotation.copy(f.rotation); h.add(t); } }
+    return at;
+  }
+  function teeth(h, at, n, step, a, b) { const W = rubber("#fffaf0"); for (let i = -n; i <= n; i++) { const A = i * step, t = mesh(facet(new THREE.ConeGeometry(.08, i % 2 ? a : b, 4)), W); t.position.copy(at(A, 1)).add(V(0, -.1, .01)); t.rotation.set(Math.PI + .1, A, 0); h.add(t); } }
+  function eyes(h, at, ang, s, size, white = "#fffdf6", slit = false) { const W = rubber(white), K = rubber("#17130f"); for (const q of [-1, 1]) { const a = q * ang, p = at(a, s), e = new THREE.Group(), w = mesh(facet(new THREE.SphereGeometry(size, 12, 9), .5), W), k = mesh(new THREE.SphereGeometry(size * .5, 12, 9), K); w.scale.z = .42; k.scale.set(slit ? .5 : .95, slit ? 1.35 : 1.15, .42); k.position.set(-q * size * .14, -size * .06, size * .3); e.add(w, k); e.position.copy(p); h.add(e); e.updateWorldMatrix(true, false); e.lookAt(p.clone().add(V(Math.sin(a) * .8, .28, 1)).applyMatrix4(h.matrixWorld)); } }
+
   const hats = {
-    shark(h, blue = "#1b6fe0") {
-      const B = plastic(blue, { roughness: .62 }), W = plastic("#fbfdff"), K = plastic("#14161c", { roughness: .3 });
-      const edge = a => { a = Math.abs(a); return 1.04 + (-.16 - 1.04) * ss(.56, 1.02, a) + .1 * ss(1.5, 2.6, a); };
-      const { mesh: shell, at } = hood(B, { edge, bulge: (a, y) => .25 * Math.max(0, Math.cos(a)) ** 2 * Math.exp(-(((y - 1.16) / .23) ** 2)) }); h.add(shell);
-      const rim = []; for (let i = 0; i < 160; i++) rim.push(at(-Math.PI + i / 160 * Math.PI * 2, 1)); h.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rim, true), 260, .05, 10, true), plastic("#dcefff", { roughness: .6 })));
-      for (let i = -3; i <= 3; i++) { const a = i * .165, p = at(a, 1), t = mesh(new THREE.ConeGeometry(.078, i % 2 ? .15 : .19, 4), W); t.position.copy(p).add(V(0, -.085, .01)); t.rotation.set(Math.PI + .1, a, 0); h.add(t); }
+    shark(h, color = "#1b6fe0") {
+      const B = rubber(color), at = shell(h, B, { snout: .22 }); teeth(h, at, 3, .165, .15, .19); eyes(h, at, .6, .36, .2);
+      for (const q of [-1, 1]) { const f = low([[0, .2], [.34, .22], [.68, -.1], [.36, -.13], [0, -.2]], .07, B); f.scale.x = q; f.material = B2(B); f.position.set(q * .7, .92, -.1); f.rotation.y = q * .45; h.add(f); }
+      const fin = low([[-.36, -.06], [-.2, .34], [.1, .6], [.36, .66], [.24, .34], [.34, -.06]], .1, B); fin.rotation.y = Math.PI / 2; fin.position.set(0, 1.56, -.1); h.add(fin);
+      const tail = low([[0, .05], [.16, .24], [.42, .4], [.3, .05], [.36, -.28], [.14, -.18]], .08, B); tail.rotation.y = Math.PI / 2; tail.position.set(0, .3, -.76); h.add(tail);
+    },
+    dragon(h, color = "#c9252b") {
+      const B = rubber(color), C = rubber("#ffdf9e"), K = rubber("#2a1014"), at = shell(h, B, { snout: .2 }); teeth(h, at, 2, .3, .2, .2); eyes(h, at, .62, .36, .2, "#ffe14d", true);
       for (const q of [-1, 1]) {
-        const a = q * .6, p = at(a, .36), e = new THREE.Group(), w = mesh(new THREE.SphereGeometry(.185, 32, 24), W), k = mesh(new THREE.SphereGeometry(.1, 24, 18), K), gl = mesh(new THREE.SphereGeometry(.03, 12, 10), W);
-        w.scale.z = .5; k.position.set(-q * .03, -.01, .06); k.scale.z = .5; gl.position.set(-q * .03 + .035, .045, .11); e.add(w, k, gl); e.position.copy(p); h.add(e); e.updateWorldMatrix(true, false); e.lookAt(p.clone().add(V(Math.sin(a) * .8, .28, 1)).applyMatrix4(h.matrixWorld));
-        for (let i = 0; i < 3; i++) { const g1 = rbox(.035, .3 - i * .04, .05, plastic("#1c5cab"), 0, 0, 0, .015), z = at(q * (1.72 + i * .2), .74); g1.position.copy(z); g1.rotation.y = q * (1.72 + i * .2) + Math.PI / 2; h.add(g1); }
-        const f = slab([[0, .16], [.3, .2, .62, -.1], [.34, -.12, 0, -.16]], .05, B); f.scale.x = q; f.material.side = THREE.DoubleSide; f.position.set(q * .7, .92, -.12); f.rotation.set(0, q * .45, 0); h.add(f);
+        const a = mesh(new THREE.ConeGeometry(.15, .42, 7), C), b = mesh(new THREE.ConeGeometry(.105, .46, 7), C), g = new THREE.Group(); a.position.y = .16; b.position.set(0, .42, -.07); b.rotation.x = -.5; g.add(a, b); g.position.set(q * .4, 1.5, -.12); g.rotation.set(-.35, 0, -q * .5); h.add(g);
+        const f = low([[0, .16], [.3, .46], [.34, .2], [.62, .22], [.46, 0], [.56, -.2], [.26, -.12], [0, -.16]], .05, B); f.scale.x = q; f.material = B2(B); f.position.set(q * .69, .86, -.12); f.rotation.y = q * .4; h.add(f);
+        const n = mesh(new THREE.SphereGeometry(.045, 8, 6), K); n.scale.z = .5; n.position.copy(at(q * .13, .47)).add(V(0, .02, .005)); h.add(n);
       }
-      const fin = slab([[-.34, 0], [-.12, .5, .34, .66], [.2, .36, .36, 0], [-.34, 0]], .09, B); fin.rotation.y = Math.PI / 2; fin.position.set(0, 1.56, -.1); h.add(fin);
-      const tail = slab([[0, 0], [.12, .22, .42, .36], [.3, .05, .34, -.28], [.16, -.18, 0, 0]], .07, B); tail.rotation.y = Math.PI / 2; tail.position.set(0, .28, -.78); h.add(tail);
+      for (let i = 0; i < 6; i++) { const A = .35 + i * .42, y = .98 + .68 * Math.cos(A), z = -.74 * Math.sin(A), k = mesh(new THREE.ConeGeometry(.13 - i * .008, .32 - i * .02, 4), C); k.position.set(0, i < 4 ? y : .98 - (i - 3.7) * .36, i < 4 ? z : -.76); k.rotation.x = -Math.min(A, Math.PI / 2); k.scale.x = .55; h.add(k); }
+    },
+    fox(h, color = "#f0761c") {
+      const B = rubber(color), W = rubber("#fff4e2"), K = rubber("#2a1b18"), at = shell(h, B, { snout: .24, tip: "#fff4e2" }); eyes(h, at, .56, .36, .17);
+      const n = mesh(new THREE.SphereGeometry(.11, 9, 7), K); n.scale.set(1.15, .8, .8); n.position.copy(at(0, .5)).add(V(0, .05, .03)); h.add(n);
+      for (const q of [-1, 1]) { const e = new THREE.Group(), o = low([[-.27, 0], [-.07, .66], [.03, .7], [.27, 0]], .12, B), t = low([[-.13, .46], [-.07, .67], [.03, .71], [.12, .44]], .135, K), i = low([[-.15, .05], [-.03, .42], [.02, .42], [.15, .05]], .05, W); i.position.z = .09; e.add(o, t, i); e.scale.x = q; e.position.set(q * .43, 1.36, -.06); e.rotation.set(-.1, q * .25, -q * .32); h.add(e); }
+      const t = low([[0, .12], [.2, .3], [.5, .46], [.62, .3], [.46, .02], [.16, -.16]], .2, B), w = low([[.44, .42], [.56, .52], [.7, .46], [.64, .28], [.54, .2]], .21, W); for (const m of [t, w]) { m.rotation.y = Math.PI / 2; m.position.set(0, .34, -.74); h.add(m); }
     },
     beanie(h, c = "#f5b82e") { const M = plastic(c, { roughness: .8 }); h.add(hood(M, { R: .69, top: .52, edge: () => .9 }).mesh); const r = mesh(new THREE.TorusGeometry(.69, .1, 16, 60), plastic("#fff3d6", { roughness: .85 })); r.rotation.x = Math.PI / 2; r.position.y = .93; h.add(r); const p = mesh(new THREE.IcosahedronGeometry(.2, 3), r.material); p.position.y = 1.58; h.add(p); },
     hair(h, c = "#e0558f") { const M = plastic(c, { roughness: .45, side: THREE.DoubleSide }); const { mesh: s, at } = hood(M, { R: .7, top: .5, edge: a => { a = Math.abs(a); return 1.0 + (.1 - 1.0) * ss(.7, 1.15, a) - .05 * Math.cos(a * 9); } }); h.add(s); for (let i = -3; i <= 3; i++) { const t = mesh(new THREE.ConeGeometry(.15, .42, 10), M); t.scale.z = .45; t.position.copy(at(i * .24, .97)).add(V(0, -.04, .02)); t.rotation.set(Math.PI - .1, 0, i * .1); h.add(t); } for (const q of [-1, 1]) { const t = mesh(new THREE.SphereGeometry(.3, 28, 20), M); t.scale.set(.8, 1.35, .8); t.position.set(q * .84, .82, -.15); t.rotation.z = q * .35; h.add(t); const b = mesh(new THREE.TorusGeometry(.12, .05, 10, 24), plastic("#ffe14d")); b.position.set(q * .7, 1.13, -.1); b.rotation.y = Math.PI / 2; h.add(b); } }
   };
 
-  function person({ skin = "#ee9a5c", shirt = "#d4161c", pants = "#1f2d55", shoes = "#f6f6f4", sleeve = .42, hat = "shark", hatColor, face = "calm", mark = true } = {}) {
-    const root = new THREE.Group(), S = plastic(skin), T = plastic(shirt), L = plastic(pants), F = plastic(shoes), legs = [], arms = [];
-    for (const q of [-1, 1]) { const l = new THREE.Group(); l.position.set(q * .505, 2, 0); l.add(rbox(.99, 1.66, 1, L, 0, -.82), rbox(1.03, .36, 1.12, F, 0, -1.81, .04, .09)); root.add(l); legs.push(l); }
+  const smooth = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: .58, sheen: .25, sheenRoughness: .5, sheenColor: new THREE.Color(color).lerp(new THREE.Color("#ffb080"), .5), ...o });
+  function person({ skin = "#ee9a5c", shirt = "#d4161c", pants = "#17181c", shoes = "#f6f6f4", sleeve = 0, hat = "shark", hatColor, face = "calm", mark = false } = {}) {
+    const root = new THREE.Group(), S = smooth(skin), T = smooth(shirt), L = smooth(pants), F = smooth(shoes), legs = [], arms = [];
+    for (const q of [-1, 1]) { const l = new THREE.Group(); l.position.set(q * .505, 2, 0); l.add(rbox(.99, 1.66, 1, L, 0, -.82), rbox(1.0, .36, 1.02, F, 0, -1.72, 0, .05), rbox(1.07, .15, 1.13, F, 0, -1.925, .03, .05)); root.add(l); legs.push(l); }
     const body = new THREE.Group(); body.position.y = 2; root.add(body); body.add(rbox(2, 2, 1, T, 0, 1));
     if (mark) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), new THREE.MeshStandardMaterial({ transparent: true, roughness: .6, map: canvasTex(256, 256, g => { g.fillStyle = "#fff"; g.beginPath(); g.moveTo(40, 172); g.quadraticCurveTo(96, 50, 206, 34); g.quadraticCurveTo(160, 92, 212, 172); g.closePath(); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 17; g.lineCap = "round"; g.beginPath(); g.moveTo(28, 206); for (let i = 0; i < 4; i++) g.quadraticCurveTo(53 + i * 50, 186 + (i % 2) * 40, 78 + i * 50, 206); g.stroke(); }) })); m.position.set(0, 1.05, .507); body.add(m); }
     for (const q of [-1, 1]) { const a = new THREE.Group(); a.position.set(q * 1.5, 1.72, 0); a.add(rbox(.98, 1.98, .98, S, 0, -.71)); const sl = 1.98 * sleeve; if (sleeve) a.add(rbox(1.03, sl, 1.03, T, 0, .305 - sl / 2)); body.add(a); arms.push(a); }
-    const head = new THREE.Group(); head.position.y = 2; body.add(head);
-    const pr = []; const r = .6, hh = 1.2, b = .2; pr.push(new THREE.Vector2(0, 0)); for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; pr.push(new THREE.Vector2(r - b + b * Math.sin(a), b - b * Math.cos(a))); } for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; pr.push(new THREE.Vector2(r - b + b * Math.cos(a), hh - b + b * Math.sin(a))); } pr.push(new THREE.Vector2(0, hh)); head.add(mesh(new THREE.LatheGeometry(pr, 64), plastic(skin, { bumpMap: null, roughnessMap: null })));
+    const head = new THREE.Group(); head.position.y = 1.95; body.add(head);
+    const pr = []; const r = .62, hh = 1.2, b = .27; pr.push(new THREE.Vector2(0, 0)); for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; pr.push(new THREE.Vector2(r - b + b * Math.sin(a), b - b * Math.cos(a))); } for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; pr.push(new THREE.Vector2(r - b + b * Math.cos(a), hh - b + b * Math.sin(a))); } pr.push(new THREE.Vector2(0, hh)); head.add(mesh(new THREE.LatheGeometry(pr, 64), S));
     const tex = {}, fm = new THREE.MeshStandardMaterial({ transparent: true, roughness: .55, polygonOffset: true, polygonOffsetFactor: -2 }), fp = new THREE.Mesh(new THREE.CylinderGeometry(r + .006, r + .006, 1.16, 48, 1, true, -.98, 1.96), fm); fp.position.y = .56; head.add(fp);
     const setFace = n => { fm.map = tex[n] ??= faceTex(n); fm.needsUpdate = true; }; setFace(face);
     if (hat) { root.updateMatrixWorld(true); hats[hat](head, hatColor); }

@@ -1,7 +1,9 @@
 const { chromium } = require("playwright"), path = require("path"), fs = require("fs"), R = path.resolve(__dirname, "../.."), O = process.argv[2], only = process.argv[3]; fs.mkdirSync(O, { recursive: true });
 const shots = { scene: { w: 1080, h: 1920, cam: [.9, 2.6, 16], at: [0, 4.3, 0], fov: 36, face: "calm", ry: .12, l: [-.25, 0, -.12], r: [-1.35, 0, .12] }, close: { w: 1080, h: 1920, cam: [-.9, 4.2, 9], at: [0, 4.95, 0], fov: 30, face: "smirk", ry: .1 } };
-for (const [n, ry] of [["front", 0], ["side", 1.2], ["back", Math.PI]]) shots["turn-" + n] = { w: 700, h: 1000, cam: [0, 3.6, 17], at: [0, 3.25, 0], fov: 26, studio: "#cfe6f5", ry };
-for (const f of ["calm", "smirk", "wow", "happy", "scared", "angry"]) shots["face-" + f] = { w: 600, h: 600, cam: [0, 4.9, 8.2], at: [0, 4.78, 0], fov: 25, studio: "#cfe6f5", ry: .12, face: f };
+const base = { ...shots }; for (const k of Object.keys(shots)) delete shots[k];
+for (const hero of ["shark", "dragon", "fox"]) { for (const n in base) shots[`${hero}-${n}`] = { ...base[n], hero };
+  for (const [n, ry] of [["front", 0], ["side", 1.2], ["back", Math.PI]]) shots[`${hero}-turn-${n}`] = { w: 700, h: 1000, cam: [0, 3.6, 17], at: [0, 3.25, 0], fov: 26, studio: "#cfe6f5", ry, hero };
+  for (const face of ["calm", "smirk", "wow", "happy", "scared", "angry"]) shots[`${hero}-face-${face}`] = { w: 600, h: 600, cam: [0, 4.9, 8.2], at: [0, 4.78, 0], fov: 25, studio: "#cfe6f5", ry: .12, face, hero }; }
 (async () => { const { startStaticServer } = await import(R + "/core/render/server.mjs"), sv = await startStaticServer({ rootDir: R }), b = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader"] }), p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.on("pageerror", e => console.log("ERR", e.message)); p.on("console", m => m.type() === "error" && console.log("CON", m.text().slice(0, 300)));
   await p.goto(sv.baseUrl + "/projects/town-hero/look.html"); await p.waitForFunction(() => window.READY === true, null, { timeout: 60000 });
   for (const [n, o] of Object.entries(shots)) { if (only && !n.match(only)) continue; const t = Date.now(), d = await p.evaluate(o => { look(o); return document.querySelector("canvas").toDataURL("image/png"); }, o); fs.writeFileSync(`${O}/${n}.png`, Buffer.from(d.split(",")[1], "base64")); console.log(n, Date.now() - t, "ms"); }
