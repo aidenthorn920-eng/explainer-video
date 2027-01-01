@@ -50,11 +50,19 @@ export function makeKit(THREE) {
     for (const k of [-1, 1]) { const f = low(k < 0 ? [[-.02, .6], [.1, .6], [.15, .1], [.17, -.3], [.09, -.44], [-.07, -.44], [-.16, -.3], [-.12, .1]] : [[-.1, .6], [.02, .6], [.12, .1], [.17, -.3], [.09, -.44], [-.07, -.44], [-.16, -.3], [-.15, .1]], .05, mat); f.position.set(k * .62, 0, .47); f.rotation.set(-.16, k * .42, k * .05); h.add(f); if (tip) { const t = low([[.16, -.2], [.175, -.3], [.095, -.45], [-.075, -.45], [-.165, -.3], [-.15, -.2]], .065, rubber(tip)); t.position.copy(f.position); t.rotation.copy(f.rotation); h.add(t); } }
     return at;
   }
+  // A soft, flat strand that follows a curve, a little wider near its rounded tip.
+  function strand(mat, pts, yaw) {
+    const c = new THREE.CatmullRomCurve3(pts), n = 48, m = 24, pos = [], idx = [], side = V(Math.cos(yaw), 0, -Math.sin(yaw));
+    for (let i = 0; i <= n; i++) { const u = i / n, p = c.getPointAt(u), t = c.getTangentAt(u), out = side.clone().cross(t).normalize(), tip = Math.sqrt(Math.max(0, 1 - Math.max(0, (u - .88) / .12) ** 2)), w = (.055 + .04 * ss(0, .3, u) + .04 * ss(.45, .88, u)) * tip, d = .05 * Math.min(1, tip * 1.4);
+      for (let j = 0; j < m; j++) { const a = j / m * Math.PI * 2, x = Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** .7 * w, y = Math.sign(Math.sin(a)) * Math.abs(Math.sin(a)) ** .7 * d; pos.push(p.x + side.x * x + out.x * y, p.y + side.y * x + out.y * y, p.z + side.z * x + out.z * y); } }
+    for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const a = i * m + j, b = i * m + (j + 1) % m; idx.push(a, a + m, b, b, a + m, b + m); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return mesh(g, B2(mat));
+  }
   function teeth(h, at, n, step, a, b) { const W = rubber("#fffaf0"); for (let i = -n; i <= n; i++) { const A = i * step, t = mesh(facet(new THREE.ConeGeometry(.08, i % 2 ? a : b, 4)), W); t.position.copy(at(A, 1)).add(V(0, -.1, .01)); t.rotation.set(Math.PI + .1, A, 0); h.add(t); } }
   function eyes(h, at, ang, s, size, white = "#fffdf6", slit = false) { const W = rubber(white), K = rubber("#17130f"); for (const q of [-1, 1]) { const a = q * ang, p = at(a, s), e = new THREE.Group(), w = mesh(facet(new THREE.SphereGeometry(size, 12, 9), .5), W), k = mesh(new THREE.SphereGeometry(size * .5, 12, 9), K); w.scale.z = .42; k.scale.set(slit ? .5 : .95, slit ? 1.35 : 1.15, .42); k.position.set(-q * size * .14, -size * .06, size * .3); e.add(w, k); e.position.copy(p); h.add(e); e.updateWorldMatrix(true, false); e.lookAt(p.clone().add(V(Math.sin(a) * .8, .28, 1)).applyMatrix4(h.matrixWorld)); } }
 
   const hats = {
-    // The main character's hat: smooth, close to the head, one small fin on top and nothing on the sides.
+    // The main character's hat: smooth, close to the head, one small fin on top, baby side fins and two slim strands over the chest.
     shark(h, color = "#1b6fe0") {
       const B = rubber(color), W = rubber("#fffdf6"), K = rubber("#17130f");
       const edge = a => { a = Math.abs(a); return 1.03 + (-.03 - 1.03) * ss(.6, 1.12, a) + .04 * ss(1.4, 2.6, a); };
@@ -62,6 +70,10 @@ export function makeKit(THREE) {
       const rim = []; for (let i = 0; i < 160; i++) rim.push(at(-Math.PI + i / 160 * Math.PI * 2, 1)); h.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rim, true), 300, .042, 14, true), B));
       for (let i = -3; i <= 3; i++) { const A = i * .17, t = mesh(new THREE.ConeGeometry(.062, i % 2 ? .12 : .15, 20), W); t.scale.z = .6; t.position.copy(at(A, 1)).add(V(0, -.075, .01)); t.rotation.set(Math.PI + .08, A, 0); h.add(t); }
       for (const k of [-1, 1]) { const a = k * .56, p = at(a, .37), e = new THREE.Group(), w = mesh(new THREE.SphereGeometry(.145, 36, 24), W), c = mesh(new THREE.SphereGeometry(.075, 28, 18), K); w.scale.z = .3; c.scale.set(.95, 1.12, .3); c.position.set(-k * .018, -.008, .03); e.add(w, c); e.position.copy(p); h.add(e); e.updateWorldMatrix(true, false); e.lookAt(p.clone().add(V(Math.sin(a) * .8, .42, 1)).applyMatrix4(h.matrixWorld)); }
+      for (const k of [-1, 1]) {
+        h.add(strand(B, [V(k * .52, .66, .31), V(k * .585, .38, .4), V(k * .595, .1, .5), V(k * .585, -.14, .635), V(k * .6, -.42, .655)], k * .5));
+        const f = slab([[0, .1], [.13, .11, .25, -.05], [.12, -.055, 0, -.09]], .035, B); f.scale.x = k; f.material = B2(B); f.position.set(k * .68, .88, -.06); f.rotation.y = k * .4; h.add(f);
+      }
       const fin = slab([[-.27, -.08], [-.14, .3, .2, .4], [.13, .2, .25, -.08], [-.27, -.08]], .06, B); fin.rotation.y = Math.PI / 2; fin.position.set(0, 1.54, -.08); h.add(fin);
     },
     dragon(h, color = "#c9252b") {
@@ -86,11 +98,11 @@ export function makeKit(THREE) {
   const smooth = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: .58, sheen: .25, sheenRoughness: .5, sheenColor: new THREE.Color(color).lerp(new THREE.Color("#ffb080"), .5), ...o });
   function person({ skin = "#ee9a5c", shirt = "#d4161c", pants = "#17181c", shoes = "#f6f6f4", sleeve = 0, hat = "shark", hatColor, face = "calm", mark = false } = {}) {
     const root = new THREE.Group(), S = smooth(skin), T = smooth(shirt), L = smooth(pants), F = smooth(shoes), legs = [], arms = [];
-    for (const q of [-1, 1]) { const l = new THREE.Group(); l.position.set(q * .505, 2, 0); l.add(rbox(.99, 1.66, 1, L, 0, -.82), rbox(1.0, .36, 1.02, F, 0, -1.72, 0, .05), rbox(1.07, .15, 1.13, F, 0, -1.925, .03, .05)); root.add(l); legs.push(l); }
-    const body = new THREE.Group(); body.position.y = 2; root.add(body); body.add(rbox(2, 2, 1, T, 0, 1));
+    for (const q of [-1, 1]) { const l = new THREE.Group(); l.position.set(q * .475, 2, 0); l.add(rbox(.935, 1.66, .94, L, 0, -.82), rbox(.945, .36, .96, F, 0, -1.72, 0, .05), rbox(1.0, .15, 1.06, F, 0, -1.925, .03, .05)); root.add(l); legs.push(l); }
+    const body = new THREE.Group(); body.position.y = 2; root.add(body); body.add(rbox(1.88, 2, .94, T, 0, 1));
     if (mark) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), new THREE.MeshStandardMaterial({ transparent: true, roughness: .6, map: canvasTex(256, 256, g => { g.fillStyle = "#fff"; g.beginPath(); g.moveTo(40, 172); g.quadraticCurveTo(96, 50, 206, 34); g.quadraticCurveTo(160, 92, 212, 172); g.closePath(); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 17; g.lineCap = "round"; g.beginPath(); g.moveTo(28, 206); for (let i = 0; i < 4; i++) g.quadraticCurveTo(53 + i * 50, 186 + (i % 2) * 40, 78 + i * 50, 206); g.stroke(); }) })); m.position.set(0, 1.05, .507); body.add(m); }
-    for (const q of [-1, 1]) { const a = new THREE.Group(); a.position.set(q * 1.5, 1.72, 0); a.add(rbox(.98, 1.98, .98, S, 0, -.71)); const sl = 1.98 * sleeve; if (sleeve) a.add(rbox(1.03, sl, 1.03, T, 0, .305 - sl / 2)); body.add(a); arms.push(a); }
-    const head = new THREE.Group(); head.position.y = 1.95; body.add(head);
+    for (const q of [-1, 1]) { const a = new THREE.Group(); a.position.set(q * 1.395, 1.72, 0); a.add(rbox(.88, 1.98, .88, S, 0, -.71)); const sl = 1.98 * sleeve; if (sleeve) a.add(rbox(.925, sl, .925, T, 0, .305 - sl / 2)); body.add(a); arms.push(a); }
+    const head = new THREE.Group(); head.position.y = 1.95; head.scale.set(.89, .96, .89); body.add(head);
     const pr = []; const r = .62, hh = 1.2, b = .27; pr.push(new THREE.Vector2(0, 0)); for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; pr.push(new THREE.Vector2(r - b + b * Math.sin(a), b - b * Math.cos(a))); } for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; pr.push(new THREE.Vector2(r - b + b * Math.cos(a), hh - b + b * Math.sin(a))); } pr.push(new THREE.Vector2(0, hh)); head.add(mesh(new THREE.LatheGeometry(pr, 64), S));
     const tex = {}, fm = new THREE.MeshStandardMaterial({ transparent: true, roughness: .55, polygonOffset: true, polygonOffsetFactor: -2 }), fp = new THREE.Mesh(new THREE.CylinderGeometry(r + .006, r + .006, 1.16, 48, 1, true, -.98, 1.96), fm); fp.position.y = .56; head.add(fp);
     const setFace = n => { fm.map = tex[n] ??= faceTex(n); fm.needsUpdate = true; }; setFace(face);
