@@ -14,9 +14,11 @@ description: Adam, the user's own pick of narrator for "In my town" / "In this t
 
 The user chose this speed by ear over slowed down (0.88), normal (1.0) and faster (1.25), so keep it at 1.12 unless they ask for a change.
 
-## Two Adams
+## Only this Adam
 
-There is also a free Adam from the Kokoro voice set (`am_adam`), which sounds different. The user picked it for the sword story, and it needs no credits. `projects/sword-town/speak.py` records it at speed 1.08. If the user says "Adam" for a new video and it is unclear which they mean, say which one you are using and that the other exists.
+"Adam" always means the ElevenLabs Adam above, the one in the Rex video. The sword video was first made with a free Kokoro Adam (`am_adam`), then with a free re-recording of it. The user rejected both: "that's not his voice". Do not use a free lookalike, even to save credits. If credits are short, say so, say when the next free ones arrive, and wait.
+
+Price check on 2 January 2027: a story of about 1,500 characters in Adam's voice alone is 28 credits. The cheaper `dialogue` price is refused when one speaker says nearly all of it.
 
 ## Record
 
@@ -45,7 +47,7 @@ Adam is a stock voice that anyone can use. He is not a copy of any creator's voi
 ## Every town video
 
 - The town looks different in every story: new buildings, ground, trees and weather that suit the plot. Keep Max and his friends the same. Used so far: brick main street and meteor park (Rex), old timber village with a clock tower (swords).
-- Background music: always original, smooth and warm, on real sampled instruments (soft upright piano, nylon guitar, bass, low strings). Start from `projects/sword-town/score.py`. The user hated the constant wind, far-off clanging and busy drums of the second sword video, so no noise beds: every sound effect belongs to something on screen.
+- Background music: no piano. The user rejected the piano, guitar and strings score of the third sword video, and before that the constant wind, far-off clanging and busy drums. They are sending a sample: match its style with an original track, then write that style down here. No noise beds: every sound effect belongs to something on screen.
 - Story first: read `story-notes.md` before writing.
 - Movement and emotion: follow `acting-notes.md`. People really run across the scene, and faces show small human feelings.
 - Rex is the villain. Leave him out of the script and the background unless the story needs him as the villain.
