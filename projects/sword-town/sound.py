@@ -127,11 +127,15 @@ hit("armor", aim - .05, -6, .5); hit("thunder", aim + .4, -13, .7); hit("armor",
 [hit("steps", nof + .1 + i * .09, -4, .8 - .03 * i, .2) for i in range(3)]; hit("cloth", turn + .3, -7); hit("heart", stp - .15, -7, .95, .6); hit("heart", evg - .1, -6, .95, .6); hit("creep", evg + .2, -12, .8, 1.2)
 hit("boom", sm, 0, .55); hit("squelch", sm + .02, -8, .6, .8); hit("creep", sm + .2, -8, .8, 1.3); hit("heart", hrd - .15, -5, .9, .6); hit("heart", und - .2, -5, .9, .6)
 [(hit("knock", KNOCK + x, 2, .6, .28), hit("thud", KNOCK + x, -1, .55, .3)) for x in (0, .38, .76)]; hit("rubble", KNOCK + .8, -14); hit("rubble", shd + .9, -15); [hit("knock", shd - .1 + x, -7, .7, .25) for x in (.25, .63, 1.01)]; loop("firebed", shd, run, -14, .2, 1, 1500)
-hit("thunder", run, -1); hit("armor", run + .2, -3, .6); hit("boom", run, -2, .7); loop("rumble", run, BACK, -2, .1); crowd(cha, d2 + .2, 0, 5, .95); crowd(d2 + .2, BACK - .05, -9, 4, .95); [stickat(cha + .1 + i * .22, -7) for i in range(6)]
+hit("thunder", run - .3, -8); hit("armor", run - .12, -6, .6); hit("boom", run - .25, -5, .7); loop("rumble", run, BACK, -2, .1); crowd(cha, d2 + .2, 0, 5, .95); crowd(d2 + .2, BACK - .05, -9, 4, .95); [stickat(cha + .1 + i * .22, -7) for i in range(6)]
 hit("heart", d2 + .1, -3, 1, .6); hit("heart", d2 + .65, -3, 1, .6); hit("draw", pup, 1, .9); hit("rubble", pup, -9); hit("riser", BACK, -6, 1, .02)
 [(hit("boom", BACK + x, 2, .75, .36), hit("knock", BACK + x, 1, .55, .3), hit("clang", BACK + x, -3, .7, .6), hit("power", BACK + x, -8, .8, .4)) for x in (0, .38, .76)]; hit("whoosh", BACK + .98, -4, .7); loop("sparkle", BACK + 1.0, D - .2, -9, .4); hit("rubble", BACK + 1.1, -13)
 for k in (T("My sister"), gr, mid, run): hit("whoosh", k - .12, -11, 1.1)
 
+KL = [l for l in LN if l["who"] == "K"]                     # the knight: dull echo off, clear mids on, as loud as Adam
+nr = np.sqrt((voice[np.abs(voice).max(1) > .02] ** 2).mean())
+for l in KL:
+    g = np.s_[int((l["at"] - .05) * SR):int((l["end"] + .15) * SR)]; x = hp(voice[g], 110); x = x + .9 * lp(hp(x, 1400), 4500); voice[g] = x * (nr * 1.25 / np.sqrt((x[np.abs(x).max(1) > .02] ** 2).mean()))
 ve = sosfiltfilt(butter(1, 5, "low", fs=SR, output="sos"), np.abs(voice).max(1)); ve = np.clip(ve / np.percentile(ve, 90), 0, 1)[:, None]
 voice = voice * (.13 / np.sqrt((voice[np.abs(voice).max(1) > .02] ** 2).mean())); m0 = mus / np.sqrt((mus ** 2).mean()) * .074 * (1 - .5 * ve); f0 = np.tanh(hp(fx, 35) * .9) / .9 * .23 * (1 - .74 * ve)
 for c in cue:                                               # short words under the biggest hits: pull everything else back
@@ -139,7 +143,8 @@ for c in cue:                                               # short words under 
         k = 1 - .6 * np.clip(np.minimum((t - c["words"][0] + .05) / .05, (c["end"] - .02 - t) / .12), 0, 1); m0 *= k[:, None]; f0 *= (k ** 1.5)[:, None]
 for l in LN:                                                # every line stays at least 7 dB clear of what is under it
     g = np.s_[int(l["at"] * SR):int(l["end"] * SR)]; d = 20 * np.log10(np.sqrt((voice[g] ** 2).mean()) / (np.sqrt(((m0 + f0)[g] ** 2).mean()) + 1e-9))
-    if d < 7: k = 1 - (1 - db(d - 7)) * np.clip(np.minimum((t - l["at"] + .06) / .08, (l["end"] - t + .02) / .1), 0, 1); m0 *= k[:, None]; f0 *= k[:, None]
+    w = 13 if l["who"] == "K" else 8
+    if d < w: k = 1 - (1 - db(d - w)) * np.clip(np.minimum((t - l["at"] + .06) / .08, (l["end"] - t + .02) / .1), 0, 1); m0 *= k[:, None]; f0 *= k[:, None]
 gate = lambda a, b: 1 - np.clip(np.minimum((t - a) / .03, (b - t) / .02), 0, 1); q = np.ones(N)
 for a, b in ((three - .1, three + .02), (sm - .25, sm - .01), (KNOCK - .3, KNOCK - .02), (BACK - .1, BACK - .01)): q *= gate(a, b)
 mix = voice + (m0 + f0) * q[:, None]; mix *= np.minimum(1, (D - t) / .25)[:, None]
