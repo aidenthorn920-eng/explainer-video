@@ -23,9 +23,14 @@ Notes from watching ten of the most-viewed "In this town" Shorts with sound (cha
 - Give the hero one reason to care about the person in danger before the twist.
 
 ## Sound under it
-- Grown-up score: soft close piano, low pulse, real string weight, big drums. No music box, xylophone or plucked toy sounds. The user said those feel "too young of a kid".
-- Always something under the music: wind, far-off clangs, other people's footsteps.
-- Thin out to one piano for the sad part. Stop completely just before a scare or a knock.
+
+- Keep it simple, like the channel: voice and music carry the video. In most of its videos that were watched, no sound effect stood out at all.
+- One quiet effect only where the story turns on it: the first sword landing, the three taps, the smile, the hit. About ten in a whole video. No footsteps, whooshes on cuts, or gag sounds. The user called the busier mix "a little much".
+- Music: see the slowed-and-reverb rule in SKILL.md. No piano, no music box, no wind or clanging beds.
+
+## Running, kept plain
+
+- The user first asked for more enthusiasm in the running, then found the result exaggerated. Settle here: everyone really crosses the scene at a steady run, small bob, relaxed arms, calm or slightly worried faces. No leaps, no arms in the air, no wild head turns. `dash()` in `projects/sword-town/index.html` has the numbers.
 
 ## Staging that an outside review raised from 79 to 84 (sword story, third version)
 
