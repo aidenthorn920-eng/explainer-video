@@ -26,3 +26,14 @@ Notes from watching ten of the most-viewed "In this town" Shorts with sound (cha
 - Grown-up score: soft close piano, low pulse, real string weight, big drums. No music box, xylophone or plucked toy sounds. The user said those feel "too young of a kid".
 - Always something under the music: wind, far-off clangs, other people's footsteps.
 - Thin out to one piano for the sad part. Stop completely just before a scare or a knock.
+
+## Staging that an outside review raised from 79 to 83 (sword story, third version)
+
+- A running crowd is filmed from in front at three-quarters, with the camera moving at the runners' speed. Spread them so every face shows; side-on, arms hide the faces.
+- A clue gets one reaction per beat. Three taps: he freezes, his eyes drop to the stone, his eyes widen. Then a close shot of him understanding, with no words over it (about a second).
+- When something bad vanishes, it keeps its monster face and light until it is smoke. Never let fakes look like the real family as they are hit.
+- "Look up from inside the hole" at the finder's face sells a discovery better than showing the hole.
+- One sky per mood: it changes once, at the emotional turn (here, the hug).
+- Move the camera to a side street or a side angle every few shots. Max centred in front of the same building gets dull fast.
+- Sad eyes stay open: raise the inner brows and drop the gaze. Half-closed lids read as bored or annoyed.
+- Props that matter (slippers, a stone) sit above or below the captions, never under them.
