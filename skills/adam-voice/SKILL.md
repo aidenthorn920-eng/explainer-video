@@ -37,3 +37,8 @@ Run it on Adam's lines only. In a recording with two speakers, cut the lines apa
 One steady voice from start to finish. Emotion comes from pauses, faces, camera, music and sound effects, not from changing the voice. Check every word against the script, then set loudness to -14 LUFS in the final mix.
 
 Adam is a stock voice that anyone can use. He is not a copy of any creator's voice, so do not describe him as one.
+
+## Every town video
+
+- The town looks different in every story: new buildings, ground, trees and weather that suit the plot. Keep Max and his friends the same. Used so far: brick main street and meteor park (Rex), old timber village with a clock tower (swords).
+- The background music stays the same from video to video: reuse the score in `projects/rex-town/sound.py`, retimed to the new story.

@@ -1,0 +1,431 @@
+{
+ "duration": 116.0,
+ "lines": [
+  {
+   "at": 0.12,
+   "end": 2.482,
+   "who": "N",
+   "text": "In my town, a meteor falls once a year."
+  },
+  {
+   "at": 2.642,
+   "end": 6.244,
+   "who": "N",
+   "text": "Touch it, and a wristband snaps onto your arm and tells you your power."
+  },
+  {
+   "at": 6.584,
+   "end": 8.102,
+   "who": "N",
+   "text": "My sister Lily got fire."
+  },
+  {
+   "at": 8.202,
+   "end": 9.881,
+   "who": "N",
+   "text": "She's banned from birthday cakes."
+  },
+  {
+   "at": 10.181,
+   "end": 11.859,
+   "who": "N",
+   "text": "My best friend Milo got speed."
+  },
+  {
+   "at": 11.959,
+   "end": 13.723,
+   "who": "N",
+   "text": "He finished seventh grade in a week."
+  },
+  {
+   "at": 14.003,
+   "end": 15.485,
+   "who": "N",
+   "text": "Our neighbor Jade got flight."
+  },
+  {
+   "at": 15.585,
+   "end": 17.268,
+   "who": "N",
+   "text": "She hasn't used stairs since."
+  },
+  {
+   "at": 17.548,
+   "end": 19.41,
+   "who": "N",
+   "text": "Even my grandma got super strength."
+  },
+  {
+   "at": 19.51,
+   "end": 21.335,
+   "who": "N",
+   "text": "So nobody argues about bedtime."
+  },
+  {
+   "at": 21.785,
+   "end": 23.839,
+   "who": "N",
+   "text": "This year, it was finally my turn."
+  },
+  {
+   "at": 24.039,
+   "end": 25.387,
+   "who": "N",
+   "text": "I put my hand on the meteor."
+  },
+  {
+   "at": 25.537,
+   "end": 26.845,
+   "who": "N",
+   "text": "The wristband snapped on."
+  },
+  {
+   "at": 26.995,
+   "end": 27.96,
+   "who": "N",
+   "text": "And it said..."
+  },
+  {
+   "at": 28.38,
+   "end": 28.759,
+   "who": "N",
+   "text": "error."
+  },
+  {
+   "at": 29.359,
+   "end": 30.073,
+   "who": "N",
+   "text": "I tried again."
+  },
+  {
+   "at": 30.253,
+   "end": 30.682,
+   "who": "N",
+   "text": "Error."
+  },
+  {
+   "at": 31.082,
+   "end": 32.524,
+   "who": "N",
+   "text": "The whole town went quiet."
+  },
+  {
+   "at": 32.974,
+   "end": 34.09,
+   "who": "N",
+   "text": "Then somebody laughed."
+  },
+  {
+   "at": 34.59,
+   "end": 36.706,
+   "who": "N",
+   "text": "After that, nobody called me Max."
+  },
+  {
+   "at": 36.886,
+   "end": 38.083,
+   "who": "N",
+   "text": "They called me Error."
+  },
+  {
+   "at": 38.583,
+   "end": 40.395,
+   "who": "N",
+   "text": "Nobody except the new kid next door."
+  },
+  {
+   "at": 40.545,
+   "end": 41.599,
+   "who": "N",
+   "text": "His name was Rex."
+  },
+  {
+   "at": 41.849,
+   "end": 43.009,
+   "who": "R",
+   "text": "\"I like Max better,\""
+  },
+  {
+   "at": 43.089,
+   "end": 43.557,
+   "who": "N",
+   "text": "he said."
+  },
+  {
+   "at": 43.957,
+   "end": 45.248,
+   "who": "N",
+   "text": "Rex was nice to everyone."
+  },
+  {
+   "at": 45.388,
+   "end": 46.696,
+   "who": "N",
+   "text": "He shook everybody's hand."
+  },
+  {
+   "at": 46.896,
+   "end": 48.021,
+   "who": "N",
+   "text": "But he never shook mine."
+  },
+  {
+   "at": 48.521,
+   "end": 49.735,
+   "who": "N",
+   "text": "Then things got weird."
+  },
+  {
+   "at": 49.935,
+   "end": 51.408,
+   "who": "N",
+   "text": "Jade fell out of the sky."
+  },
+  {
+   "at": 51.548,
+   "end": 53.16,
+   "who": "N",
+   "text": "Milo tripped over his own feet."
+  },
+  {
+   "at": 53.3,
+   "end": 54.559,
+   "who": "N",
+   "text": "Lily couldn't light a candle."
+  },
+  {
+   "at": 54.859,
+   "end": 57.082,
+   "who": "N",
+   "text": "Every wristband in town had gone dark."
+  },
+  {
+   "at": 57.382,
+   "end": 58.145,
+   "who": "N",
+   "text": "Except one."
+  },
+  {
+   "at": 58.645,
+   "end": 59.779,
+   "who": "N",
+   "text": "Rex tapped his wrist."
+  },
+  {
+   "at": 59.929,
+   "end": 60.407,
+   "who": "N",
+   "text": "Fire."
+  },
+  {
+   "at": 60.707,
+   "end": 61.457,
+   "who": "N",
+   "text": "He tapped again."
+  },
+  {
+   "at": 61.577,
+   "end": 62.22,
+   "who": "N",
+   "text": "Speed."
+  },
+  {
+   "at": 62.4,
+   "end": 62.927,
+   "who": "N",
+   "text": "Flight."
+  },
+  {
+   "at": 63.107,
+   "end": 63.763,
+   "who": "N",
+   "text": "Strength."
+  },
+  {
+   "at": 64.063,
+   "end": 64.987,
+   "who": "N",
+   "text": "He had all of them."
+  },
+  {
+   "at": 65.437,
+   "end": 67.982,
+   "who": "N",
+   "text": "He picked up a school bus and aimed it right at the meteor."
+  },
+  {
+   "at": 68.132,
+   "end": 69.512,
+   "who": "R",
+   "text": "\"Everybody get back!\""
+  },
+  {
+   "at": 69.612,
+   "end": 70.179,
+   "who": "N",
+   "text": "he yelled."
+  },
+  {
+   "at": 70.529,
+   "end": 71.323,
+   "who": "N",
+   "text": "They all ran."
+  },
+  {
+   "at": 71.573,
+   "end": 72.127,
+   "who": "N",
+   "text": "I didn't."
+  },
+  {
+   "at": 72.377,
+   "end": 73.569,
+   "who": "N",
+   "text": "I had nothing left to take."
+  },
+  {
+   "at": 74.019,
+   "end": 74.813,
+   "who": "N",
+   "text": "\"Shake my hand,\""
+  },
+  {
+   "at": 74.893,
+   "end": 75.376,
+   "who": "N",
+   "text": "I said."
+  },
+  {
+   "at": 75.676,
+   "end": 76.702,
+   "who": "N",
+   "text": "His face went white."
+  },
+  {
+   "at": 76.902,
+   "end": 78.327,
+   "who": "R",
+   "text": "\"Max, don't.\""
+  },
+  {
+   "at": 78.627,
+   "end": 79.431,
+   "who": "N",
+   "text": "So I grabbed it."
+  },
+  {
+   "at": 79.931,
+   "end": 82.096,
+   "who": "N",
+   "text": "His wristband spun like a slot machine."
+  },
+  {
+   "at": 82.346,
+   "end": 85.761,
+   "who": "N",
+   "text": "And all over town, one by one, the lights came back on."
+  },
+  {
+   "at": 86.161,
+   "end": 87.327,
+   "who": "N",
+   "text": "Mine was never broken."
+  },
+  {
+   "at": 87.577,
+   "end": 88.469,
+   "who": "N",
+   "text": "I don't get a power."
+  },
+  {
+   "at": 88.719,
+   "end": 89.532,
+   "who": "N",
+   "text": "I give them back."
+  },
+  {
+   "at": 90.032,
+   "end": 91.032,
+   "who": "N",
+   "text": "Everybody cheered."
+  },
+  {
+   "at": 91.152,
+   "end": 93.04,
+   "who": "N",
+   "text": "Grandma picked Rex up with one finger."
+  },
+  {
+   "at": 93.39,
+   "end": 94.431,
+   "who": "N",
+   "text": "But Rex wasn't angry."
+  },
+  {
+   "at": 94.681,
+   "end": 95.471,
+   "who": "N",
+   "text": "He was crying."
+  },
+  {
+   "at": 95.921,
+   "end": 96.976,
+   "who": "R",
+   "text": "\"You don't get it,\""
+  },
+  {
+   "at": 97.056,
+   "end": 97.649,
+   "who": "N",
+   "text": "he whispered."
+  },
+  {
+   "at": 97.899,
+   "end": 100.099,
+   "who": "R",
+   "text": "\"The meteor doesn't give us powers."
+  },
+  {
+   "at": 100.249,
+   "end": 101.319,
+   "who": "R",
+   "text": "It plants them."
+  },
+  {
+   "at": 101.619,
+   "end": 104.139,
+   "who": "R",
+   "text": "And every year, it comes back to eat.\""
+  },
+  {
+   "at": 104.639,
+   "end": 106.124,
+   "who": "R",
+   "text": "\"I was hiding them, Max."
+  },
+  {
+   "at": 106.374,
+   "end": 107.664,
+   "who": "R",
+   "text": "So it wouldn't wake up.\""
+  },
+  {
+   "at": 108.214,
+   "end": 109.487,
+   "who": "N",
+   "text": "Behind me, something cracked."
+  },
+  {
+   "at": 109.987,
+   "end": 111.326,
+   "who": "N",
+   "text": "I turned around."
+  },
+  {
+   "at": 111.726,
+   "end": 113.784,
+   "who": "N",
+   "text": "And the meteor opened its eye."
+  }
+ ]
+}
