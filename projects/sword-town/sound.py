@@ -44,15 +44,15 @@ land(.62, -2); land(1.05, -6); land(1.6, -7); run(.3, cu("Except") - .2, -11, 3)
 hit("whoosh", sis - .1, -10); run(sis, mil - .2, -11); [hit("spoon", sis + .5 + i * .72, -12, 1 + .06 * i, .4) for i in range(4)]; [land(sis + .2 + i * .72, -12) for i in range(4)]
 hit("whoosh", mil - .1, -10); run(mil, ohi - .1, -12); hit("pop", cu("he woke up") + .28, -9); hit("cloth", cu("he woke up") + .6, -14)
 hit("whoosh", gra - .1, -10); run(gra, hor, -11); hit("horse", hor + .3, -6, 1, 2.0); run(hor, mem - .5, -12)
-[hit("cane", mem + .35 + i * .72, -12, 1, .3) for i in range(3)]; [hit("cane", TAP1 + x, -5, .95, .35) for x in K3]
+[hit("crutch", mem + .35 + i * .72, -12, 1, .3) for i in range(3)]; [hit("crutch", TAP1 + x, -5, .95, .35) for x in K3]
 land(but + .35, -10); land(but + .9, -9); land(but + 1.5, -9); land(but + 2.2, -11); hit("whoosh", old - .1, -12); run(old, cu("I found") - .1, -14, 2); hit("paper", cu("covered") + .25, -9, 1, .7)
 hit("boom", kn + .03, -7, .7); hit("armor", kn + .5, -11, .6); [hit("whoosh", kn + x, -8, .55) for x in (1.62, 2.87, 4.1) if kn + x < yl - .1]; hit("armor", kv - .25, -10, .5); run(cu("I'm aiming"), qt - .5, -14, 2)
 hit("cloth", turn + .35, -12); hit("heart", whole + .6, -10, .95, .6); hit("heart", smi - .55, -9, .95, .6); hit("boom", smi, -5, .55); hit("heart", who + .1, -10, .95, .6); hit("cloth", fk + .1, -12); [hit("pop", fk + x, -14, .7) for x in (.2, .4, .65)]
 [hit("shuffle", slow + .1 + i * .6, -8, .85, .5) for i in range(int((smk - slow) / .6))]; hit("whoosh", thr + .6 * (hitk - .12 - thr), -5, .6); hit("armor", thr + .2, -10, .6)
 [(hit("stick", hitk - .06 + x, -5 - i, .9 + .05 * (i % 4), .4), hit("poof", hitk - .04 + x, -7 - i, 1 + .07 * (i % 3), .8)) for i, x in enumerate((0, .07, .14, .24, .36, .46))]; hit("boom", hitk - .04, -3, .7)
-hit("poof", pf + .02, -9, .9, .9); hit("cloth", pf + .58, -7, .8); [(hit("cane", KNOCK + x, -2, .7, .3), hit("knock", KNOCK + x, -7, .62, .25)) for x in K3]
-w = max(.3, there - dig); [hit("dig", dig - .15 + (i + .68) / 2.6 * w, -7, 1 - .04 * i, .6) for i in range(3)]; hit("sparkle", there + .1, -15, 1, 1.2)
-hit("cloth", hug + .27, -6, .8); hit("glasses", cu("her glasses") + .72, -10, 1.1, .5); loop("crickets", night - .1, sat - .1, -22, .5); [hit("cane", TAP2 + x, -4, .95, .35) for x in K3]; [hit("spoon", rdy + .7 + i * .55, -18, 1 + .05 * i, .4) for i in range(3)]
+hit("poof", pf + .02, -9, .9, .9); hit("cloth", pf + .58, -7, .8); [(hit("crutch", KNOCK + x, -2, .7, .3), hit("knock", KNOCK + x, -7, .62, .25)) for x in K3]
+w = max(.3, there - dig); [hit("rocks", dig - .15 + (i + .68) / 2.6 * w, -7, 1 - .04 * i, .6) for i in range(3)]; hit("sparkle", there + .1, -15, 1, 1.2)
+hit("cloth", hug + .27, -6, .8); hit("glasses", cu("her glasses") + .72, -10, 1.1, .5); loop("crickets", night - .1, sat - .1, -22, .5); [hit("crutch", TAP2 + x, -4, .95, .35) for x in K3]; [hit("spoon", rdy + .7 + i * .55, -18, 1 + .05 * i, .4) for i in range(3)]
 
 KL = [l for l in LN if l["who"] == "K"]                     # the knight: dull echo off, clear mids on, as loud as Adam
 nr = np.sqrt((voice[np.abs(voice).max(1) > .02] ** 2).mean())

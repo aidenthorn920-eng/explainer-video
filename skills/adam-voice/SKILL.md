@@ -38,14 +38,15 @@ Run it on Adam's lines only. In a recording with two speakers, cut the lines apa
 
 ## Delivery
 
-One steady voice from start to finish. Emotion comes from pauses, faces, camera, music and sound effects, not from changing the voice. Check every word against the script, then set loudness to -14 LUFS in the final mix.
+One steady voice from start to finish, telling the story to a friend: same pitch and speed in every part, with real feeling inside the lines. Record it in passages of two to four sentences, never one line at a time, because separate lines come out at different pitches and the user hears that as the voice changing. Faces, pauses, camera, music and effects carry the rest of the emotion. Check every word against the script, then set loudness to -14 LUFS in the final mix.
 
 Adam is a stock voice that anyone can use. He is not a copy of any creator's voice, so do not describe him as one.
 
 ## Every town video
 
 - The town looks different in every story: new buildings, ground, trees and weather that suit the plot. Keep Max and his friends the same. Used so far: brick main street and meteor park (Rex), old timber village with a clock tower (swords).
-- Background music: always original and grown-up, full and easy to hear under the voice. Start from `projects/sword-town/sound.py` (soft piano, low pulse, strings, big drums, wind and far-off sounds). The older Rex theme sounded too young to the user.
+- Background music: always original, smooth and warm, on real sampled instruments (soft upright piano, nylon guitar, bass, low strings). Start from `projects/sword-town/score.py`. The user hated the constant wind, far-off clanging and busy drums of the second sword video, so no noise beds: every sound effect belongs to something on screen.
+- Story first: read `story-notes.md` before writing.
 - Movement and emotion: follow `acting-notes.md`. People really run across the scene, and faces show small human feelings.
 - Rex is the villain. Leave him out of the script and the background unless the story needs him as the villain.
 - No names or writing on swords in the sword story.
