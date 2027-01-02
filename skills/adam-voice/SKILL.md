@@ -8,7 +8,7 @@ description: Adam, the user's own pick of narrator for "In my town" / "In this t
 ## Two Adams: which one
 
 - **Town stories from the sword video on: the free Kokoro Adam** (`am_adam`, speed 1.08). The user picked him from five free samples ("Adam is perfect") and later confirmed that the Adam they mean "wasn't on vidIQ". He costs no credits. Record with `projects/sword-town/tell.py`.
-- The Rex video used the ElevenLabs Adam in the table above, through vidIQ. Use him only if the user asks for the Rex voice, and quote the price first.
+- The Rex video used the ElevenLabs Adam in the table below, through vidIQ. Use him only if the user asks for the Rex voice, and quote the price first.
 
 Keep the free Adam exactly as in the sample: whole passages of two to four sentences, one speed, no pitch change, no slowing down, no heavy filters. What the user rejected as "not his voice" was a copy of him made with a voice-cloning tool, and before that separate lines at different speeds. Slow a story down with pauses between lines, never by stretching him.
 
@@ -23,15 +23,15 @@ Keep the free Adam exactly as in the sample: whole passages of two to four sente
 
 The user chose this speed by ear over slowed down (0.88), normal (1.0) and faster (1.25), so keep it at 1.12 unless they ask for a change.
 
-## Record
+### Record the Rex-video Adam
 
-1. Write the story word for word as the user gave it. Adam speaks every narrator line. Another voice speaks only when another character talks.
+1. Write the story word for word as the user gave it (true for both Adams). Adam speaks every narrator line. Another voice speaks only when another character talks.
 2. Record it with `vidiq_voiceover_generate`. When the story has a second speaker, use `dialogue`: on 1 January 2027 that cost 1 credit per 100 characters, much less than `script` (up to 28 credits per 1,000). Prices can change, so quote first.
 3. Call it with `quoteOnly: true`, tell the user the exact price and their balance, and wait for a yes. If credits are short, `vidiq_daily_credits_claim` adds free ones once a day.
 4. Record the whole story once. Speed can be changed afterwards for free, so never pay again just to change the speed.
 5. If vidIQ is not connected, say so. Do not swap in another voice without asking.
 
-## Apply the speed
+### Apply the speed (Rex-video Adam only)
 
 ```bash
 bash scripts/speed.sh recording.mp3 adam.wav
