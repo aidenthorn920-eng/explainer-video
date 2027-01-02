@@ -44,7 +44,7 @@ export function makeActing(T, people) {
     face(p, f, t, { say = false, still = false } = {}) {
       const k = kit.get(p); if (!k?.m) return; f = { ...f }; const s = t + k.seed;
       if (!still) { const n = Math.floor(s / 2.3), at = n * 2.3 + rnd(n + k.seed) * 1.5, e = s - at; if (e > 0 && e < .2) f.eo *= 1 - Math.sin(e / .2 * Math.PI) * .97; f.gx += (rnd(Math.floor(s * 1.1)) - .5) * .12; }
-      if (say) { const m = .5 + .5 * Math.sin(t * 17) * Math.sin(t * 7.3 + 1); f.mo = Math.max(f.mo * .45, m * Math.max(.5, f.mo)); }
+      if (say) { const m = .5 + .5 * Math.sin(t * 17) * Math.sin(t * 7.3 + 1); f.mo = Math.max(f.mo * (f.mo > 1 ? .7 : .45), m * Math.max(.5, f.mo)); }
       draw(k.g, f, t); k.tex.needsUpdate = true; k.m.map = k.tex; k.m.needsUpdate = true;
     },
     // Shoulders drop and the arms come in; 0..1. Negative lifts them, as in a held breath.

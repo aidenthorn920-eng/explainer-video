@@ -18,7 +18,7 @@ N:1:They were all fakes, | and they made that sign | so I'd never find out. #0.3
 N:1:They started walking | toward me, | +.08 really slow. | +.25 But in my town, | you never stop running. #0.35
 N:1:And this time, | the knight | didn't miss. #0.55
 N:1:Poof. | +.25 All gone. #0.6
-N:1:Then I heard it, | right under the street. | +.3 Three little taps. #1.4
+N:1:Then I heard it, | right under the street. | +.3 Three little taps. #2.25
 N:1:So I dug up the street | with a sword, | +.15 and there they were. | The real Milo, | my real sister, | and my real grandma, | holding her cane. #0.35
 N:1:I hugged her so hard | +.05 her glasses fell off. #0.5
 N:1:That night, | nobody ran anywhere. | We all sat down together, | and Grandma | tapped three times. #1.3
