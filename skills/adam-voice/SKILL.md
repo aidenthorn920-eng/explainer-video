@@ -44,3 +44,4 @@ Adam is a stock voice that anyone can use. He is not a copy of any creator's voi
 - The background music stays the same from video to video: reuse the score in `projects/rex-town/sound.py`, retimed to the new story.
 - Rex is the villain. Leave him out of the script and the background unless the story needs him as the villain.
 - No names or writing on swords in the sword story.
+- Every story needs a real twist. One early line should sound like a joke but turn out to be the clue, and the twist should explain the strange rule in the first sentence.
