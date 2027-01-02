@@ -44,3 +44,4 @@ Notes from watching ten of the most-viewed "In this town" Shorts with sound (cha
 - Props that matter (slippers, a stone) sit above or below the captions, never under them.
 - Before a full render, step through every tracking shot in small steps. In Grandma's run the camera went straight through two runners and a post; stills at the middle of the shot had looked fine.
 - A near arm should swing below the chin, or it hides the face in side shots.
+- After a full render, look at 3 to 4 frames a second of every outdoor shot. Falling swords and crossing runners have blocked a face or filled the screen for a few frames where single stills looked clean.
