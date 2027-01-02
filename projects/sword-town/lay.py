@@ -2,7 +2,7 @@
 import json, re, subprocess, sys, wave, difflib; from pathlib import Path
 import numpy as np, librosa; from faster_whisper import WhisperModel; from scipy.ndimage import maximum_filter1d
 here = Path(__file__).parent; T, out = Path(sys.argv[1]), Path(sys.argv[2]); SR = 48000; out.mkdir(parents=True, exist_ok=True); norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
-m = WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=2); FX = {"N": "highpass=f=70", "K": "asetrate=24000*.84,aresample=48000,highpass=f=45,bass=g=5:f=110", "G": "highpass=f=110"}
+m = WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=2); FX = {"N": "highpass=f=70", "K": "aresample=24000,asetrate=24000*.85,aresample=48000,highpass=f=45,bass=g=5:f=110", "G": "highpass=f=110"}
 def load(f, who):
     o = out / "line.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-af", FX[who], "-ar", str(SR), "-ac", "1", o], check=True); return librosa.load(o, sr=SR)[0]
 def words(x): return [(norm(w.word), w.start, w.end) for s in m.transcribe(librosa.resample(np.pad(x, (4800, 9600)), orig_sr=SR, target_sr=16000), word_timestamps=True, condition_on_previous_text=False)[0] for w in s.words if norm(w.word)]
