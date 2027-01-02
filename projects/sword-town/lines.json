@@ -1,191 +1,251 @@
 {
- "duration": 60.266666666666666,
+ "duration": 69.03333333333333,
  "lines": [
   {
    "at": 0.1,
-   "end": 2.372,
+   "end": 2.275,
    "who": "N",
    "text": "In my town, it never stops raining swords."
   },
   {
-   "at": 2.592,
-   "end": 3.813,
+   "at": 2.415,
+   "end": 3.583,
    "who": "N",
    "text": "So everybody runs."
   },
   {
-   "at": 4.053,
-   "end": 5.447,
+   "at": 3.783,
+   "end": 5.086,
    "who": "N",
    "text": "My sister runs to school."
   },
   {
-   "at": 5.587,
-   "end": 6.932,
+   "at": 5.166,
+   "end": 6.397,
    "who": "N",
    "text": "Milo runs in his sleep."
   },
   {
-   "at": 7.092,
-   "end": 10.404,
+   "at": 6.497,
+   "end": 8.464,
    "who": "N",
-   "text": "Grandma has been running for three years, and she never gets tired."
+   "text": "My grandma's been running for three years."
   },
   {
-   "at": 10.744,
-   "end": 11.415,
+   "at": 8.604,
+   "end": 10.061,
    "who": "N",
-   "text": "I don't run."
+   "text": "She never even gets tired."
   },
   {
-   "at": 11.715,
-   "end": 14.104,
+   "at": 10.411,
+   "end": 11.151,
    "who": "N",
-   "text": "Because the swords have never hit me. Not once."
+   "text": "I miss her."
   },
   {
-   "at": 14.324,
-   "end": 16.579,
+   "at": 11.571,
+   "end": 13.64,
    "who": "N",
-   "text": "They land all around me, in a perfect circle."
+   "text": "Every night, she used to knock on my door."
   },
   {
-   "at": 16.879,
-   "end": 18.244,
-   "who": "G",
-   "text": "\"You're just lucky, Max,\""
-  },
-  {
-   "at": 18.304,
-   "end": 19.193,
+   "at": 13.86,
+   "end": 14.66,
    "who": "N",
-   "text": "said Grandma."
+   "text": "Three knocks."
   },
   {
-   "at": 19.333,
-   "end": 20.957,
-   "who": "G",
-   "text": "\"But never, ever look up.\""
+   "at": 15.0,
+   "end": 16.18,
+   "who": "N",
+   "text": "It meant, I love you."
   },
   {
-   "at": 21.377,
-   "end": 22.258,
+   "at": 16.6,
+   "end": 17.705,
+   "who": "N",
+   "text": "Then the swords came."
+  },
+  {
+   "at": 17.925,
+   "end": 19.399,
+   "who": "N",
+   "text": "And she never knocked again."
+  },
+  {
+   "at": 19.899,
+   "end": 20.688,
+   "who": "N",
+   "text": "But I don't run."
+  },
+  {
+   "at": 20.828,
+   "end": 21.595,
+   "who": "N",
+   "text": "I just walk."
+  },
+  {
+   "at": 21.795,
+   "end": 23.287,
+   "who": "N",
+   "text": "Because the swords never hit me."
+  },
+  {
+   "at": 23.407,
+   "end": 24.086,
+   "who": "N",
+   "text": "Not once."
+  },
+  {
+   "at": 24.366,
+   "end": 26.093,
+   "who": "N",
+   "text": "In the middle of town, there's an old sign."
+  },
+  {
+   "at": 26.233,
+   "end": 27.753,
+   "who": "N",
+   "text": "Everybody runs right past it."
+  },
+  {
+   "at": 27.913,
+   "end": 29.176,
+   "who": "N",
+   "text": "So one day, I stopped."
+  },
+  {
+   "at": 29.376,
+   "end": 30.282,
+   "who": "N",
+   "text": "And I read it."
+  },
+  {
+   "at": 30.622,
+   "end": 31.542,
+   "who": "N",
+   "text": "Never look up."
+  },
+  {
+   "at": 32.042,
+   "end": 32.957,
    "who": "N",
    "text": "So I looked up."
   },
   {
-   "at": 22.708,
-   "end": 25.111,
+   "at": 33.407,
+   "end": 36.302,
    "who": "N",
-   "text": "Above the clouds, a giant knight was throwing them."
+   "text": "And way above the clouds, a giant knight was throwing them."
   },
   {
-   "at": 25.461,
-   "end": 27.234,
+   "at": 36.602,
+   "end": 38.327,
    "who": "N",
    "text": "\"Why are you trying to hit us?\" I yelled."
   },
   {
-   "at": 27.734,
-   "end": 30.694,
+   "at": 38.677,
+   "end": 41.518,
    "who": "K",
    "text": "\"I'm not aiming at you, Max. I never was.\""
   },
   {
-   "at": 31.294,
-   "end": 32.891,
+   "at": 42.018,
+   "end": 43.014,
    "who": "N",
-   "text": "Then something knocked under the street."
+   "text": "Then it got quiet."
   },
   {
-   "at": 33.441,
-   "end": 35.983,
+   "at": 43.264,
+   "end": 44.245,
    "who": "N",
-   "text": "I pulled out a sword, and light came up through the hole."
+   "text": "No footsteps."
   },
   {
-   "at": 36.333,
-   "end": 37.526,
-   "who": "G",
-   "text": "\"Max? Is that you?\""
-  },
-  {
-   "at": 38.026,
-   "end": 38.991,
-   "who": "N",
-   "text": "It was Grandma."
-  },
-  {
-   "at": 39.291,
-   "end": 40.413,
-   "who": "N",
-   "text": "My real grandma."
-  },
-  {
-   "at": 40.663,
-   "end": 42.275,
-   "who": "N",
-   "text": "She'd been down there for three years."
-  },
-  {
-   "at": 42.775,
-   "end": 43.705,
+   "at": 44.545,
+   "end": 45.506,
    "who": "N",
    "text": "I turned around."
   },
   {
-   "at": 44.105,
-   "end": 45.842,
+   "at": 45.806,
+   "end": 47.256,
    "who": "N",
-   "text": "The other Grandma had stopped running."
+   "text": "Everybody had stopped running."
   },
   {
-   "at": 46.142,
-   "end": 47.033,
+   "at": 47.436,
+   "end": 48.419,
    "who": "N",
-   "text": "So had Milo."
+   "text": "Even Grandma."
   },
   {
-   "at": 47.283,
-   "end": 48.366,
-   "who": "N",
-   "text": "So had everybody."
-  },
-  {
-   "at": 48.716,
-   "end": 50.07,
+   "at": 48.699,
+   "end": 50.249,
    "who": "N",
    "text": "And they were all smiling at me."
   },
   {
-   "at": 50.77,
-   "end": 52.28,
+   "at": 50.999,
+   "end": 51.963,
    "who": "N",
-   "text": "The swords were never after me."
+   "text": "And then I heard it."
   },
   {
-   "at": 52.53,
-   "end": 54.17,
+   "at": 52.163,
+   "end": 53.084,
    "who": "N",
-   "text": "I was the only real one left."
+   "text": "Under the street."
   },
   {
-   "at": 54.67,
-   "end": 56.315,
+   "at": 54.584,
+   "end": 55.807,
+   "who": "N",
+   "text": "My real grandma."
+  },
+  {
+   "at": 56.157,
+   "end": 57.844,
+   "who": "N",
+   "text": "She'd been down there the whole time."
+  },
+  {
+   "at": 58.244,
+   "end": 59.739,
    "who": "K",
-   "text": "\"Run, Max. Run!\""
+   "text": "\"Run, Max! Run!\""
   },
   {
-   "at": 56.665,
-   "end": 58.327,
+   "at": 59.889,
+   "end": 61.039,
    "who": "N",
-   "text": "So for the first time in my life..."
+   "text": "And they all came running."
   },
   {
-   "at": 58.677,
-   "end": 59.271,
+   "at": 61.119,
+   "end": 61.787,
    "who": "N",
-   "text": "I ran."
+   "text": "Right at me."
+  },
+  {
+   "at": 62.087,
+   "end": 62.932,
+   "who": "N",
+   "text": "But I don't run."
+  },
+  {
+   "at": 63.282,
+   "end": 64.369,
+   "who": "N",
+   "text": "I picked up a sword."
+  },
+  {
+   "at": 64.669,
+   "end": 65.747,
+   "who": "N",
+   "text": "And I knocked back."
   }
  ]
 }

@@ -1,0 +1,28 @@
+# How characters move and feel in town stories
+
+Notes from watching ten of the most-viewed "In this town" Shorts with sound (channel the user picked), plus the user's own corrections. The working code is `projects/sword-town/act.js` (feelings) and `dash()` in `projects/sword-town/index.html` (running).
+
+## Moving
+- People cross the picture. They run from the back of the street past the camera, or side to side while the camera keeps up with them. Nobody runs on the spot.
+- Step rate follows ground speed, so feet do not slide. Lean forward more at higher speed, twist the chest against the legs, hold the head steady.
+- Put a few people running at different speeds and distances behind the main one. Cross someone close to the lens now and then.
+- A hero who is calm walks slowly while everyone else streams past.
+
+## Feeling
+- Small and human. One clear feeling per shot, held for one to three seconds.
+- Order of a reaction: eyes move, short hold (half a second to one second), then the head, then the body.
+- Sad builds slowly: eyes drop, head lowers, shoulders sink. Shock is sudden: eyes wide, half a step back.
+- People blink and glance. Impostors never blink. That difference is creepy without explaining it.
+- Push in slowly on a face for private moments. Look up from low for giants. Cut wide when something big happens.
+- Show someone doing a small real thing: brushing leaves off a sign, holding a pillow, a hand on a door.
+- Shut eyes and one breath before a brave choice.
+
+## Telling it
+- Supporting characters do not have to speak. Use a sign, a look or a sound instead. The user did not want Grandma to talk.
+- Plant the emotional clue early and pay it off at the end (three knocks at the bedroom door, three knocks under the street).
+- Give the hero one reason to care about the person in danger before the twist.
+
+## Sound under it
+- Grown-up score: soft close piano, low pulse, real string weight, big drums. No music box, xylophone or plucked toy sounds. The user said those feel "too young of a kid".
+- Always something under the music: wind, far-off clangs, other people's footsteps.
+- Thin out to one piano for the sad part. Stop completely just before a scare or a knock.

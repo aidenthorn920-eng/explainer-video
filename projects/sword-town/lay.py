@@ -8,10 +8,9 @@ def load(f, who):
 def words(x): return [(norm(w.word), w.start, w.end) for s in m.transcribe(librosa.resample(np.pad(x, (4800, 9600)), orig_sr=SR, target_sr=16000), word_timestamps=True, condition_on_previous_text=False)[0] for w in s.words if norm(w.word)]
 def trim(x):
     r = maximum_filter1d(np.abs(x), 480); on = np.flatnonzero(r > r.max() * .02); return x[max(0, on[0] - 300):on[-1] + 900]
-L = [l for l in (here / "script.txt").read_text().splitlines() if l.strip()]; gr = load(here / "voice/grandma.flac", "G"); H = words(gr); at = lambda w, n=0: [h for h in H if h[0] == w][n]; mid = lambda a, b: int(((a + b) / 2 - .1) * SR)
-c1, c2 = mid(at("max", 0)[2], at("but")[1]), mid(at("up")[2], at("max", 1)[1]); G = iter([gr[:c1], gr[c1:c2], gr[c2:]]); t = .1; lines, cues, bits, bad = [], [], [], []
+L = [l for l in (here / "script.txt").read_text().splitlines() if l.strip()]; t = .1; lines, cues, bits, bad = [], [], [], []
 for i, l in enumerate(L):
-    who, gap = l[0], float(l.split("#")[1]); body = re.sub(r"#[\d.]+$", "", l[2:]).strip(); ch = [c.strip() for c in body.split("|")]; W = " ".join(ch).split(); x = trim(next(G) if who == "G" else load(T / f"{i:02d}.wav", who)); r = np.sqrt((x[np.abs(x) > .01] ** 2).mean()); x = x * (.1 / r) * (1.12 if who == "K" else 1); f = min(240, len(x) // 4); x[:f] *= np.linspace(0, 1, f); x[-f * 2:] *= np.linspace(1, 0, f * 2); d = len(x) / SR
+    who, gap = l[0], float(l.split("#")[1]); body = re.sub(r"#[\d.]+$", "", l.split(":", 2)[2]).strip(); ch = [c.strip() for c in body.split("|")]; W = " ".join(ch).split(); x = trim(load(T / f"{i:02d}.wav", who)); r = np.sqrt((x[np.abs(x) > .01] ** 2).mean()); x = x * (.1 / r) * (1.12 if who == "K" else 1); f = min(240, len(x) // 4); x[:f] *= np.linspace(0, 1, f); x[-f * 2:] *= np.linspace(1, 0, f * 2); d = len(x) / SR
     h = [(a, b - .1, c - .1) for a, b, c in words(x)]; sm = difflib.SequenceMatcher(None, [q[0] for q in h], [norm(w) for w in W], autojunk=False); S = [None] * len(W)
     for tag, a, b, c, e in sm.get_opcodes():
         if tag == "equal":
