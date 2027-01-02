@@ -1,0 +1,31 @@
+N: In my town, | it never stops | raining swords. #.22
+N: So everybody runs. #.24
+N: My sister | runs to school. #.14
+N: Milo runs | in his sleep. #.16
+N: Grandma has been running | for three years, | and she never | gets tired. #.34
+N: I don't run. #.3
+N: Because the swords | have never hit me. | Not once. #.22
+N: They land | all around me, | in a perfect circle. #.3
+G: "You're just lucky, Max," #.06
+N: said Grandma. #.14
+G: "But never, ever | look up." #.42
+N: So I looked up. #.45
+N: Above the clouds, | a giant knight | was throwing them. #.35
+N: "Why are you | trying to hit us?" | I yelled. #.5
+K: "I'm not aiming | at you, Max. | I never was." #.6
+N: Then something knocked | under the street. #.55
+N: I pulled out a sword, | and light came up | through the hole. #.35
+G: "Max? | Is that you?" #.5
+N: It was Grandma. #.3
+N: My real grandma. #.25
+N: She'd been down there | for three years. #.5
+N: I turned around. #.4
+N: The other Grandma | had stopped running. #.3
+N: So had Milo. #.25
+N: So had everybody. #.35
+N: And they were all | smiling at me. #.7
+N: The swords were never | after me. #.25
+N: I was the only | real one left. #.5
+K: "Run, Max. | Run!" #.35
+N: So for the first time | in my life... #.35
+N: I ran. #1.0

@@ -14,6 +14,10 @@ description: Adam, the user's own pick of narrator for "In my town" / "In this t
 
 The user chose this speed by ear over slowed down (0.88), normal (1.0) and faster (1.25), so keep it at 1.12 unless they ask for a change.
 
+## Two Adams
+
+There is also a free Adam from the Kokoro voice set (`am_adam`), which sounds different. The user picked it for the sword story, and it needs no credits. `projects/sword-town/speak.py` records it at speed 1.08. If the user says "Adam" for a new video and it is unclear which they mean, say which one you are using and that the other exists.
+
 ## Record
 
 1. Write the story word for word as the user gave it. Adam speaks every narrator line. Another voice speaks only when another character talks.

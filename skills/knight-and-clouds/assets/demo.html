@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Knight and clouds</title><style>html,body{margin:0;overflow:hidden;background:#000}canvas{display:block;width:100vw;height:100vh}</style><canvas id="gl"></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three"; import { RoundedBoxGeometry } from "/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js"; import { RoomEnvironment } from "/node_modules/three/examples/jsm/environments/RoomEnvironment.js";
+import { makeKnight, makeClouds } from "./knight.js"; import { makeSwords } from "./swords.js"; import { makeHelpers } from "./helpers.js";
+const W = innerWidth, H = innerHeight, r = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H, false); r.toneMapping = THREE.ACESFilmicToneMapping;
+const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, W / H, .3, 400); S.background = new THREE.Color("#b8683f"); S.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
+const sun = new THREE.DirectionalLight("#ffd9ab", 3.4), rim = new THREE.DirectionalLight("#ff6a4a", 2); sun.position.set(-20, 21, 15); rim.position.set(16, 12, -18); S.add(sun, rim, new THREE.HemisphereLight("#a9a4f2", "#c58a55", .7));
+const kit = makeHelpers(THREE, RoundedBoxGeometry);
+const KN = makeKnight(THREE, kit, kit), CL = makeClouds(THREE, [3, 8, 13, 21, 34, 55]), SW = makeSwords(THREE, 40); S.add(KN.group, CL.group, SW.group); CL.U.lit.value.set("#ffe9dc"); CL.U.dark.value.set("#5a4066"); CL.U.rim.value.set("#c98a68");
+window.seekTo = t => {                                   // everything depends on t only
+  KN.group.position.set(-1, 0, -12); KN.group.scale.setScalar(2.2); KN.pose(t, { h: [.2, .06, 0], r: [-2.3, 0, .2], l: [-.62, 0, -.3], bend: [-.7, -.35], lean: .16 });
+  cam.position.set(0, 1, 16); cam.lookAt(0, 3.4, -12); SW.rain(t, 26, { x: 9, z0: -8, z1: 0, top: 14, clear: [0, 0, 0] });
+  CL.off(); const d = Math.sin(t * .25) * .5; for (const [x, y, z, w, id] of [[-9, -1, -7, 20, 0], [9, -.6, -7, 21, 3], [0, -3.4, -3, 22, 5], [-7, -3.6, -1, 16, 1], [7, -3.4, -1, 17, 2]]) CL.put(cam, x + d, y, z, w, { id });
+  r.render(S, cam); };
+while (!CL.ready()) await new Promise(f => setTimeout(f, 50)); seekTo(1); window.READY = true;
+</script>

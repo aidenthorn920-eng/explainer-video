@@ -1,1288 +1,661 @@
 [
 {
-"start": 0.12,
-"end": 0.955,
+"start": 0.1,
+"end": 0.54,
 "text": "In my town,",
 "who": "N",
 "words": [
-0.12,
-0.187,
-0.33
+0.1,
+0.14,
+0.26
 ]
 },
 {
-"start": 0.955,
-"end": 1.598,
-"text": "a meteor falls",
+"start": 0.54,
+"end": 1.3,
+"text": "it never stops",
 "who": "N",
 "words": [
-0.955,
-1.026,
-1.276
+0.54,
+0.78,
+0.94
 ]
 },
 {
-"start": 1.598,
-"end": 2.642,
-"text": "once a year.",
+"start": 1.3,
+"end": 2.592,
+"text": "raining swords.",
 "who": "N",
 "words": [
-1.598,
-1.955,
-2.116
+1.3,
+1.62
 ]
 },
 {
-"start": 2.642,
-"end": 3.124,
-"text": "Touch it,",
+"start": 2.592,
+"end": 4.053,
+"text": "So everybody runs.",
 "who": "N",
 "words": [
-2.642,
-2.767
+2.592,
+2.712,
+3.012
 ]
 },
 {
-"start": 3.124,
-"end": 4.177,
-"text": "and a wristband snaps",
+"start": 4.053,
+"end": 4.392,
+"text": "My sister",
 "who": "N",
 "words": [
-3.124,
-3.302,
-3.374,
-3.838
+4.053,
+4.132
 ]
 },
 {
-"start": 4.177,
-"end": 4.999,
-"text": "onto your arm",
+"start": 4.392,
+"end": 5.587,
+"text": "runs to school.",
 "who": "N",
 "words": [
-4.177,
-4.499,
-4.713
+4.392,
+4.712,
+4.953
 ]
 },
 {
-"start": 4.999,
-"end": 5.552,
-"text": "and tells you",
+"start": 5.587,
+"end": 6.127,
+"text": "Milo runs",
 "who": "N",
 "words": [
-4.999,
-5.124,
-5.356
+5.587,
+5.707
 ]
 },
 {
-"start": 5.552,
-"end": 6.494,
-"text": "your power.",
+"start": 6.127,
+"end": 7.092,
+"text": "in his sleep.",
 "who": "N",
 "words": [
-5.552,
-5.695
+6.127,
+6.347,
+6.447
 ]
 },
 {
-"start": 6.584,
-"end": 7.2,
-"text": "My sister Lily",
+"start": 7.092,
+"end": 7.932,
+"text": "Grandma has been running",
 "who": "N",
 "words": [
-6.584,
-6.647,
-6.879
+7.092,
+7.432,
+7.612,
+7.752
 ]
 },
 {
-"start": 7.2,
-"end": 8.202,
-"text": "got fire.",
+"start": 7.932,
+"end": 9.032,
+"text": "for three years,",
 "who": "N",
 "words": [
-7.2,
-7.486
+7.932,
+8.172,
+8.392
 ]
 },
 {
-"start": 8.202,
-"end": 8.613,
-"text": "She's banned",
+"start": 9.032,
+"end": 9.512,
+"text": "and she never",
 "who": "N",
 "words": [
-8.202,
-8.399
+9.032,
+9.192,
+9.312
 ]
 },
 {
-"start": 8.613,
-"end": 10.131,
-"text": "from birthday cakes.",
+"start": 9.512,
+"end": 10.654,
+"text": "gets tired.",
 "who": "N",
 "words": [
-8.613,
-8.952,
-9.184
+9.512,
+9.772
 ]
 },
 {
-"start": 10.181,
-"end": 10.855,
-"text": "My best friend Milo",
+"start": 10.744,
+"end": 11.665,
+"text": "I don't run.",
 "who": "N",
 "words": [
-10.181,
-10.248,
-10.391,
-10.605
+10.744,
+10.804,
+10.984
 ]
 },
 {
-"start": 10.855,
-"end": 11.959,
-"text": "got speed.",
+"start": 11.715,
+"end": 12.295,
+"text": "Because the swords",
 "who": "N",
 "words": [
-10.855,
-11.212
+11.715,
+11.875,
+12.015
 ]
 },
 {
-"start": 11.959,
-"end": 12.906,
-"text": "He finished seventh grade",
+"start": 12.295,
+"end": 13.395,
+"text": "have never hit me.",
 "who": "N",
 "words": [
-11.959,
-12.013,
-12.227,
-12.602
+12.295,
+12.515,
+12.715,
+12.935
 ]
 },
 {
-"start": 12.906,
-"end": 13.973,
-"text": "in a week.",
+"start": 13.395,
+"end": 14.324,
+"text": "Not once.",
 "who": "N",
 "words": [
-12.906,
-13.156,
-13.227
+13.395,
+13.575
 ]
 },
 {
-"start": 14.021,
-"end": 14.556,
-"text": "Our neighbor Jade",
+"start": 14.324,
+"end": 14.584,
+"text": "They land",
 "who": "N",
 "words": [
-14.021,
-14.092,
-14.271
+14.324,
+14.384
 ]
 },
 {
-"start": 14.556,
-"end": 15.585,
-"text": "got flight.",
+"start": 14.584,
+"end": 15.364,
+"text": "all around me,",
 "who": "N",
 "words": [
-14.556,
-14.931
+14.584,
+14.824,
+15.104
 ]
 },
 {
-"start": 15.603,
-"end": 17.518,
-"text": "She hasn't used stairs since.",
+"start": 15.364,
+"end": 16.829,
+"text": "in a perfect circle.",
 "who": "N",
 "words": [
-15.603,
-15.674,
-15.924,
-16.067,
-16.567
+15.364,
+15.684,
+15.744,
+16.024
 ]
 },
 {
-"start": 17.561,
-"end": 18.204,
-"text": "Even my grandma",
-"who": "N",
-"words": [
-17.561,
-17.704,
-17.865
-]
-},
-{
-"start": 18.204,
-"end": 19.51,
-"text": "got super strength.",
-"who": "N",
-"words": [
-18.204,
-18.597,
-18.811
-]
-},
-{
-"start": 19.51,
-"end": 20.277,
-"text": "So nobody argues",
-"who": "N",
-"words": [
-19.51,
-19.617,
-19.831
-]
-},
-{
-"start": 20.277,
-"end": 21.585,
-"text": "about bedtime.",
-"who": "N",
-"words": [
-20.277,
-20.599
-]
-},
-{
-"start": 21.785,
-"end": 22.477,
-"text": "This year,",
-"who": "N",
-"words": [
-21.785,
-21.924
-]
-},
-{
-"start": 22.477,
-"end": 23.102,
-"text": "it was finally",
-"who": "N",
-"words": [
-22.477,
-22.585,
-22.692
-]
-},
-{
-"start": 23.102,
-"end": 24.039,
-"text": "my turn.",
-"who": "N",
-"words": [
-23.102,
-23.656
-]
-},
-{
-"start": 24.039,
-"end": 24.66,
-"text": "I put my hand",
-"who": "N",
-"words": [
-24.039,
-24.088,
-24.249,
-24.392
-]
-},
-{
-"start": 24.66,
-"end": 25.537,
-"text": "on the meteor.",
-"who": "N",
-"words": [
-24.66,
-24.838,
-24.927
-]
-},
-{
-"start": 25.537,
-"end": 26.995,
-"text": "The wristband snapped on.",
-"who": "N",
-"words": [
-25.537,
-25.591,
-26.002,
-26.341
-]
-},
-{
-"start": 26.995,
-"end": 28.21,
-"text": "And it said...",
-"who": "N",
-"words": [
-26.995,
-27.419,
-27.527
-]
-},
-{
-"start": 28.38,
-"end": 29.009,
-"text": "error.",
-"who": "N",
-"words": [
-28.38
-]
-},
-{
-"start": 29.359,
-"end": 30.253,
-"text": "I tried again.",
-"who": "N",
-"words": [
-29.359,
-29.408,
-29.569
-]
-},
-{
-"start": 30.253,
-"end": 30.932,
-"text": "Error.",
-"who": "N",
-"words": [
-30.253
-]
-},
-{
-"start": 31.082,
-"end": 31.725,
-"text": "The whole town",
-"who": "N",
-"words": [
-31.082,
-31.136,
-31.278
-]
-},
-{
-"start": 31.725,
-"end": 32.774,
-"text": "went quiet.",
-"who": "N",
-"words": [
-31.725,
-31.939
-]
-},
-{
-"start": 32.974,
-"end": 34.34,
-"text": "Then somebody laughed.",
-"who": "N",
-"words": [
-32.974,
-33.112,
-33.398
-]
-},
-{
-"start": 34.59,
-"end": 35.331,
-"text": "After that,",
-"who": "N",
-"words": [
-34.59,
-34.795
-]
-},
-{
-"start": 35.331,
-"end": 36.886,
-"text": "nobody called me Max.",
-"who": "N",
-"words": [
-35.331,
-35.599,
-35.938,
-36.153
-]
-},
-{
-"start": 36.886,
-"end": 37.355,
-"text": "They called me",
-"who": "N",
-"words": [
-36.886,
-36.944,
-37.141
-]
-},
-{
-"start": 37.355,
-"end": 38.333,
-"text": "Error.",
-"who": "N",
-"words": [
-37.355
-]
-},
-{
-"start": 38.583,
-"end": 39.118,
-"text": "Nobody except",
-"who": "N",
-"words": [
-38.583,
-38.815
-]
-},
-{
-"start": 39.118,
-"end": 39.708,
-"text": "the new kid",
-"who": "N",
-"words": [
-39.118,
-39.35,
-39.475
-]
-},
-{
-"start": 39.708,
-"end": 40.545,
-"text": "next door.",
-"who": "N",
-"words": [
-39.708,
-39.85
-]
-},
-{
-"start": 40.545,
-"end": 40.822,
-"text": "His name",
-"who": "N",
-"words": [
-40.545,
-40.625
-]
-},
-{
-"start": 40.822,
-"end": 41.849,
-"text": "was Rex.",
-"who": "N",
-"words": [
-40.822,
-41.018
-]
-},
-{
-"start": 41.849,
-"end": 43.089,
-"text": "\"I like Max better,\"",
-"who": "R",
-"words": [
-41.849,
-41.944,
-42.104,
-42.364
-]
-},
-{
-"start": 43.089,
-"end": 43.807,
-"text": "he said.",
-"who": "N",
-"words": [
-43.089,
-43.147
-]
-},
-{
-"start": 43.957,
-"end": 44.48,
-"text": "Rex was nice",
-"who": "N",
-"words": [
-43.957,
-44.087,
-44.283
-]
-},
-{
-"start": 44.48,
-"end": 45.388,
-"text": "to everyone.",
-"who": "N",
-"words": [
-44.48,
-44.658
-]
-},
-{
-"start": 45.388,
-"end": 45.58,
-"text": "He shook",
-"who": "N",
-"words": [
-45.388,
-45.455
-]
-},
-{
-"start": 45.58,
-"end": 46.896,
-"text": "everybody's hand.",
-"who": "N",
-"words": [
-45.58,
-46.222
-]
-},
-{
-"start": 46.896,
-"end": 47.262,
-"text": "But he never",
-"who": "N",
-"words": [
-46.896,
-47.03,
-47.03
-]
-},
-{
-"start": 47.262,
-"end": 48.271,
-"text": "shook mine.",
-"who": "N",
-"words": [
-47.262,
-47.512
-]
-},
-{
-"start": 48.521,
-"end": 48.954,
-"text": "Then things",
-"who": "N",
-"words": [
-48.521,
-48.668
-]
-},
-{
-"start": 48.954,
-"end": 49.935,
-"text": "got weird.",
-"who": "N",
-"words": [
-48.954,
-49.132
-]
-},
-{
-"start": 49.935,
-"end": 50.502,
-"text": "Jade fell",
-"who": "N",
+"start": 16.879,
+"end": 18.304,
+"text": "\"You're just lucky, Max,\"",
+"who": "G",
 "words": [
-49.935,
-50.145
+16.879,
+17.059,
+17.259,
+17.779
 ]
 },
 {
-"start": 50.502,
-"end": 51.548,
-"text": "out of the sky.",
+"start": 18.304,
+"end": 19.333,
+"text": "said Grandma.",
 "who": "N",
 "words": [
-50.502,
-50.716,
-50.805,
-50.877
+18.304,
+18.504
 ]
 },
 {
-"start": 51.548,
-"end": 52.173,
-"text": "Milo tripped",
-"who": "N",
-"words": [
-51.548,
-51.727
-]
-},
-{
-"start": 52.173,
-"end": 53.3,
-"text": "over his own feet.",
-"who": "N",
-"words": [
-52.173,
-52.405,
-52.548,
-52.673
-]
-},
-{
-"start": 53.304,
-"end": 53.804,
-"text": "Lily couldn't",
-"who": "N",
-"words": [
-53.304,
-53.447
-]
-},
-{
-"start": 53.804,
-"end": 54.809,
-"text": "light a candle.",
-"who": "N",
-"words": [
-53.804,
-53.947,
-54.054
-]
-},
-{
-"start": 54.859,
-"end": 56.104,
-"text": "Every wristband in town",
-"who": "N",
-"words": [
-54.859,
-54.997,
-55.622,
-55.836
-]
-},
-{
-"start": 56.104,
-"end": 57.332,
-"text": "had gone dark.",
-"who": "N",
-"words": [
-56.104,
-56.354,
-56.533
-]
-},
-{
-"start": 57.395,
-"end": 58.395,
-"text": "Except one.",
-"who": "N",
-"words": [
-57.395,
-57.592
-]
-},
-{
-"start": 58.645,
-"end": 59.929,
-"text": "Rex tapped his wrist.",
-"who": "N",
-"words": [
-58.645,
-58.784,
-59.034,
-59.319
-]
-},
-{
-"start": 59.929,
-"end": 60.657,
-"text": "Fire.",
-"who": "N",
-"words": [
-59.929
-]
-},
-{
-"start": 60.707,
-"end": 61.577,
-"text": "He tapped again.",
-"who": "N",
-"words": [
-60.707,
-60.743,
-60.868
-]
-},
-{
-"start": 61.604,
-"end": 62.4,
-"text": "Speed.",
-"who": "N",
-"words": [
-61.604
-]
-},
-{
-"start": 62.4,
-"end": 63.107,
-"text": "Flight.",
-"who": "N",
-"words": [
-62.4
-]
-},
-{
-"start": 63.178,
-"end": 64.013,
-"text": "Strength.",
-"who": "N",
-"words": [
-63.178
-]
-},
-{
-"start": 64.085,
-"end": 64.282,
-"text": "He had",
-"who": "N",
-"words": [
-64.085,
-64.139
-]
-},
-{
-"start": 64.282,
-"end": 65.237,
-"text": "all of them.",
-"who": "N",
-"words": [
-64.282,
-64.549,
-64.71
-]
-},
-{
-"start": 65.437,
-"end": 65.808,
-"text": "He picked up",
-"who": "N",
-"words": [
-65.437,
-65.504,
-65.629
-]
-},
-{
-"start": 65.808,
-"end": 66.397,
-"text": "a school bus",
-"who": "N",
-"words": [
-65.808,
-65.933,
-66.165
-]
-},
-{
-"start": 66.397,
-"end": 67.218,
-"text": "and aimed it right",
-"who": "N",
-"words": [
-66.397,
-66.593,
-66.808,
-66.968
-]
-},
-{
-"start": 67.218,
-"end": 68.132,
-"text": "at the meteor.",
-"who": "N",
-"words": [
-67.218,
-67.397,
-67.486
-]
-},
-{
-"start": 68.132,
-"end": 69.612,
-"text": "\"Everybody get back!\"",
-"who": "R",
-"words": [
-68.132,
-68.562,
-68.802
-]
-},
-{
-"start": 69.612,
-"end": 70.429,
-"text": "he yelled.",
-"who": "N",
-"words": [
-69.612,
-69.696
-]
-},
-{
-"start": 70.569,
-"end": 71.573,
-"text": "They all ran.",
-"who": "N",
-"words": [
-70.569,
-70.604,
-70.765
-]
-},
-{
-"start": 71.573,
-"end": 72.377,
-"text": "I didn't.",
-"who": "N",
-"words": [
-71.573,
-71.667
-]
-},
-{
-"start": 72.377,
-"end": 73.002,
-"text": "I had nothing left",
-"who": "N",
-"words": [
-72.377,
-72.448,
-72.555,
-72.752
-]
-},
-{
-"start": 73.002,
-"end": 73.819,
-"text": "to take.",
-"who": "N",
-"words": [
-73.002,
-73.18
-]
-},
-{
-"start": 74.019,
-"end": 74.893,
-"text": "\"Shake my hand,\"",
-"who": "N",
-"words": [
-74.019,
-74.162,
-74.322
-]
-},
-{
-"start": 74.893,
-"end": 75.626,
-"text": "I said.",
-"who": "N",
+"start": 19.333,
+"end": 20.253,
+"text": "\"But never, ever",
+"who": "G",
 "words": [
-74.893,
-74.974
+19.333,
+19.433,
+19.833
 ]
 },
 {
-"start": 75.676,
-"end": 76.015,
-"text": "His face",
-"who": "N",
+"start": 20.253,
+"end": 21.207,
+"text": "look up.\"",
+"who": "G",
 "words": [
-75.676,
-75.729
+20.253,
+20.593
 ]
 },
 {
-"start": 76.015,
-"end": 76.902,
-"text": "went white.",
+"start": 21.377,
+"end": 22.508,
+"text": "So I looked up.",
 "who": "N",
-"words": [
-76.015,
-76.229
-]
-},
-{
-"start": 76.902,
-"end": 78.577,
-"text": "\"Max, don't.\"",
-"who": "R",
 "words": [
-76.902,
-77.537
+21.377,
+21.497,
+21.637,
+21.817
 ]
 },
 {
-"start": 78.627,
-"end": 79.681,
-"text": "So I grabbed it.",
+"start": 22.708,
+"end": 23.648,
+"text": "Above the clouds,",
 "who": "N",
 "words": [
-78.627,
-78.73,
-78.855,
-79.034
+22.708,
+22.828,
+22.948
 ]
 },
 {
-"start": 79.931,
-"end": 80.784,
-"text": "His wristband spun",
+"start": 23.648,
+"end": 24.208,
+"text": "a giant knight",
 "who": "N",
 "words": [
-79.931,
-80.016,
-80.48
+23.648,
+23.688,
+23.928
 ]
 },
 {
-"start": 80.784,
-"end": 82.346,
-"text": "like a slot machine.",
+"start": 24.208,
+"end": 25.361,
+"text": "was throwing them.",
 "who": "N",
 "words": [
-80.784,
-81.159,
-81.248,
-81.48
+24.208,
+24.448,
+24.708
 ]
 },
 {
-"start": 82.373,
-"end": 83.444,
-"text": "And all over town,",
+"start": 25.461,
+"end": 25.761,
+"text": "\"Why are you",
 "who": "N",
 "words": [
-82.373,
-82.427,
-82.694,
-82.891
+25.461,
+25.561,
+25.661
 ]
 },
 {
-"start": 83.444,
-"end": 84.552,
-"text": "one by one,",
+"start": 25.761,
+"end": 26.681,
+"text": "trying to hit us?\"",
 "who": "N",
 "words": [
-83.444,
-83.694,
-83.909
+25.761,
+25.961,
+26.101,
+26.241
 ]
 },
 {
-"start": 84.552,
-"end": 84.802,
-"text": "the lights",
+"start": 26.681,
+"end": 27.484,
+"text": "I yelled.",
 "who": "N",
 "words": [
-84.552,
-84.623
+26.681,
+26.741
 ]
 },
 {
-"start": 84.802,
-"end": 86.011,
-"text": "came back on.",
-"who": "N",
+"start": 27.734,
+"end": 28.294,
+"text": "\"I'm not aiming",
+"who": "K",
 "words": [
-84.802,
-85.069,
-85.337
+27.734,
+27.914,
+28.034
 ]
 },
 {
-"start": 86.161,
-"end": 87.577,
-"text": "Mine was never broken.",
-"who": "N",
+"start": 28.294,
+"end": 29.534,
+"text": "at you, Max.",
+"who": "K",
 "words": [
-86.161,
-86.282,
-86.55,
-86.8
+28.294,
+28.594,
+28.974
 ]
 },
 {
-"start": 87.577,
-"end": 87.934,
-"text": "I don't get",
-"who": "N",
+"start": 29.534,
+"end": 30.944,
+"text": "I never was.\"",
+"who": "K",
 "words": [
-87.577,
-87.648,
-87.791
+29.534,
+29.614,
+29.854
 ]
 },
 {
-"start": 87.934,
-"end": 88.719,
-"text": "a power.",
+"start": 31.294,
+"end": 31.994,
+"text": "Then something knocked",
 "who": "N",
 "words": [
-87.934,
-88.023
+31.294,
+31.374,
+31.674
 ]
 },
 {
-"start": 88.719,
-"end": 89.782,
-"text": "I give them back.",
+"start": 31.994,
+"end": 33.141,
+"text": "under the street.",
 "who": "N",
 "words": [
-88.719,
-88.773,
-88.916,
-89.094
+31.994,
+32.334,
+32.454
 ]
 },
 {
-"start": 90.313,
-"end": 91.152,
-"text": "Everybody cheered.",
+"start": 33.441,
+"end": 34.261,
+"text": "I pulled out a sword,",
 "who": "N",
 "words": [
-90.313,
-90.438
+33.441,
+33.481,
+33.701,
+33.861,
+33.941
 ]
 },
 {
-"start": 91.402,
-"end": 92.134,
-"text": "Grandma picked Rex up",
+"start": 34.261,
+"end": 35.241,
+"text": "and light came up",
 "who": "N",
 "words": [
-91.402,
-91.402,
-91.688,
-91.884
+34.261,
+34.661,
+34.861,
+35.101
 ]
 },
 {
-"start": 92.134,
-"end": 93.29,
-"text": "with one finger.",
+"start": 35.241,
+"end": 36.233,
+"text": "through the hole.",
 "who": "N",
 "words": [
-92.134,
-92.277,
-92.473
+35.241,
+35.441,
+35.581
 ]
 },
 {
-"start": 93.39,
-"end": 93.622,
-"text": "But Rex",
-"who": "N",
+"start": 36.333,
+"end": 36.913,
+"text": "\"Max?",
+"who": "G",
 "words": [
-93.39,
-93.462
+36.333
 ]
 },
 {
-"start": 93.622,
-"end": 94.681,
-"text": "wasn't angry.",
-"who": "N",
+"start": 36.913,
+"end": 37.776,
+"text": "Is that you?\"",
+"who": "G",
 "words": [
-93.622,
-93.98
+36.913,
+36.993,
+37.153
 ]
 },
 {
-"start": 94.681,
-"end": 95.721,
-"text": "He was crying.",
+"start": 38.026,
+"end": 39.241,
+"text": "It was Grandma.",
 "who": "N",
 "words": [
-94.681,
-94.725,
-94.814
+38.026,
+38.086,
+38.186
 ]
 },
 {
-"start": 95.921,
-"end": 97.056,
-"text": "\"You don't get it,\"",
-"who": "R",
-"words": [
-95.921,
-96.026,
-96.326,
-96.526
-]
-},
-{
-"start": 97.056,
-"end": 97.899,
-"text": "he whispered.",
+"start": 39.291,
+"end": 40.663,
+"text": "My real grandma.",
 "who": "N",
-"words": [
-97.056,
-97.123
-]
-},
-{
-"start": 97.899,
-"end": 98.739,
-"text": "\"The meteor doesn't",
-"who": "R",
-"words": [
-97.899,
-97.959,
-98.259
-]
-},
-{
-"start": 98.739,
-"end": 100.249,
-"text": "give us powers.",
-"who": "R",
-"words": [
-98.739,
-99.019,
-99.279
-]
-},
-{
-"start": 100.249,
-"end": 101.569,
-"text": "It plants them.",
-"who": "R",
-"words": [
-100.249,
-100.329,
-100.669
-]
-},
-{
-"start": 101.619,
-"end": 102.379,
-"text": "And every year,",
-"who": "R",
-"words": [
-101.619,
-101.679,
-102.059
-]
-},
-{
-"start": 102.379,
-"end": 103.359,
-"text": "it comes back",
-"who": "R",
-"words": [
-102.379,
-102.759,
-103.019
-]
-},
-{
-"start": 103.359,
-"end": 104.389,
-"text": "to eat.\"",
-"who": "R",
-"words": [
-103.359,
-103.599
-]
-},
-{
-"start": 104.639,
-"end": 106.374,
-"text": "\"I was hiding them, Max.",
-"who": "R",
-"words": [
-104.639,
-104.754,
-104.874,
-105.234,
-105.514
-]
-},
-{
-"start": 106.374,
-"end": 106.949,
-"text": "So it wouldn't",
-"who": "R",
-"words": [
-106.374,
-106.529,
-106.669
-]
-},
-{
-"start": 106.949,
-"end": 107.914,
-"text": "wake up.\"",
-"who": "R",
 "words": [
-106.949,
-107.149
+39.291,
+39.391,
+39.631
 ]
 },
 {
-"start": 108.214,
-"end": 108.906,
-"text": "Behind me,",
+"start": 40.663,
+"end": 41.383,
+"text": "She'd been down there",
 "who": "N",
 "words": [
-108.214,
-108.442
+40.663,
+40.803,
+40.923,
+41.123
 ]
 },
 {
-"start": 108.906,
-"end": 109.737,
-"text": "something cracked.",
+"start": 41.383,
+"end": 42.525,
+"text": "for three years.",
 "who": "N",
 "words": [
-108.906,
-109.264
+41.383,
+41.563,
+41.783
 ]
 },
 {
-"start": 110.031,
-"end": 111.576,
+"start": 42.775,
+"end": 43.955,
 "text": "I turned around.",
 "who": "N",
 "words": [
-110.031,
-110.746,
-110.906
+42.775,
+42.855,
+43.075
 ]
 },
 {
-"start": 111.726,
-"end": 112.628,
-"text": "And the meteor",
+"start": 44.105,
+"end": 44.645,
+"text": "The other Grandma",
 "who": "N",
 "words": [
-111.726,
-112.253,
-112.36
+44.105,
+44.165,
+44.345
 ]
 },
 {
-"start": 112.628,
-"end": 114.034,
-"text": "opened its eye.",
+"start": 44.645,
+"end": 46.092,
+"text": "had stopped running.",
 "who": "N",
 "words": [
-112.628,
-113.11,
-113.342
+44.645,
+45.045,
+45.285
+]
+},
+{
+"start": 46.142,
+"end": 47.283,
+"text": "So had Milo.",
+"who": "N",
+"words": [
+46.142,
+46.262,
+46.422
+]
+},
+{
+"start": 47.283,
+"end": 48.616,
+"text": "So had everybody.",
+"who": "N",
+"words": [
+47.283,
+47.403,
+47.563
+]
+},
+{
+"start": 48.716,
+"end": 49.156,
+"text": "And they were all",
+"who": "N",
+"words": [
+48.716,
+48.776,
+48.856,
+48.976
+]
+},
+{
+"start": 49.156,
+"end": 50.32,
+"text": "smiling at me.",
+"who": "N",
+"words": [
+49.156,
+49.436,
+49.836
+]
+},
+{
+"start": 50.77,
+"end": 51.57,
+"text": "The swords were never",
+"who": "N",
+"words": [
+50.77,
+50.83,
+51.07,
+51.35
+]
+},
+{
+"start": 51.57,
+"end": 52.53,
+"text": "after me.",
+"who": "N",
+"words": [
+51.57,
+51.99
+]
+},
+{
+"start": 52.53,
+"end": 53.01,
+"text": "I was the only",
+"who": "N",
+"words": [
+52.53,
+52.57,
+52.69,
+52.81
+]
+},
+{
+"start": 53.01,
+"end": 54.42,
+"text": "real one left.",
+"who": "N",
+"words": [
+53.01,
+53.33,
+53.65
+]
+},
+{
+"start": 54.67,
+"end": 55.81,
+"text": "\"Run, Max.",
+"who": "K",
+"words": [
+54.67,
+55.07
+]
+},
+{
+"start": 55.81,
+"end": 56.565,
+"text": "Run!\"",
+"who": "K",
+"words": [
+55.81
+]
+},
+{
+"start": 56.665,
+"end": 57.565,
+"text": "So for the first time",
+"who": "N",
+"words": [
+56.665,
+56.785,
+56.925,
+57.005,
+57.225
+]
+},
+{
+"start": 57.565,
+"end": 58.577,
+"text": "in my life...",
+"who": "N",
+"words": [
+57.565,
+57.705,
+57.825
+]
+},
+{
+"start": 58.677,
+"end": 59.521,
+"text": "I ran.",
+"who": "N",
+"words": [
+58.677,
+58.757
 ]
 }
 ]

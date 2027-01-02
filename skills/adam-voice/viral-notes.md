@@ -17,3 +17,14 @@ Watched by Google's Gemini with the sound on, through Claude Watch. Its tempo an
 3. Twist: the music stops dead on the sound that matters (bell, door, dropped cup).
 4. Ending: soft piano if it is warm, or one big hit and silence if it is scary.
 Comedy beats use plucked strings at about 100 BPM.
+
+## Update: 79 videos watched (nearly the whole In This Town channel, plus two single stories)
+Google's Gemini wrote the reports, so treat counts as rough.
+- Endings are split about evenly between solved and cliffhanger, with some that loop back to the first line.
+- Typical music tempo is around 80 to 90 BPM. Calm and mysterious is the normal bed; the track cuts out for the big moment in only some videos, so save it for the real twist.
+- Nearly every video opens with "In this town" and one strange rule.
+- The smile twist is used: a parent or stranger who looked normal turns, smiles calmly and says one short line that shows they are not who they seem. The smile comes with stillness, not with a chase.
+- Giants are filmed from low down, with someone small in front.
+
+## Free voices that work here
+- The user picked "Adam" from the free Kokoro set (`am_adam`) for the sword story. No credits, no daily limit. `projects/sword-town/speak.py` records it and `lay.py` times it.
