@@ -42,3 +42,5 @@ Adam is a stock voice that anyone can use. He is not a copy of any creator's voi
 
 - The town looks different in every story: new buildings, ground, trees and weather that suit the plot. Keep Max and his friends the same. Used so far: brick main street and meteor park (Rex), old timber village with a clock tower (swords).
 - The background music stays the same from video to video: reuse the score in `projects/rex-town/sound.py`, retimed to the new story.
+- Rex is the villain. Leave him out of the script and the background unless the story needs him as the villain.
+- No names or writing on swords in the sword story.
